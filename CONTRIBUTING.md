@@ -1,0 +1,43 @@
+# Contributing to naijadata
+
+Thank you for helping make Nigerian data easier to use. Contributions of
+every size are welcome: code, documentation, bug reports, new data sources,
+teaching examples, or just telling us what data you need.
+
+## Ways to help
+
+- **Report a problem or request a dataset**: open an issue using one of the templates.
+- **Fix something small**: look for issues labelled `good first issue`.
+- **Add a data source**: see "Adding a new source" below.
+- **Write an example**: a short notebook in `examples/` showing a real analysis.
+
+## Development setup
+
+```bash
+git clone https://github.com/datarayx/naijadata
+cd naijadata
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest -m "not live"      # fast offline tests
+pytest -m live            # optional: hits the real APIs
+ruff check src tests
+```
+
+## Adding a new source
+
+1. Create a module in `src/naijadata/` (e.g. `nbs.py`). Fetch with `naijadata._http.get_json`
+   (or add a similar helper for CSV/Excel) so timeouts, retries and errors stay consistent.
+2. Return a **tidy** DataFrame: one row per observation, lowercase snake_case column names,
+   real `datetime`/numeric dtypes, and a clear unit in the column name or docstring.
+3. Write offline tests with a small saved sample of the real response (see `tests/conftest.py`),
+   plus one `@pytest.mark.live` smoke test.
+4. Export the public function in `__init__.py`, document it in the README table, and add a
+   line to `CHANGELOG.md`.
+
+## Pull requests
+
+- Keep each PR focused on one change, and include tests.
+- Describe the data source and link to it in the PR description.
+- Be kind in reviews. We follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Every merged contributor is credited in the release notes.

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "naijadata"
+dynamic = ["version"]
+description = "Nigerian economic and social statistics as tidy pandas DataFrames (CBN, World Bank and reference data)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Kenneth Apeh", email = "datarayx.insight@gmail.com" }]
+maintainers = [{ name = "Datarayx Insight", email = "datarayx.insight@gmail.com" }]
+keywords = ["nigeria", "statistics", "econometrics", "cbn", "exchange-rates", "world-bank", "open-data", "pandas"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["pandas>=1.5", "requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/datarayx/naijadata"
+Issues = "https://github.com/datarayx/naijadata/issues"
+
+[tool.hatch.version]
+path = "src/naijadata/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naijadata"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits real public APIs (deselect with -m 'not live')"]
+
+[tool.ruff]
+line-length = 100
