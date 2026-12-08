@@ -4,7 +4,7 @@
 - [x] CBN official exchange rates (recent window), long and wide formats
 - [x] World Bank indicators for Nigeria with friendly aliases and peer-country comparison
 - [x] States / FCT / geopolitical zones reference table
-- [x] Offline test suite, CI on Python 3.9–3.13
+- [x] Offline test suite, CI on Python 3.10–3.13
 
 ## v0.2: National Bureau of Statistics (NBS)
 - [ ] CPI and headline / food / core inflation (national and by state)

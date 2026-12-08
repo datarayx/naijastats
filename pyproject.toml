@@ -9,7 +9,7 @@ description = "Nigerian economic and social statistics as tidy pandas DataFrames
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Kenneth Apeh", email = "datarayx.insight@gmail.com" }]
 maintainers = [{ name = "Datarayx Insight", email = "datarayx.insight@gmail.com" }]
 keywords = ["nigeria", "statistics", "econometrics", "cbn", "exchange-rates", "world-bank", "open-data", "pandas"]
