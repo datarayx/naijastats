@@ -62,13 +62,6 @@ original source** (for example, *Central Bank of Nigeria* or *World Bank, World 
 and, if helpful, cite naijastats as the tool used to retrieve it ([CITATION.cff](CITATION.cff)).
 World Bank data are CC BY 4.0. CBN and NBS data are public publications of those agencies.
 
-## Related projects
-
-- [naija-data](https://pypi.org/project/naija-data/): Nigerian reference data such as LGAs, wards,
-  constituencies, banks and phone/NUBAN helpers. naijastats focuses on statistical time series; use both together.
-- [wbgapi](https://pypi.org/project/wbgapi/): full-featured client for the World Bank API.
-- [LSMS_Library](https://github.com/ligon/LSMS_Library) and [pdhs](https://pypi.org/project/pdhs/):
-  household-survey microdata (LSMS, DHS).
 
 ## Contributing
 
