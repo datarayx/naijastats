@@ -42,6 +42,12 @@ RELEASES_HTML = (
                 "zip",
             ),
             _block(
+                1239,
+                "Selected Food Price Watch February Tables",
+                "selected_food_table_Feb_25.xlsx",
+                "xlsx",
+            ),
+            _block(
                 1240,
                 "Selected Food Price Watch March Tables",
                 "selected_food_table_Mar_25.xlsx",
@@ -68,7 +74,13 @@ ZONES = ["NORTH CENTRAL", "NORTH EAST", "NORTH WEST", "SOUTH EAST", "SOUTH SOUTH
 
 
 def make_food_xlsx(
-    month: str, prev: str, year_ago: str, scale: float = 1.0, sheet_label: str | None = None
+    month: str,
+    prev: str,
+    year_ago: str,
+    scale: float = 1.0,
+    sheet_label: str | None = None,
+    item_header: str = "Item Label",
+    zone_header: str = "Item Label",
 ) -> bytes:
     """month/prev/year_ago like 'May-26'. Prices are scaled so each month differs."""
     wb = Workbook()
@@ -76,7 +88,7 @@ def make_food_xlsx(
     ws.title = f"Selected Food {sheet_label or month}"
     ws.append(
         [
-            "Item Label",
+            item_header,
             f"Average of {year_ago}",
             f"Average of {prev}",
             f"Average of {month}",
@@ -130,7 +142,7 @@ def make_food_xlsx(
     ws.append([None, None, None])
     ws.append(["", "", ""])
     z = wb.create_sheet("Zone All item")
-    z.append(["Item Label", *ZONES])
+    z.append([zone_header, *ZONES])
     z.append(["Agric hen eggs, ", "254.72", "233.09", "239.77", "268.85", "248.41", "248.22"])
     z.append(["Beans Brown", "2580.80", "2434.87", "1836.71", "2999.59", "2690.45", "2382.22"])
     z.append(["Smoked fish", "4000", "", "3900", "4300", "4200", "4100"])
@@ -177,5 +189,10 @@ def release_files() -> dict[str, bytes]:
         ),
         # the real March 2025 file has a sheet named "Dec 2024": the month comes from the header
         BASE + "1240": make_food_xlsx("Mar-25", "Feb-25", "Mar-24", 0.8, sheet_label="Dec 2024"),
-        BASE + "1230": make_food_xlsx("Jan-25", "Dec-24", "Jan-24", 0.7),
+        BASE + "1239": make_food_xlsx(
+            "Feb-25", "Jan-25", "feb-24", 0.75, item_header="Item Labels"
+        ),
+        BASE + "1230": make_food_xlsx(
+            "Jan-25", "Dec-24", "Jan-24", 0.7, item_header="Items Label", zone_header="Row Labels"
+        ),
     }

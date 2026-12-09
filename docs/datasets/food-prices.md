@@ -50,6 +50,10 @@ naijastats.
 - **Geography:** national averages, six zones, and the highest- and lowest-priced state for each
   item. The NBS Excel tables do **not** include every state's price for every item; that detail
   appears only as charts in the PDF report, so it is not included.
+- **Item names:** NBS changed its item list in January 2025. November and December 2024 use the
+  older, more detailed names (e.g. `Beans brown,sold loose`); from January 2025 the names are
+  shorter (e.g. `Beans Brown`). naijastats keeps NBS's names as published, so match on a short
+  word such as `item="beans brown"` when you need a series across the change.
 - **Units:** prices are in naira for the quantity in the item name where NBS states one. Where it
   doesn't, check the NBS report before comparing items with each other.
 - **Downloads:** each release is a separate NBS file (about 5 MB). The latest month needs one

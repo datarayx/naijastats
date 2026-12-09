@@ -39,6 +39,8 @@ _FILE_MONTH_RE = re.compile(r"(?P<m>[A-Za-z]{3,9})[\s_-]*(?P<y>\d{4}|\d{2})(?!\d
 _HEADER_MONTH_RE = re.compile(
     r"average\s+of\s+(?P<m>[A-Za-z]{3,9})\.?\s*[-_ ]\s*(?P<y>\d{4}|\d{2})\b", re.IGNORECASE
 )
+# NBS names the item column "Item Label", "Item Labels", "Items Label" or "Row Labels"
+_ITEM_HEADER_RE = re.compile(r"^(items?|row)\s+labels?$", re.IGNORECASE)
 _STATE_PRICE_RE = re.compile(r"^(?P<state>.*?)\s*\(\s*(?P<price>[-\d.,]+)\s*\)\s*$")
 
 # Item labels NBS writes differently between the two sheets of the same release.
@@ -160,7 +162,7 @@ def _excels(content: bytes, filename: str) -> list[tuple[bytes, str]]:
 
 def _header_row(raw: pd.DataFrame) -> int | None:
     for i in range(min(len(raw), 10)):
-        if any(nbs._text(v).lower() == "item label" for v in raw.iloc[i]):
+        if any(_ITEM_HEADER_RE.match(nbs._text(v)) for v in raw.iloc[i]):
             return i
     return None
 
@@ -172,7 +174,7 @@ def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
             "Food Price Watch table layout not recognised (no 'Item Label' header)"
         )
     head = [nbs._text(v) for v in raw.iloc[h]]
-    item_col = next(j for j, v in enumerate(head) if v.lower() == "item label")
+    item_col = next(j for j, v in enumerate(head) if _ITEM_HEADER_RE.match(v))
     avg_cols = []
     for j, v in enumerate(head):
         m = _HEADER_MONTH_RE.search(v)
@@ -229,7 +231,7 @@ def _parse_zone(raw: pd.DataFrame, month: pd.Timestamp) -> pd.DataFrame:
     if h is None:
         raise NaijaDataError("Food Price Watch zone table layout not recognised")
     head = [nbs._text(v) for v in raw.iloc[h]]
-    item_col = next(j for j, v in enumerate(head) if v.lower() == "item label")
+    item_col = next(j for j, v in enumerate(head) if _ITEM_HEADER_RE.match(v))
     zone_cols = [(ZONE_NAMES[v.lower()], j) for j, v in enumerate(head) if v.lower() in ZONE_NAMES]
     records = []
     for i in range(h + 1, len(raw)):

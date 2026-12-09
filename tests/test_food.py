@@ -74,13 +74,25 @@ def test_zone_level_and_item_alias(offline):
 
 def test_range_includes_combined_release_and_yearless_title(offline):
     df = ns.food_prices(item="beans", start="2025-01", end="2025-12")
-    assert df["date"].dt.strftime("%Y-%m").tolist() == ["2025-01", "2025-03", "2025-08", "2025-09"]
+    assert df["date"].dt.strftime("%Y-%m").tolist() == [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-08",
+        "2025-09",
+    ]
     assert BASE + "1427" not in offline
 
 
 def test_item_filter_list_and_case(offline):
     df = ns.food_prices(item=["EGGS", "fish"])
     assert sorted(df["item"]) == ["Agric hen eggs", "Smoked fish (Mackerel)"]
+
+
+def test_header_variants_zone(offline):
+    df = ns.food_prices(level="zone", start="2025-01", end="2025-02")
+    assert set(df["date"].dt.strftime("%Y-%m")) == {"2025-01", "2025-02"}
+    assert df["zone"].nunique() == 6
 
 
 def test_food_items(offline):

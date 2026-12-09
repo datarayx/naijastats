@@ -51,10 +51,24 @@ def test_food_prices_latest_live():
 @pytest.mark.live
 def test_food_prices_history_live():
     # Figures checked by hand against the NBS Excel tables
-    df = ns.food_prices(item=["Agric hen eggs", "Beans Brown"], start="2025-01", end="2025-09").set_index(
-        ["date", "item"]
-    )["price"]
+    df = ns.food_prices(
+        item=["Agric hen eggs", "Beans Brown"], start="2025-01", end="2025-09"
+    ).set_index(["date", "item"])["price"]
     assert df[(pd.Timestamp("2025-01-01"), "Beans Brown")] == pytest.approx(2458.53)
+    assert df[(pd.Timestamp("2025-02-01"), "Beans Brown")] == pytest.approx(2465.96)
+    assert df[(pd.Timestamp("2025-04-01"), "Beans Brown")] == pytest.approx(2429.39)
     assert df[(pd.Timestamp("2025-03-01"), "Beans Brown")] == pytest.approx(2616.26)
     assert df[(pd.Timestamp("2025-08-01"), "Agric hen eggs")] == pytest.approx(254.70)
     assert df[(pd.Timestamp("2025-09-01"), "Agric hen eggs")] == pytest.approx(248.22)
+
+
+@pytest.mark.live
+def test_food_prices_late_2024_live():
+    # Nov/Dec 2024 tables use "Items Label" / "Row Labels" and NBS's older item names
+    df = ns.food_prices(item="beans brown", start="2024-11", end="2024-12").set_index("date")[
+        "price"
+    ]
+    assert df[pd.Timestamp("2024-11-01")] == pytest.approx(2720.96)
+    assert df[pd.Timestamp("2024-12-01")] == pytest.approx(2501.32)
+    zones = ns.food_prices(level="zone", start="2024-12", end="2024-12")
+    assert zones["zone"].nunique() == 6
