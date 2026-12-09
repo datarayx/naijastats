@@ -111,6 +111,9 @@ def _download(url: str) -> bytes:
 
 def _excel_from_release(content: bytes, filename: str) -> tuple[bytes, str]:
     """Return (excel_bytes, excel_filename) from a release file (ZIP or Excel)."""
+    # Check the name first: an .xlsx file is itself a ZIP container internally.
+    if filename.lower().endswith((".xlsx", ".xls")):
+        return content, filename
     if zipfile.is_zipfile(io.BytesIO(content)):
         with zipfile.ZipFile(io.BytesIO(content)) as z:
             names = [
@@ -121,13 +124,12 @@ def _excel_from_release(content: bytes, filename: str) -> tuple[bytes, str]:
             if not names:
                 raise NaijaDataError(f"No Excel tables found inside {filename}")
             return z.read(names[0]), names[0]
-    if filename.lower().endswith((".xlsx", ".xls")):
-        return content, filename
     raise NaijaDataError(f"{filename} is not a ZIP or Excel file")
 
 
 def _read_sheet(excel: bytes, excel_name: str, pattern: str) -> pd.DataFrame:
-    engine = "xlrd" if excel_name.lower().endswith(".xls") else "openpyxl"
+    # Legacy .xls: calamine (pandas has deprecated xlrd). Modern .xlsx: openpyxl.
+    engine = "calamine" if excel_name.lower().endswith(".xls") else "openpyxl"
     try:
         book = pd.ExcelFile(io.BytesIO(excel), engine=engine)
     except Exception as exc:

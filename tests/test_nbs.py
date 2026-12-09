@@ -134,6 +134,13 @@ def test_state_inflation_xls_and_datetime_headers(offline):
         assert len(df) == 6 and df["yoy_pct"].notna().all()
 
 
+def test_state_inflation_standalone_xlsx_release(offline):
+    # Feb-Jun 2025 releases are a bare .xlsx file, which is itself a ZIP container internally
+    df = ns.state_inflation(month="2025-06")
+    assert offline == [JUN_TABLES]
+    assert len(df) == 6 and df["yoy_pct"].notna().all()
+
+
 def test_state_inflation_range_downloads_each_month(offline):
     df = ns.state_inflation(start="2026-01", end="2026-10")
     assert offline == [JAN, MAR, OCT]  # oldest first, one file per month
