@@ -35,13 +35,26 @@ def session() -> requests.Session:
     return _session
 
 
-def get_json(url: str, params: dict[str, Any] | None = None, timeout: int = DEFAULT_TIMEOUT) -> Any:
+def _get(url: str, params: dict[str, Any] | None = None, timeout: int = DEFAULT_TIMEOUT):
     try:
         resp = session().get(url, params=params, timeout=timeout)
         resp.raise_for_status()
     except requests.RequestException as exc:
         raise NaijaDataError(f"Could not fetch {url}: {exc}") from exc
+    return resp
+
+
+def get_json(url: str, params: dict[str, Any] | None = None, timeout: int = DEFAULT_TIMEOUT) -> Any:
+    resp = _get(url, params=params, timeout=timeout)
     try:
         return resp.json()
     except ValueError as exc:
         raise NaijaDataError(f"{url} did not return JSON") from exc
+
+
+def get_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
+    return _get(url, timeout=timeout).text
+
+
+def get_bytes(url: str, timeout: int = 120) -> bytes:
+    return _get(url, timeout=timeout).content

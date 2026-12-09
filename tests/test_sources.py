@@ -5,7 +5,7 @@ REQUIRED = {"function", "dataset", "publisher", "url", "terms", "status"}
 
 def test_every_public_data_function_has_a_source():
     listed = set(ns.sources()["function"])
-    for fn in ("exchange_rates", "indicator", "states"):
+    for fn in ("exchange_rates", "indicator", "states", "inflation", "state_inflation"):
         assert fn in listed and hasattr(ns, fn)
 
 
@@ -19,4 +19,5 @@ def test_required_fields_present_and_filled():
 def test_status_filter():
     ready = ns.sources(status="ready")
     assert set(ready["status"]) == {"ready"}
-    assert {"inflation", "food_prices"} <= set(ns.sources(status="planned")["function"])
+    assert {"inflation", "state_inflation"} <= set(ready["function"])
+    assert "food_prices" in set(ns.sources(status="planned")["function"])
