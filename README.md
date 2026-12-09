@@ -11,7 +11,7 @@
 [![Docs](https://img.shields.io/badge/docs-datarayx.github.io%2Fnaijastats-blue)](https://datarayx.github.io/naijastats/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Status: alpha (v0.3).** Function names may still change before v1.0. Breaking changes are listed
+> **Status: alpha (v0.4).** Function names may still change before v1.0. Breaking changes are listed
 > in the [changelog](CHANGELOG.md). Data are fetched live from the publishers, so values match what
 > they currently publish.
 

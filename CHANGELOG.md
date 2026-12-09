@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-09)
 - **CBN exchange-rate archive.** `ns.exchange_rates()` now reaches back to **December 2001**: give
   an early `start` (e.g. `"2001-12-10"`) and it reads the full CBN archive, cached for the session.
   Without `start` it still returns the latest few weeks from the small feed.
