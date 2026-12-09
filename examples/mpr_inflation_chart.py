@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib.dates as mdates
 import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
+import pandas as pd
 
 import naijastats as ns
 
@@ -58,7 +59,20 @@ for col, color, name in (("mpr", BLUE, "MPR"), ("inflation", ORANGE, "Inflation"
         fontweight="bold",
         va="center",
     )
-ax.set_ylim(0, max(df["mpr"].max(), df["inflation"].max()) * 1.12)
+top = max(df["mpr"].max(), df["inflation"].max()) * 1.12
+ax.set_ylim(0, top)
+# NBS rebased the CPI (2024 = 100) in January 2025: part of that month's drop is the new method
+rebase = pd.Timestamp("2025-01-01")
+if df.index.min() < rebase <= df.index.max():
+    ax.axvline(rebase, color="#9e9e9e", lw=1, ls=(0, (3, 3)), zorder=2)
+    ax.text(
+        rebase,
+        top * 0.97,
+        "  NBS rebased the CPI\n  (2024 = 100) in Jan 2025",
+        fontsize=8.5,
+        color=INK2,
+        va="top",
+    )
 ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
 ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 7)))
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))

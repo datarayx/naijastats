@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write  # pushes the images to the gallery-charts branch for review
 
 jobs:
   charts:
@@ -22,7 +22,12 @@ jobs:
           for f in ../examples/*_chart.py; do
             echo "::group::$f"; python "$f"; echo "::endgroup::"
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gallery-charts
-          path: out/*.png
+      - name: Push images to the gallery-charts branch (review, then copy to docs/assets)
+        run: |
+          cd out
+          git init -q -b gallery-charts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.png
+          git commit -q -m "Gallery charts from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gallery-charts
