@@ -7,7 +7,7 @@ Real analyses made with naijastats, each with the full code to reproduce it.
 - [![Interest rates vs inflation](../assets/mpr-inflation.png)](mpr-inflation.md)
 
     **[Interest rates vs inflation](mpr-inflation.md)**
-    CBN's MPR against NBS inflation: from 7 points below to 9 points above.
+    CBN's MPR against NBS inflation: from 11 points below to 9 points above.
 
 - [![The naira against the US dollar](../assets/naira-usd.png)](naira-usd.md)
 
