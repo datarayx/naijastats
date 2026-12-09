@@ -25,28 +25,22 @@ first_positive = df.index[df["real"] > 0].min()
 BLUE, ORANGE, INK, INK2 = "#257de0", "#e8590c", "#191919", "#666666"
 fig, ax = plt.subplots(figsize=(10, 6.2), dpi=150)
 fig.subplots_adjust(left=0.07, right=0.86, top=0.80, bottom=0.14)
-ax.fill_between(
-    df.index,
-    df["mpr"],
-    df["inflation"],
-    where=df["real"] > 0,
-    color=BLUE,
-    alpha=0.10,
-    lw=0,
-    zorder=1,
-    interpolate=True,
-)
-ax.fill_between(
-    df.index,
-    df["mpr"],
-    df["inflation"],
-    where=df["real"] <= 0,
-    color=ORANGE,
-    alpha=0.10,
-    lw=0,
-    zorder=1,
-    interpolate=True,
-)
+# Shade on a daily grid so the shading follows the MPR steps and the inflation line exactly
+days = pd.date_range(df.index[0], df.index[-1], freq="D")
+mpr_d = df["mpr"].reindex(days, method="ffill")
+infl_d = df["inflation"].reindex(days).interpolate("time")
+for positive, color in ((True, BLUE), (False, ORANGE)):
+    ax.fill_between(
+        days,
+        mpr_d,
+        infl_d,
+        where=(mpr_d > infl_d) == positive,
+        color=color,
+        alpha=0.10,
+        lw=0,
+        zorder=1,
+        interpolate=True,
+    )
 ax.plot(df.index, df["mpr"], color=BLUE, lw=2.4, drawstyle="steps-post", zorder=3)
 ax.plot(df.index, df["inflation"], color=ORANGE, lw=2.4, zorder=3)
 for col, color, name in (("mpr", BLUE, "MPR"), ("inflation", ORANGE, "Inflation")):
@@ -87,13 +81,13 @@ fig.text(
 )
 subtitle = (
     f"Monetary Policy Rate and headline inflation (year-on-year), "
-    f"{df.index[0]:%b %Y}–{df.index[-1]:%b %Y}. Shaded: the gap between them"
+    f"{df.index[0]:%b %Y}–{df.index[-1]:%b %Y}. Shaded: MPR minus inflation"
 )
 fig.text(0.04, 0.885, subtitle, fontsize=11, color=INK2)
 fig.text(
     0.04,
     0.04,
-    "Source: CBN (MPR), NBS (CPI, 2024 = 100) via naijastats  ·  pip install naijastats",
+    "Source: CBN (Monetary Policy Rate), NBS (headline inflation) via naijastats  ·  pip install naijastats",
     fontsize=8.5,
     color=INK2,
 )
