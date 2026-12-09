@@ -9,6 +9,7 @@ Quick start
 >>> states = ns.states()                                # 36 states + FCT reference table
 """
 
+from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
 from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.food import food_items, food_prices, food_releases
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
@@ -22,7 +23,10 @@ __version__ = "0.3.0"
 __all__ = [
     "INDICATORS",
     "SOURCES",
+    "StaleCacheWarning",
     "__version__",
+    "cache_info",
+    "clear_cache",
     "cpi_releases",
     "exchange_rates",
     "food_items",
@@ -35,6 +39,7 @@ __all__ = [
     "list_indicators",
     "money_supply",
     "nfem_rates",
+    "set_cache_dir",
     "sources",
     "state_inflation",
     "states",

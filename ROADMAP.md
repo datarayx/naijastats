@@ -17,7 +17,7 @@
 - [x] Historical exchange-rate archive (daily from December 2001, with a `suspect` flag)
 - [x] NFEM official market rate: high/low/close, deals and turnover
 - [x] Monetary policy rate, money supply, interbank rates
-- [ ] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
+- [x] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
 
 ## v0.5: More NBS series
 - [ ] GDP by sector (quarterly)

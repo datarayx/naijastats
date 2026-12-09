@@ -57,6 +57,21 @@ def test_interbank_rates_live():
     assert v[(pd.Timestamp("2026-12-08"), "obb")] == pytest.approx(19.99)
 
 
+def test_cache_live(tmp_path):
+    from naijastats import _http
+
+    saved = dict(_http._cache)
+    try:
+        ns.set_cache_dir(tmp_path)
+        first = ns.interest_rates("mpr")
+        second = ns.interest_rates("mpr")
+        assert first.equals(second)
+        assert len(ns.cache_info()) == 1
+        assert ns.clear_cache() == 1
+    finally:
+        _http._cache.update(saved)
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

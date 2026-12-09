@@ -37,6 +37,7 @@ ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
 ns.sources()  # where every dataset comes from
+ns.set_cache_dir()  # optional: keep downloads on disk for offline and classroom use
 ```
 
 ## Why

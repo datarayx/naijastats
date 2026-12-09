@@ -33,6 +33,7 @@ theme:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
+  - Working offline: offline.md
   - Datasets:
       - Inflation (NBS): datasets/inflation.md
       - Food prices (NBS): datasets/food-prices.md

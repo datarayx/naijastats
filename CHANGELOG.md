@@ -15,6 +15,10 @@
 - New `ns.interest_rates()`: Monetary Policy Rate, Treasury bill, deposit and lending rates,
   monthly from 2006.
 - New `ns.interbank_rates()`: daily OBB, call and term rates from 2001, with a `suspect` flag.
+- **Local cache for offline and classroom use.** `ns.set_cache_dir()` keeps every download on disk
+  and reuses it for 24 hours (configurable); if a source is unreachable the last copy is used
+  with a `StaleCacheWarning`. Also `ns.cache_info()`, `ns.clear_cache()` and the
+  `NAIJASTATS_CACHE_DIR` environment variable. Off by default.
 
 ## 0.3.0 (2026-12-09)
 - **NBS food prices.** New `ns.food_prices()`: average prices of about 42 food items from the
