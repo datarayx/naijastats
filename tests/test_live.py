@@ -81,7 +81,7 @@ def test_gdp_live():
     assert tot.loc["2024-01-01"] == pytest.approx(80606.53)  # checked against the CBN page
     # children add up to their parent (within rounding) for every year
     v = real.pivot(index="date", columns="sector", values="value")
-    for parent in {p for p in hierarchy.values() if p}:
+    for parent in {p for p in hierarchy.values() if pd.notna(p)}:
         kids = [s for s, p in hierarchy.items() if p == parent]
         gap = (v[kids].sum(axis=1) - v[parent]).abs() / v[parent]
         assert gap.max() < 0.01, parent
