@@ -29,6 +29,11 @@ Real analyses made with naijastats, each with the full code to reproduce it.
   [Open in Colab](https://colab.research.google.com/github/datarayx/naijastats/blob/main/examples/exchange_rate_pass_through.ipynb)
   to run it in your browser.
 
+- [**Nigeria vs its peers: growth and inflation**](../notebooks/nigeria_vs_peers.ipynb):
+  Nigeria, Ghana, Kenya, South Africa and Egypt since 2000, including growth per person once
+  population growth is taken out. Add any country with one line.
+  [Open in Colab](https://colab.research.google.com/github/datarayx/naijastats/blob/main/examples/nigeria_vs_peers.ipynb)
+
 ## Add yours
 
 Made something with naijastats? Add it to the gallery: put the script in `examples/` and a page in
