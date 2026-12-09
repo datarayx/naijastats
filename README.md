@@ -15,7 +15,7 @@ copying numbers out of PDFs and websites.
 ## Install
 
 ```bash
-pip install naijastats        # once published to PyPI
+pip install naijastats
 # or, from source:
 pip install git+https://github.com/datarayx/naijastats
 ```
