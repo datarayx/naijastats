@@ -1,6 +1,6 @@
 # Roadmap
 
-## v0.1 (this release)
+## v0.1
 - [x] CBN official exchange rates (recent window), long and wide formats
 - [x] World Bank indicators for Nigeria with friendly aliases and peer-country comparison
 - [x] States / FCT / geopolitical zones reference table
