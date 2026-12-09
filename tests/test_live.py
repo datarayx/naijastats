@@ -72,6 +72,26 @@ def test_cache_live(tmp_path):
         _http._cache.update(saved)
 
 
+def test_gdp_live():
+    tree = ns.gdp_sectors()
+    hierarchy = dict(zip(tree["sector"], tree["parent"]))
+    real = ns.gdp(start=1981)
+    assert real["date"].dt.year.min() == 1981
+    tot = real[real["sector"] == "gdp"].set_index("date")["value"]
+    assert tot.loc["2024-01-01"] == pytest.approx(80606.53)  # checked against the CBN page
+    # children add up to their parent (within rounding) for every year
+    v = real.pivot(index="date", columns="sector", values="value")
+    for parent in {p for p in hierarchy.values() if p}:
+        kids = [s for s, p in hierarchy.items() if p == parent]
+        gap = (v[kids].sum(axis=1) - v[parent]).abs() / v[parent]
+        assert gap.max() < 0.01, parent
+    q = ns.gdp("gdp", frequency="quarterly")
+    assert q["date"].min() == pd.Timestamp("2010-01-01")
+    assert q[q["date"].dt.year == 2023]["value"].sum() == pytest.approx(
+        tot.loc["2023-01-01"], rel=1e-4
+    )
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

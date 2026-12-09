@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **GDP by sector.** New `ns.gdp()`: real and nominal GDP for 57 activities (from total GDP down
+  to e.g. cement or telecoms), annual from 1981 and quarterly from 2010, in billions of naira
+  (2010 base, via CBN). New `ns.gdp_sectors()` lists the sectors and how they nest.
+
 ## 0.4.0 (2026-12-09)
 - **CBN exchange-rate archive.** `ns.exchange_rates()` now reaches back to **December 2001**: give
   an early `start` (e.g. `"2001-12-10"`) and it reads the full CBN archive, cached for the session.

@@ -66,6 +66,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "gdp": {
+        "dataset": "GDP by economic activity (~55 sectors), real and nominal, 2010 base year",
+        "publisher": "Central Bank of Nigeria (CBN), from NBS national accounts",
+        "url": "https://www.cbn.gov.ng/rates/RealGDP.html",
+        "endpoint": "https://www.cbn.gov.ng/api/GetAllRealGDP (and GetAllNominalGDP)",
+        "frequency": "Annual and quarterly",
+        "coverage": "Annual 1981-2024, quarterly 2010-2024; billions of naira",
+        "terms": "Public information published by CBN; cite CBN and NBS as the source",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",

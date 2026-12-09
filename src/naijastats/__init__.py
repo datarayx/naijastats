@@ -12,6 +12,7 @@ Quick start
 from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
 from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.food import food_items, food_prices, food_releases
+from naijastats.gdp import gdp, gdp_sectors
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
 from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.sources import SOURCES, sources
@@ -32,6 +33,8 @@ __all__ = [
     "food_items",
     "food_prices",
     "food_releases",
+    "gdp",
+    "gdp_sectors",
     "indicator",
     "inflation",
     "interbank_rates",

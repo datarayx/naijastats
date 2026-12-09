@@ -20,7 +20,8 @@
 - [x] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
 
 ## v0.5: More NBS series
-- [ ] GDP by sector (quarterly)
+- [x] GDP by sector, 2010 base (annual 1981–2024, quarterly 2010–2024, via CBN)
+- [ ] GDP on NBS's 2019 base (rebased 2025), latest quarters
 - [ ] Labour force statistics
 
 ## v0.6: Health and household surveys (headline indicators)
