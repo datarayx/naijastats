@@ -1,0 +1,59 @@
+# naijastats
+
+**Official Nigerian statistics as tidy pandas DataFrames, with every number traceable to its source.**
+
+```bash
+pip install naijastats
+```
+
+```python
+import naijastats as ns
+
+ns.exchange_rates("USD")                 # CBN official rates
+ns.indicator("inflation", start=2000)    # World Bank series for Nigeria
+ns.states(zone="South South")            # states, capitals, zones (offline)
+ns.sources()                             # where every dataset comes from
+```
+
+![The naira against the US dollar, 2000–2025](assets/naira-usd.png)
+
+*Made with three lines of naijastats. [See the code](gallery/naira-usd.md).*
+
+## Why naijastats?
+
+Nigerian research and reporting often run on numbers copied by hand from PDFs, press releases and old
+spreadsheets. That is slow, error-prone and hard to check. naijastats fetches the numbers straight from
+the publishers and returns them ready for analysis.
+
+- **Every dataset has a source.** See the [Sources](sources.md) page or run `ns.sources()`.
+- **Nothing is guessed.** Values come from the publisher; unsupported data are marked *planned*.
+- **Analysis-ready.** Long, tidy tables with real dates and numbers, for pandas, statsmodels,
+  pyfixest, or export to Excel, Stata and R.
+- **Tested daily** against the real CBN and World Bank APIs.
+
+## Who it's for
+
+- **Researchers and students** writing papers and theses on the Nigerian economy
+- **Lecturers** who want real Nigerian data for statistics and econometrics classes
+- **Analysts and journalists** who need up-to-date, citable figures
+- **Developers** building dashboards on Nigerian indicators
+
+## What's covered
+
+| Dataset | Function | Source | Status |
+|---|---|---|---|
+| Official exchange rates | `exchange_rates()` | Central Bank of Nigeria | ✅ ready |
+| World Bank indicators | `indicator()` | World Bank | ✅ ready |
+| States, capitals, zones | `states()`, `zones()` | Constitution; ISO 3166-2:NG | ✅ ready |
+| CPI and inflation by state | `inflation()` | National Bureau of Statistics | 🛠 planned (v0.2) |
+| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | 🛠 planned (v0.2) |
+
+!!! note "Status: alpha"
+    naijastats is young (v0.1). Function names may change before v1.0; every change is listed in the
+    [changelog](https://github.com/datarayx/naijastats/blob/main/CHANGELOG.md).
+    [Request a dataset](https://github.com/datarayx/naijastats/issues/new?template=data_request.md)
+    or [help build it](contributing.md).
+
+---
+
+Created and maintained by **Dr Kenneth Apeh** and **[Datarayx Insight](https://datarayx.tech)**, Abuja, Nigeria.

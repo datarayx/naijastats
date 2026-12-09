@@ -9,17 +9,20 @@ Quick start
 """
 
 from naijastats.cbn import exchange_rates
+from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "INDICATORS",
+    "SOURCES",
     "__version__",
     "exchange_rates",
     "indicator",
     "list_indicators",
+    "sources",
     "states",
     "zones",
 ]
