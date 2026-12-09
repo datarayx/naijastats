@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- **CBN exchange-rate archive.** `ns.exchange_rates()` now reaches back to **December 2001**: give
+  an early `start` (e.g. `"2001-12-10"`) and it reads the full CBN archive, cached for the session.
+  Without `start` it still returns the latest few weeks from the small feed.
+- New `suspect` column flags likely keying errors in CBN's published figures (about 0.25% of the
+  archive); values are never changed. Old currency labels are mapped to today's, and when CBN
+  publishes a date twice its later entry is kept.
+- `XDR` accepted as an alias for SDR.
+
 ## 0.3.0 (2026-12-09)
 - **NBS food prices.** New `ns.food_prices()`: average prices of about 42 food items from the
   NBS Selected Food Price Watch, national or by geopolitical zone, with month-on-month and

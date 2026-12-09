@@ -14,7 +14,7 @@
 - [x] Daily live data check that opens an issue when a source changes its format
 
 ## v0.4: More CBN series and caching
-- [ ] Historical exchange-rate archive
+- [x] Historical exchange-rate archive (daily from December 2001, with a `suspect` flag)
 - [ ] Monetary policy rate, money supply, interbank rates
 - [ ] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
 

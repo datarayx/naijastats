@@ -19,8 +19,8 @@ Where every dataset in naijastats comes from. This page is generated from the co
 - **Dataset:** Official exchange rates (buying, central, selling)
 - **Publisher:** Central Bank of Nigeria (CBN)
 - **Web page:** <https://www.cbn.gov.ng/rates/ExchRateByCurrency.html>
-- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH
-- **Coverage:** Recent window published by CBN (about the last 6 weeks)
+- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH (recent); .../GetAllExchangeRates (archive)
+- **Coverage:** December 2001 to date (archive); latest few weeks without a start date
 - **How it's fetched:** Live on each call
 
 ### `indicator()`

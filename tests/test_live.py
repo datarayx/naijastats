@@ -13,6 +13,17 @@ def test_cbn_live():
     assert not df.empty and (df["central"] > 0).all()
 
 
+def test_cbn_archive_live():
+    # Figures checked by hand against the CBN archive
+    usd = ns.exchange_rates("USD", start="2001-12-10").set_index("date")
+    assert usd.index.min() <= pd.Timestamp("2001-12-31")
+    assert usd.loc["2002-01-02", "central"] == pytest.approx(112.95)
+    assert usd.loc["2016-06-21", "central"] == pytest.approx(283.5)
+    assert usd.loc["2003-12-09", "suspect"]
+    assert usd["suspect"].mean() < 0.01
+    assert not usd.index.duplicated().any()
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()
