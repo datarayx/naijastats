@@ -7,7 +7,7 @@
 - [x] Offline test suite, CI on Python 3.10–3.13
 
 ## v0.2: National Bureau of Statistics (NBS)
-- [ ] CPI and headline / food / core inflation (national and by state)
+- [x] CPI and headline / food / core inflation (national and by state)
 - [ ] Selected Food Prices Watch (item × state × month)
 - [ ] GDP by sector (quarterly)
 - [ ] Labour force statistics

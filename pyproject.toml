@@ -39,6 +39,7 @@ packages = ["src/naijastats"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["live: hits real public APIs (deselect with -m 'not live')"]
+filterwarnings = ["error::DeprecationWarning:naijastats", "error::FutureWarning:naijastats"]
 
 [tool.ruff]
 line-length = 100

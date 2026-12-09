@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-12-09)
+- **NBS inflation.** New `ns.inflation()`: national CPI and inflation (headline, food, core,
+  all items less farm produce) from January 2023, base 2024 = 100, read from the latest NBS
+  monthly release.
+- New `ns.state_inflation()`: CPI and inflation for all 36 states + FCT, for any release month
+  or range of months.
+- New `ns.cpi_releases()`: list the NBS monthly CPI releases available.
+- Downloads are cached for the session; new dependencies `openpyxl` and `xlrd` for NBS Excel files.
+- Daily live checks now include NBS.
+
 ## 0.1.3 (2026-12-09)
 - Documentation: removed references to other projects.
 

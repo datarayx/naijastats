@@ -11,6 +11,7 @@ import zipfile
 from pathlib import Path
 
 import openpyxl
+import pandas as pd
 
 DATA = Path(__file__).parent / "data"
 RELEASES_HTML = (DATA / "nbs_related_materials.html").read_text(encoding="utf-8")
@@ -65,7 +66,7 @@ def _table5_rows(dates_as_datetime: bool) -> list[list]:
     import datetime as dt
 
     def d(serial):
-        base = dt.datetime(1899, 12, 30)  # noqa: DTZ001 - Excel dates are naive
+        base = pd.Timestamp("1899-12-30").to_pydatetime()  # Excel's day zero
         return base + dt.timedelta(days=serial) if dates_as_datetime else serial
 
     rows = [

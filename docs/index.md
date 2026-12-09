@@ -9,6 +9,8 @@ pip install naijastats
 ```python
 import naijastats as ns
 
+ns.inflation(measure="headline")        # NBS monthly inflation
+ns.state_inflation()                     # inflation in all 36 states + FCT
 ns.exchange_rates("USD")                 # CBN official rates
 ns.indicator("inflation", start=2000)    # World Bank series for Nigeria
 ns.states(zone="South South")            # states, capitals, zones (offline)
@@ -29,7 +31,7 @@ the publishers and returns them ready for analysis.
 - **Nothing is guessed.** Values come from the publisher; unsupported data are marked *planned*.
 - **Analysis-ready.** Long, tidy tables with real dates and numbers, for pandas or
   export to Excel, Stata and R.
-- **Tested daily** against the real CBN and World Bank APIs.
+- **Tested daily** against the real CBN, NBS and World Bank sources.
 
 ## Who it's for
 
@@ -45,11 +47,12 @@ the publishers and returns them ready for analysis.
 | Official exchange rates | `exchange_rates()` | Central Bank of Nigeria | ✅ ready |
 | World Bank indicators | `indicator()` | World Bank | ✅ ready |
 | States, capitals, zones | `states()`, `zones()` | Constitution; ISO 3166-2:NG | ✅ ready |
-| CPI and inflation by state | `inflation()` | National Bureau of Statistics | 🛠 planned (v0.2) |
-| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | 🛠 planned (v0.2) |
+| CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | ✅ ready |
+| Inflation by state | `state_inflation()` | National Bureau of Statistics | ✅ ready |
+| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | 🛠 planned |
 
 !!! note "Status: alpha"
-    naijastats is young (v0.1). Function names may change before v1.0; every change is listed in the
+    naijastats is young (v0.2). Function names may change before v1.0; every change is listed in the
     [changelog](https://github.com/datarayx/naijastats/blob/main/CHANGELOG.md).
     [Request a dataset](https://github.com/datarayx/naijastats/issues/new?template=data_request.md)
     or [help build it](contributing.md).

@@ -29,3 +29,9 @@ def test_nbs_state_inflation_live():
     df = ns.state_inflation(measure="headline")
     assert df["state"].nunique() == 37
     assert set(df["state"]) <= set(ns.states()["state"])
+
+
+def test_nbs_state_inflation_early_2025_tables_live():
+    # Feb-Jun 2025 were published as standalone Excel "CPI Tables" files, not ZIPs
+    df = ns.state_inflation(month="2025-02", measure="headline")
+    assert df["state"].nunique() == 37 and df["yoy_pct"].notna().all()

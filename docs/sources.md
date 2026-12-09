@@ -8,7 +8,8 @@ Where every dataset in naijastats comes from. This page is generated from the co
 | `exchange_rates()` | [Official exchange rates (buying, central, selling)](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `indicator()` | [World Development Indicators and other World Bank series](https://data.worldbank.org/country/nigeria) | World Bank | Annual (most series) | CC BY 4.0 (World Bank open data terms) | ✅ ready |
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
-| `inflation()` | [CPI and inflation (headline, food, core), national and by state](https://nigerianstat.gov.ng/elibrary) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | 🛠 planned |
+| `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
+| `state_inflation()` | [CPI and inflation by state (36 states + FCT): headline and food](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
 | `food_prices()` | [Selected Food Prices Watch (item × state × month)](https://nigerianstat.gov.ng/elibrary) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | 🛠 planned |
 
 ## Details
@@ -42,12 +43,21 @@ Where every dataset in naijastats comes from. This page is generated from the co
 
 ### `inflation()`
 
-- **Dataset:** CPI and inflation (headline, food, core), national and by state
+- **Dataset:** National CPI and inflation: headline, food, core, all items less farm produce
 - **Publisher:** National Bureau of Statistics (NBS)
-- **Web page:** <https://nigerianstat.gov.ng/elibrary>
-- **Retrieved from:** Monthly Excel/PDF releases (parser planned)
-- **Coverage:** Planned for v0.2
-- **How it's fetched:** Planned
+- **Web page:** <https://microdata.nigerianstat.gov.ng/index.php/catalog/154>
+- **Retrieved from:** Monthly CPI release (Excel Table 1) on the NBS Microdata Catalog
+- **Coverage:** January 2023 onward (base 2024 = 100), from the latest release
+- **How it's fetched:** Downloaded from NBS on each call (cached for the session)
+
+### `state_inflation()`
+
+- **Dataset:** CPI and inflation by state (36 states + FCT): headline and food
+- **Publisher:** National Bureau of Statistics (NBS)
+- **Web page:** <https://microdata.nigerianstat.gov.ng/index.php/catalog/154>
+- **Retrieved from:** Monthly CPI release (Excel Table 5) on the NBS Microdata Catalog
+- **Coverage:** One month per NBS release; Excel tables published from February 2025
+- **How it's fetched:** Downloaded from NBS on each call (cached for the session)
 
 ### `food_prices()`
 
@@ -55,7 +65,7 @@ Where every dataset in naijastats comes from. This page is generated from the co
 - **Publisher:** National Bureau of Statistics (NBS)
 - **Web page:** <https://nigerianstat.gov.ng/elibrary>
 - **Retrieved from:** Monthly Excel releases (parser planned)
-- **Coverage:** Planned for v0.2
+- **Coverage:** Planned
 - **How it's fetched:** Planned
 
 ## Our data policy

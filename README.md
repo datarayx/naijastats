@@ -7,7 +7,7 @@
 [![Docs](https://img.shields.io/badge/docs-datarayx.github.io%2Fnaijastats-blue)](https://datarayx.github.io/naijastats/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Status: alpha (v0.1).** Function names may still change before v1.0. Breaking changes are listed
+> **Status: alpha (v0.2).** Function names may still change before v1.0. Breaking changes are listed
 > in the [changelog](CHANGELOG.md). Data are fetched live from the publishers, so values match what
 > they currently publish.
 
@@ -20,6 +20,8 @@ pip install naijastats
 ```python
 import naijastats as ns
 
+ns.inflation(measure="headline")              # NBS monthly inflation, from Jan 2023
+ns.state_inflation()                           # inflation in all 36 states + FCT
 ns.exchange_rates("USD")                       # CBN official rates: buying, central, selling
 ns.exchange_rates(["USD", "GBP", "EUR"], wide=True)
 ns.indicator("inflation", start=2000)          # World Bank series for Nigeria
@@ -40,7 +42,7 @@ the reproducible alternative:
   *planned* rather than approximated.
 - **Analysis-ready.** Long, tidy tables with real dates and numbers, ready for pandas or
   export to Excel, Stata and R.
-- **Tested in CI** on Python 3.10–3.13, plus daily live checks against the real CBN and World Bank APIs.
+- **Tested in CI** on Python 3.10–3.13, plus daily live checks against the real CBN, NBS and World Bank sources.
 
 ## Coverage
 
@@ -49,8 +51,9 @@ the reproducible alternative:
 | Official exchange rates (buying / central / selling) | `exchange_rates()` | Central Bank of Nigeria | Daily, recent window (~6 weeks) | ✅ ready |
 | World Bank indicators for Nigeria (and peers) | `indicator()` | World Bank | Annual, 1960 onward | ✅ ready |
 | States + FCT, capitals, zones, ISO codes | `states()`, `zones()` | Constitution; ISO 3166-2:NG | Static, 37 units | ✅ ready |
-| CPI and inflation, national and by state | `inflation()` | National Bureau of Statistics | Monthly | 🛠 planned (v0.2) |
-| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | Monthly | 🛠 planned (v0.2) |
+| CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | Monthly, Jan 2023 onward | ✅ ready |
+| Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
+| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | Monthly | 🛠 planned |
 | Historical CBN exchange-rate archive, MPR, money supply | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.3) |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).
@@ -61,6 +64,7 @@ The data belong to their publishers. When you use naijastats in a paper, report 
 original source** (for example, *Central Bank of Nigeria* or *World Bank, World Development Indicators*)
 and, if helpful, cite naijastats as the tool used to retrieve it ([CITATION.cff](CITATION.cff)).
 World Bank data are CC BY 4.0. CBN and NBS data are public publications of those agencies.
+For state CPI, NBS advises comparing inflation *rates* across states, not index levels.
 
 
 ## Contributing

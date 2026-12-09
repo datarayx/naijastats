@@ -138,7 +138,7 @@ def _read_sheet(excel: bytes, excel_name: str, pattern: str) -> pd.DataFrame:
         raise NaijaDataError(
             f"Sheet matching {pattern!r} not found in {excel_name} (sheets: {book.sheet_names})"
         )
-    return book.parse(sheet, header=None, dtype=object)
+    return pd.read_excel(book, sheet_name=sheet, header=None, dtype=object)
 
 
 # --------------------------------------------------------------------------- parsers

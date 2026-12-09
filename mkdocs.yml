@@ -34,6 +34,7 @@ nav:
   - Home: index.md
   - Getting started: getting-started.md
   - Datasets:
+      - Inflation (NBS): datasets/inflation.md
       - Exchange rates (CBN): datasets/exchange-rates.md
       - World Bank indicators: datasets/world-bank.md
       - States and zones: datasets/states.md
