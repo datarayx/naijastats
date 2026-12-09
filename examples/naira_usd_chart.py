@@ -4,6 +4,9 @@ Run:  python examples/naira_usd_chart.py   (needs matplotlib: pip install matplo
 Writes naira-usd.png in the current folder.
 """
 
+from pathlib import Path
+
+import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
@@ -47,5 +50,15 @@ fig.text(0.08, 0.86, f"Official exchange rate, naira per US$ (annual average). "
          f"About {ratio:.0f}× weaker over the period.", fontsize=13.5, color=INK2)
 fig.text(0.08, 0.035, "Source: World Bank (PA.NUS.FCRF) via naijastats  ·  pip install naijastats",
          fontsize=10.5, color=INK2)
+# Optional: Datarayx Insight logo, bottom right (used for the gallery image)
+logo_file = Path(__file__).resolve().parents[1] / "docs" / "assets" / "datarayx-logo.png"
+if logo_file.exists():
+    logo = mpimg.imread(logo_file)
+    w = 0.15
+    h = w * logo.shape[0] / logo.shape[1] * (12 / 6.75)
+    lax = fig.add_axes([0.95 - w, 0.032, w, h])
+    lax.imshow(logo)
+    lax.axis("off")
+
 fig.savefig("naira-usd.png", facecolor="white")
 print(f"Saved naira-usd.png ({first}: ₦{d[first]:,.0f} → {last}: ₦{d[last]:,.0f}, {ratio:.1f}×)")
