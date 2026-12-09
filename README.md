@@ -31,6 +31,8 @@ ns.exchange_rates("USD")  # CBN official rates: buying, central, selling
 ns.exchange_rates(["USD", "GBP", "EUR"], wide=True)
 ns.exchange_rates("USD", start="2001-12-10")  # full CBN archive, daily since 2001
 ns.nfem_rates()  # CBN official market rate with high/low, deals and turnover
+ns.interest_rates("mpr")  # Monetary Policy Rate, monthly
+ns.money_supply(["m1", "m2", "m3"])  # money supply, millions of naira
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
@@ -62,7 +64,9 @@ the reproducible alternative:
 | Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
 | Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | Monthly, from late 2024 | ✅ ready |
 | Official market rate (NFEM): rate, high/low/close, deals, turnover | `nfem_rates()` | Central Bank of Nigeria | Daily, from Dec 2024 | ✅ ready |
-| MPR, money supply, interbank rates | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.4) |
+| Money supply (M1, M2, M3) and credit aggregates | `money_supply()` | Central Bank of Nigeria | Monthly from 1993, annual 1960–1992 | ✅ ready |
+| MPR, Treasury bill, deposit and lending rates | `interest_rates()` | Central Bank of Nigeria | Monthly from 2006 | ✅ ready |
+| Interbank rates (OBB, call, term) | `interbank_rates()` | Central Bank of Nigeria | Daily from 2001 | ✅ ready |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).
 

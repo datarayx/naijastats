@@ -35,6 +35,28 @@ def test_nfem_live():
     assert day["total_deals"] == 286
 
 
+def test_money_supply_live():
+    m2 = ns.money_supply("m2").set_index("date")["value"]
+    assert m2.index.min() == pd.Timestamp("1993-01-01")
+    assert m2.loc["2026-10-01"] == pytest.approx(141145348.31)  # checked against the CBN page
+    assert ns.money_supply("m2", frequency="annual")["date"].min() == pd.Timestamp("1960-01-01")
+
+
+def test_interest_rates_live():
+    mpr = ns.interest_rates("mpr").set_index("date")["value"]
+    assert mpr.index.min() == pd.Timestamp("2006-12-01")
+    assert mpr.between(5, 35).all()
+
+
+def test_interbank_rates_live():
+    df = ns.interbank_rates()
+    assert {"call", "obb"} <= set(df["rate"])
+    assert not df.duplicated(["date", "rate"]).any()
+    assert df["suspect"].mean() < 0.01
+    v = df.set_index(["date", "rate"])["value"]
+    assert v[(pd.Timestamp("2026-12-08"), "obb")] == pytest.approx(19.99)
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

@@ -10,6 +10,11 @@
 - `XDR` accepted as an alias for SDR.
 - New `ns.nfem_rates()`: the daily NFEM official market rate (naira per US dollar) from December
   2024, with the day's high, low, close, simple average, deals and turnover.
+- New `ns.money_supply()`: M1, M2, M3, base money and credit aggregates (millions of naira),
+  monthly from 1993 and annual 1960–1992.
+- New `ns.interest_rates()`: Monetary Policy Rate, Treasury bill, deposit and lending rates,
+  monthly from 2006.
+- New `ns.interbank_rates()`: daily OBB, call and term rates from 2001, with a `suspect` flag.
 
 ## 0.3.0 (2026-12-09)
 - **NBS food prices.** New `ns.food_prices()`: average prices of about 42 food items from the

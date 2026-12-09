@@ -11,6 +11,7 @@ Quick start
 
 from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.food import food_items, food_prices, food_releases
+from naijastats.monetary import interbank_rates, interest_rates, money_supply
 from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
@@ -29,7 +30,10 @@ __all__ = [
     "food_releases",
     "indicator",
     "inflation",
+    "interbank_rates",
+    "interest_rates",
     "list_indicators",
+    "money_supply",
     "nfem_rates",
     "sources",
     "state_inflation",

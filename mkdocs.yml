@@ -37,6 +37,7 @@ nav:
       - Inflation (NBS): datasets/inflation.md
       - Food prices (NBS): datasets/food-prices.md
       - Exchange rates (CBN): datasets/exchange-rates.md
+      - Money and interest rates (CBN): datasets/monetary.md
       - World Bank indicators: datasets/world-bank.md
       - States and zones: datasets/states.md
   - Sources: sources.md

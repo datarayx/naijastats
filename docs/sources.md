@@ -7,6 +7,9 @@ Where every dataset in naijastats comes from. This page is generated from the co
 |---|---|---|---|---|---|
 | `exchange_rates()` | [Official exchange rates (buying, central, selling)](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `nfem_rates()` | [NFEM official market rate (N/US$): weighted average, high, low, close, deals, turnover](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
+| `money_supply()` | [Money supply (M1, M2, M3), base money and credit aggregates](https://www.cbn.gov.ng/rates/mnycredit.html) | Central Bank of Nigeria (CBN) | Monthly (annual before 1993) | Public information published by CBN; cite CBN as the source | ✅ ready |
+| `interest_rates()` | [Monetary Policy Rate, Treasury bill, deposit and lending rates](https://www.cbn.gov.ng/rates/mnymktind.html) | Central Bank of Nigeria (CBN) | Monthly | Public information published by CBN; cite CBN as the source | ✅ ready |
+| `interbank_rates()` | [Interbank rates: open buy-back (OBB), call and term rates](https://www.cbn.gov.ng/rates/interbankrates.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `indicator()` | [World Development Indicators and other World Bank series](https://data.worldbank.org/country/nigeria) | World Bank | Annual (most series) | CC BY 4.0 (World Bank open data terms) | ✅ ready |
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
 | `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
@@ -31,6 +34,33 @@ Where every dataset in naijastats comes from. This page is generated from the co
 - **Web page:** <https://www.cbn.gov.ng/rates/ExchRateByCurrency.html>
 - **Retrieved from:** https://www.cbn.gov.ng/api/GetAllNFEM_Rates
 - **Coverage:** December 2024 to date; deals and turnover from March 2026
+- **How it's fetched:** Live on each call
+
+### `money_supply()`
+
+- **Dataset:** Money supply (M1, M2, M3), base money and credit aggregates
+- **Publisher:** Central Bank of Nigeria (CBN)
+- **Web page:** <https://www.cbn.gov.ng/rates/mnycredit.html>
+- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllMoneyAndCreditStats
+- **Coverage:** Monthly from January 1993; annual 1960-1992; millions of naira
+- **How it's fetched:** Live on each call
+
+### `interest_rates()`
+
+- **Dataset:** Monetary Policy Rate, Treasury bill, deposit and lending rates
+- **Publisher:** Central Bank of Nigeria (CBN)
+- **Web page:** <https://www.cbn.gov.ng/rates/mnymktind.html>
+- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllMoneyMarketIndicators
+- **Coverage:** January 2006 to date (MPR from December 2006); percent per year
+- **How it's fetched:** Live on each call
+
+### `interbank_rates()`
+
+- **Dataset:** Interbank rates: open buy-back (OBB), call and term rates
+- **Publisher:** Central Bank of Nigeria (CBN)
+- **Web page:** <https://www.cbn.gov.ng/rates/interbankrates.html>
+- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllInterbankRates
+- **Coverage:** August 2001 to date (term rates end between 2017 and 2025); percent
 - **How it's fetched:** Live on each call
 
 ### `indicator()`
