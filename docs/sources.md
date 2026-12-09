@@ -6,6 +6,7 @@ Where every dataset in naijastats comes from. This page is generated from the co
 | Function | Dataset | Publisher | Frequency | Licence / terms | Status |
 |---|---|---|---|---|---|
 | `exchange_rates()` | [Official exchange rates (buying, central, selling)](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
+| `nfem_rates()` | [NFEM official market rate (N/US$): weighted average, high, low, close, deals, turnover](https://www.cbn.gov.ng/rates/ExchRateByCurrency.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `indicator()` | [World Development Indicators and other World Bank series](https://data.worldbank.org/country/nigeria) | World Bank | Annual (most series) | CC BY 4.0 (World Bank open data terms) | ✅ ready |
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
 | `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
@@ -21,6 +22,15 @@ Where every dataset in naijastats comes from. This page is generated from the co
 - **Web page:** <https://www.cbn.gov.ng/rates/ExchRateByCurrency.html>
 - **Retrieved from:** https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH (recent); .../GetAllExchangeRates (archive)
 - **Coverage:** December 2001 to date (archive); latest few weeks without a start date
+- **How it's fetched:** Live on each call
+
+### `nfem_rates()`
+
+- **Dataset:** NFEM official market rate (N/US$): weighted average, high, low, close, deals, turnover
+- **Publisher:** Central Bank of Nigeria (CBN)
+- **Web page:** <https://www.cbn.gov.ng/rates/ExchRateByCurrency.html>
+- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllNFEM_Rates
+- **Coverage:** December 2024 to date; deals and turnover from March 2026
 - **How it's fetched:** Live on each call
 
 ### `indicator()`

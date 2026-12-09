@@ -72,6 +72,34 @@ naijastats **never changes a rate CBN published**. It only:
   before), the euro at ₦755,240.93 on 5 December 2005. Genuine moves such as the June 2016 and June
   2023 devaluations are not flagged, because the weekly median moves with them.
 
+## Official market rate (NFEM): `ns.nfem_rates()`
+
+The **Nigerian Foreign Exchange Market (NFEM)** rate is the naira–dollar rate set by trading each
+business day, which CBN publishes with the day's range and volume.
+
+```python
+ns.nfem_rates()  # every day CBN publishes, from December 2024
+ns.nfem_rates(start="2026-01-01")
+```
+
+| column | description |
+|---|---|
+| `date` | business day |
+| `nfem_rate` | the NFEM rate: volume-weighted average of the day's trades (₦ per US$) |
+| `high`, `low`, `close` | the day's highest, lowest and closing rate (₦ per US$) |
+| `simple_avg` | simple (unweighted) average rate (₦ per US$) |
+| `interbank_turnover_usd`, `interbank_deals` | turnover (US$) and number of deals in the interbank segment |
+| `total_turnover_usd`, `total_deals` | turnover (US$) and number of deals across the NFEM |
+
+Deals and turnover are reported **from March 2026**. Before that, CBN's feed shows a deal count of 0
+with blank turnover, meaning "not reported", so naijastats returns those as missing (NaN) rather
+than zero. CBN lists a few days twice with identical figures; each day appears once here. On a
+handful of days the published close or average sits slightly outside the day's high–low range;
+those values are kept as published.
+
+`ns.exchange_rates("USD")["central"]` and `ns.nfem_rates()["nfem_rate"]` are close but not
+identical: the first is CBN's official central rate, the second the market's weighted average.
+
 ## Coverage and caveats
 
 - **Daily, from 10 December 2001** for the US dollar, pound, euro, yen, CFA and WAUA; other

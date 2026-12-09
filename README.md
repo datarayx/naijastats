@@ -30,6 +30,7 @@ ns.food_prices(item="rice")  # NBS average food prices, national and by zone
 ns.exchange_rates("USD")  # CBN official rates: buying, central, selling
 ns.exchange_rates(["USD", "GBP", "EUR"], wide=True)
 ns.exchange_rates("USD", start="2001-12-10")  # full CBN archive, daily since 2001
+ns.nfem_rates()  # CBN official market rate with high/low, deals and turnover
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
@@ -60,6 +61,7 @@ the reproducible alternative:
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | Monthly, Jan 2023 onward | ✅ ready |
 | Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
 | Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | Monthly, from late 2024 | ✅ ready |
+| Official market rate (NFEM): rate, high/low/close, deals, turnover | `nfem_rates()` | Central Bank of Nigeria | Daily, from Dec 2024 | ✅ ready |
 | MPR, money supply, interbank rates | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.4) |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).

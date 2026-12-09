@@ -169,3 +169,70 @@ def exchange_rates(
     if wide:
         return df.pivot(index="date", columns="currency", values=value).sort_index()
     return df
+
+
+# --------------------------------------------------------------------------- NFEM
+
+CBN_NFEM_URL = "https://www.cbn.gov.ng/api/GetAllNFEM_Rates"
+
+# CBN field -> naijastats column, in the order CBN's page shows them
+_NFEM_FIELDS = {
+    "weightedAvgRate": "nfem_rate",
+    "highestrate": "high",
+    "lowestrate": "low",
+    "closingrate": "close",
+    "simpleAvgRate": "simple_avg",
+    "interBank_Total_Turnover": "interbank_turnover_usd",
+    "noOfDeals_InterBank": "interbank_deals",
+    "nfeM_Total_Turnover": "total_turnover_usd",
+    "noOfDeals": "total_deals",
+}
+NFEM_COLUMNS = ["date", *_NFEM_FIELDS.values()]
+
+
+def nfem_rates(start: str | None = None, end: str | None = None) -> pd.DataFrame:
+    """Daily Nigerian Foreign Exchange Market (NFEM) rates for the US dollar, from CBN.
+
+    The NFEM rate is the official market rate CBN publishes each business day (a
+    volume-weighted average of the day's trades), with the day's high, low, close, simple
+    average, number of deals and turnover.
+
+    Parameters
+    ----------
+    start, end : str, optional
+        Inclusive date bounds, e.g. ``"2025-06-01"``. Default: everything CBN publishes
+        (from December 2024).
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``date, nfem_rate, high, low, close, simple_avg, interbank_turnover_usd,
+        interbank_deals, total_turnover_usd, total_deals``. Rates are naira per US dollar;
+        turnover is in US dollars. Deals and turnover are missing (NaN) on days CBN did not
+        report them (before March 2026), rather than the placeholder 0 in the CBN feed.
+    """
+    records = get_json(CBN_NFEM_URL)
+    if not isinstance(records, list):
+        raise NaijaDataError("Unexpected CBN NFEM response: expected a list of records")
+    if not records:
+        return pd.DataFrame(columns=NFEM_COLUMNS)
+    df = pd.DataFrame.from_records(records)
+    missing = {"ratedate", *_NFEM_FIELDS} - set(df.columns)
+    if missing:
+        raise NaijaDataError(f"Unexpected CBN NFEM response: missing fields {sorted(missing)}")
+    if "id" in df.columns:
+        df = df.assign(_id=pd.to_numeric(df["id"], errors="coerce")).sort_values(
+            "_id", kind="stable"
+        )
+    out = pd.DataFrame({"date": pd.to_datetime(df["ratedate"], format="%B-%d-%Y", errors="coerce")})
+    for field, col in _NFEM_FIELDS.items():
+        out[col] = pd.to_numeric(df[field].replace("", None), errors="coerce").to_numpy()
+    # the feed shows 0 deals on days when deals and turnover were not reported
+    unreported = out["total_turnover_usd"].isna()
+    out.loc[unreported, "total_deals"] = float("nan")
+    out = out.dropna(subset=["date"]).drop_duplicates("date", keep="last")
+    if start is not None:
+        out = out[out["date"] >= pd.Timestamp(start)]
+    if end is not None:
+        out = out[out["date"] <= pd.Timestamp(end)]
+    return out.sort_values("date").reset_index(drop=True)

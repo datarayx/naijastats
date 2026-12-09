@@ -9,7 +9,7 @@ Quick start
 >>> states = ns.states()                                # 36 states + FCT reference table
 """
 
-from naijastats.cbn import exchange_rates
+from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.food import food_items, food_prices, food_releases
 from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.sources import SOURCES, sources
@@ -30,6 +30,7 @@ __all__ = [
     "indicator",
     "inflation",
     "list_indicators",
+    "nfem_rates",
     "sources",
     "state_inflation",
     "states",

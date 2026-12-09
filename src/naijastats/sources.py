@@ -22,6 +22,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "nfem_rates": {
+        "dataset": "NFEM official market rate (N/US$): weighted average, high, low, close, deals, turnover",
+        "publisher": "Central Bank of Nigeria (CBN)",
+        "url": "https://www.cbn.gov.ng/rates/ExchRateByCurrency.html",
+        "endpoint": "https://www.cbn.gov.ng/api/GetAllNFEM_Rates",
+        "frequency": "Daily (business days)",
+        "coverage": "December 2024 to date; deals and turnover from March 2026",
+        "terms": "Public information published by CBN; cite CBN as the source",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",

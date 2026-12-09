@@ -24,6 +24,17 @@ def test_cbn_archive_live():
     assert not usd.index.duplicated().any()
 
 
+def test_nfem_live():
+    df = ns.nfem_rates()
+    assert df["date"].min() <= pd.Timestamp("2024-12-31")
+    assert not df["date"].duplicated().any()
+    assert df["nfem_rate"].between(500, 5000).all()
+    # checked by hand against the CBN page
+    day = df.set_index("date").loc["2026-12-08"]
+    assert day["nfem_rate"] == pytest.approx(1389.9583, abs=0.0001)
+    assert day["total_deals"] == 286
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

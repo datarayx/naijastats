@@ -15,6 +15,7 @@
 
 ## v0.4: More CBN series and caching
 - [x] Historical exchange-rate archive (daily from December 2001, with a `suspect` flag)
+- [x] NFEM official market rate: high/low/close, deals and turnover
 - [ ] Monetary policy rate, money supply, interbank rates
 - [ ] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
 
