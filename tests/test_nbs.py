@@ -114,7 +114,11 @@ def test_inflation_header_one_row_lower(monkeypatch):
     import io
 
     raw = pd.read_excel(
-        io.BytesIO(make_xlsx(extra_top_row=True)), sheet_name="Table1", header=None, dtype=object
+        io.BytesIO(make_xlsx(extra_top_row=True)),
+        sheet_name="Table1",
+        header=None,
+        dtype=object,
+        engine="openpyxl",
     )
     df = nbs._parse_table1(raw)
     assert df[(df["date"] == "2026-10-01") & (df["measure"] == "headline")]["yoy_pct"].iloc[
@@ -125,7 +129,9 @@ def test_inflation_header_one_row_lower(monkeypatch):
 def test_inflation_tolerates_spacer_row():
     import io
 
-    raw = pd.read_excel(io.BytesIO(make_xlsx()), sheet_name="Table1", header=None, dtype=object)
+    raw = pd.read_excel(
+        io.BytesIO(make_xlsx()), sheet_name="Table1", header=None, dtype=object, engine="openpyxl"
+    )
     sep = raw.index[raw.iloc[:, 1].astype(str).str.startswith("September")][0]
     spacer = pd.DataFrame([[None] * raw.shape[1]], columns=raw.columns)
     raw = pd.concat([raw.iloc[:sep], spacer, raw.iloc[sep:]], ignore_index=True)
