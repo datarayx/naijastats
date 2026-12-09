@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3 (2026-12-09)
+- Documentation: removed references to other projects.
+
 ## 0.1.2 (2026-12-09)
 - README: removed the Related projects section.
 

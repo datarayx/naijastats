@@ -19,7 +19,6 @@
 
 ## v0.4: Health and household surveys (headline indicators)
 - [ ] NDHS / MICS state-level indicators
-- [ ] Links to microdata loaders (e.g. LSMS_Library, pdhs) rather than duplicating them
 
 ## Teaching
 - [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises

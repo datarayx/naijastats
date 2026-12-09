@@ -39,7 +39,3 @@ import naijastats as ns
 my_data = pd.DataFrame({"state": ["Lagos", "Kano", "Rivers"], "value": [10, 20, 30]})
 my_data.merge(ns.states(), on="state").groupby("zone")["value"].mean()
 ```
-
-!!! tip "Need LGAs, wards or constituencies?"
-    Use [naija-data](https://pypi.org/project/naija-data/), which covers all 774 LGAs and 8,809 wards.
-    The two packages work well together.

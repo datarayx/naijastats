@@ -38,8 +38,8 @@ the reproducible alternative:
   (`ns.sources()`) and on the [Sources page](https://datarayx.github.io/naijastats/sources/).
 - **Nothing is guessed.** Values come straight from the publisher. Anything not yet supported is marked
   *planned* rather than approximated.
-- **Analysis-ready.** Long, tidy tables with real dates and numbers, ready for pandas, statsmodels,
-  pyfixest or export to Excel, Stata and R.
+- **Analysis-ready.** Long, tidy tables with real dates and numbers, ready for pandas or
+  export to Excel, Stata and R.
 - **Tested in CI** on Python 3.10–3.13, plus daily live checks against the real CBN and World Bank APIs.
 
 ## Coverage

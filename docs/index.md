@@ -27,8 +27,8 @@ the publishers and returns them ready for analysis.
 
 - **Every dataset has a source.** See the [Sources](sources.md) page or run `ns.sources()`.
 - **Nothing is guessed.** Values come from the publisher; unsupported data are marked *planned*.
-- **Analysis-ready.** Long, tidy tables with real dates and numbers, for pandas, statsmodels,
-  pyfixest, or export to Excel, Stata and R.
+- **Analysis-ready.** Long, tidy tables with real dates and numbers, for pandas or
+  export to Excel, Stata and R.
 - **Tested daily** against the real CBN and World Bank APIs.
 
 ## Who it's for
