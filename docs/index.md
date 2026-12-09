@@ -1,3 +1,5 @@
+![naijastats: official Nigerian statistics from NBS, CBN and the World Bank as tidy pandas DataFrames](assets/banner.png)
+
 # naijastats
 
 **Official Nigerian statistics as tidy pandas DataFrames, with every number traceable to its source.**

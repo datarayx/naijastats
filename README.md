@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/datarayx/naijastats/main/docs/assets/banner.png" alt="naijastats: official Nigerian statistics from NBS, CBN and the World Bank as tidy pandas DataFrames" width="100%">
+</p>
+
 # naijastats
 
 **Official Nigerian statistics as tidy pandas DataFrames, with every number traceable to its source.**
@@ -7,7 +11,7 @@
 [![Docs](https://img.shields.io/badge/docs-datarayx.github.io%2Fnaijastats-blue)](https://datarayx.github.io/naijastats/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Status: alpha (v0.2).** Function names may still change before v1.0. Breaking changes are listed
+> **Status: alpha (v0.3).** Function names may still change before v1.0. Breaking changes are listed
 > in the [changelog](CHANGELOG.md). Data are fetched live from the publishers, so values match what
 > they currently publish.
 
