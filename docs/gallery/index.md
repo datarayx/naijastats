@@ -21,6 +21,12 @@ Real analyses made with naijastats, each with the full code to reproduce it.
 
 </div>
 
+## Notebooks
+
+- [**Exchange-rate pass-through to inflation**](https://github.com/datarayx/naijastats/blob/main/examples/exchange_rate_pass_through.ipynb):
+  annual (World Bank, from 1962) and monthly (CBN and NBS, 2023–2026) regressions with HAC
+  standard errors, caveats and exercises. Good for an econometrics class.
+
 ## Add yours
 
 Made something with naijastats? Add it to the gallery: put the script in `examples/` and a page in
