@@ -43,3 +43,4 @@ filterwarnings = ["error::DeprecationWarning:naijastats", "error::FutureWarning:
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["docs", "*.md"]  # keep ruff away from Markdown (it broke --8<-- includes)

@@ -21,7 +21,7 @@ Requires `pip install naijastats matplotlib`. The script updates itself: it alwa
 latest year the World Bank has published.
 
 ```python
---8 < --"examples/naira_usd_chart.py"
+--8<-- "examples/naira_usd_chart.py"
 ```
 
 **Source:** World Bank, *Official exchange rate (LCU per US$, period average)*, indicator PA.NUS.FCRF.

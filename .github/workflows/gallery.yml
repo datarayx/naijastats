@@ -1,0 +1,28 @@
+name: Gallery charts
+
+# Run by hand to regenerate the gallery images from the example scripts with live data.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e . matplotlib
+      - name: Run every example chart
+        run: |
+          mkdir -p out && cd out
+          for f in ../examples/*_chart.py; do
+            echo "::group::$f"; python "$f"; echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gallery-charts
+          path: out/*.png
