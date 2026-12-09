@@ -37,3 +37,9 @@ To preview this website locally: `pip install mkdocs-material` then `mkdocs serv
 The full guide is in
 [CONTRIBUTING.md](https://github.com/datarayx/naijastats/blob/main/CONTRIBUTING.md). Every merged
 contributor is credited in the release notes.
+
+## When a data source changes
+
+Every morning a GitHub Action downloads real data from each source and checks known figures. If a
+publisher changes a file layout, it opens an issue labelled `upstream-change` (one at a time) and
+closes it once the check passes again. Those issues are a good place to start contributing.
