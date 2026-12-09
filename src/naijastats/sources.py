@@ -67,15 +67,15 @@ SOURCES: dict[str, dict[str, str]] = {
         "status": "ready",
     },
     "food_prices": {
-        "dataset": "Selected Food Prices Watch (item × state × month)",
+        "dataset": "Selected Food Price Watch: average prices of ~42 food items, national and by zone",
         "publisher": "National Bureau of Statistics (NBS)",
-        "url": "https://nigerianstat.gov.ng/elibrary",
-        "endpoint": "Monthly Excel releases (parser planned)",
+        "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/162",
+        "endpoint": "Monthly Food Price Watch release (Excel tables) on the NBS Microdata Catalog",
         "frequency": "Monthly",
-        "coverage": "Planned",
+        "coverage": "Releases with Excel tables, from late 2024; national, six zones, highest/lowest state",
         "terms": "Public NBS publications; cite NBS",
-        "retrieval": "Planned",
-        "status": "planned",
+        "retrieval": "Downloaded from NBS on each call (cached for the session)",
+        "status": "ready",
     },
 }
 

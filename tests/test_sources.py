@@ -20,4 +20,5 @@ def test_status_filter():
     ready = ns.sources(status="ready")
     assert set(ready["status"]) == {"ready"}
     assert {"inflation", "state_inflation"} <= set(ready["function"])
-    assert "food_prices" in set(ns.sources(status="planned")["function"])
+    assert "food_prices" in set(ready["function"])
+    assert ns.sources(status="planned").empty

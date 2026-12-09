@@ -4,8 +4,8 @@ Reference table of Nigeria's **36 states and the Federal Capital Territory**, bu
 (works offline).
 
 ```python
-ns.states(zone=None)   # 37 rows; optionally filter to one zone
-ns.zones()             # the six geopolitical zones with state counts
+ns.states(zone=None)  # 37 rows; optionally filter to one zone
+ns.zones()  # the six geopolitical zones with state counts
 ```
 
 ## Output of `states()`

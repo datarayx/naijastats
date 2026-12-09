@@ -14,6 +14,7 @@ states were below it.
 
 ```python
 import naijastats as ns
+
 st = ns.state_inflation(measure="headline")
 ```
 
@@ -22,7 +23,7 @@ st = ns.state_inflation(measure="headline")
 Requires `pip install naijastats matplotlib`. It always plots the latest NBS release.
 
 ```python
---8<-- "examples/state_inflation_chart.py"
+--8 < --"examples/state_inflation_chart.py"
 ```
 
 **Source:** National Bureau of Statistics, *CPI and Inflation Report*, October 2026, Table 5.

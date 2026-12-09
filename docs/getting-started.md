@@ -50,9 +50,9 @@ ghana = ns.indicator("inflation", start=2010, country="GHA")
 So the usual tools just work:
 
 ```python
-cpi.plot(x="year", y="value", title="Nigeria inflation (%)")   # chart
-cpi.to_csv("nigeria_inflation.csv", index=False)                 # Excel / R / Stata
-cpi.to_stata("nigeria_inflation.dta")                             # Stata directly
+cpi.plot(x="year", y="value", title="Nigeria inflation (%)")  # chart
+cpi.to_csv("nigeria_inflation.csv", index=False)  # Excel / R / Stata
+cpi.to_stata("nigeria_inflation.dta")  # Stata directly
 ```
 
 ## Check where the data come from

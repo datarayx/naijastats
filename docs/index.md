@@ -9,12 +9,12 @@ pip install naijastats
 ```python
 import naijastats as ns
 
-ns.inflation(measure="headline")        # NBS monthly inflation
-ns.state_inflation()                     # inflation in all 36 states + FCT
-ns.exchange_rates("USD")                 # CBN official rates
-ns.indicator("inflation", start=2000)    # World Bank series for Nigeria
-ns.states(zone="South South")            # states, capitals, zones (offline)
-ns.sources()                             # where every dataset comes from
+ns.inflation(measure="headline")  # NBS monthly inflation
+ns.state_inflation()  # inflation in all 36 states + FCT
+ns.exchange_rates("USD")  # CBN official rates
+ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
+ns.states(zone="South South")  # states, capitals, zones (offline)
+ns.sources()  # where every dataset comes from
 ```
 
 ![The naira against the US dollar, 2000–2025](assets/naira-usd.png)
@@ -49,7 +49,7 @@ the publishers and returns them ready for analysis.
 | States, capitals, zones | `states()`, `zones()` | Constitution; ISO 3166-2:NG | ✅ ready |
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | ✅ ready |
 | Inflation by state | `state_inflation()` | National Bureau of Statistics | ✅ ready |
-| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | 🛠 planned |
+| Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | ✅ ready |
 
 !!! note "Status: alpha"
     naijastats is young (v0.2). Function names may change before v1.0; every change is listed in the

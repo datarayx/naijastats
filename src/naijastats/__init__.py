@@ -10,12 +10,13 @@ Quick start
 """
 
 from naijastats.cbn import exchange_rates
+from naijastats.food import food_items, food_prices, food_releases
 from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "INDICATORS",
@@ -23,6 +24,9 @@ __all__ = [
     "__version__",
     "cpi_releases",
     "exchange_rates",
+    "food_items",
+    "food_prices",
+    "food_releases",
     "indicator",
     "inflation",
     "list_indicators",

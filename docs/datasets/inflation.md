@@ -6,11 +6,11 @@ from the Excel tables in NBS's monthly CPI release.
 ```python
 import naijastats as ns
 
-ns.inflation()                           # national: headline, food, core, all items less farm produce
+ns.inflation()  # national: headline, food, core, all items less farm produce
 ns.inflation(measure="headline", start="2025-01")
-ns.state_inflation()                     # all 36 states + FCT, latest month
+ns.state_inflation()  # all 36 states + FCT, latest month
 ns.state_inflation(start="2026-01", end="2026-10", measure="food")
-ns.cpi_releases()                        # which monthly releases are available
+ns.cpi_releases()  # which monthly releases are available
 ```
 
 ## National inflation: `ns.inflation()`

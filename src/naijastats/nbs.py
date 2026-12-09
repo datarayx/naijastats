@@ -37,7 +37,8 @@ STATE_MEASURES = ("headline", "food")
 _MONTHS = {m.lower(): i for i, m in enumerate(calendar.month_name) if m}
 _MONTH3 = {m[:3]: i for m, i in _MONTHS.items()}
 _TITLE_RE = re.compile(
-    r"\b(" + "|".join(calendar.month_name[1:]) + r")\s+(\d{4})\s+CPI\s+(Report|Tables)\b", re.IGNORECASE
+    r"\b(" + "|".join(calendar.month_name[1:]) + r")\s+(\d{4})\s+CPI\s+(Report|Tables)\b",
+    re.IGNORECASE,
 )
 _BLOCK_RE = re.compile(
     r'class="resource-info"[^>]*\bid="(?P<id>\d+)"[^>]*>(?P<title>.*?)</span>.*?'
@@ -191,11 +192,17 @@ def _month_number(cell) -> int | None:
 def _parse_table1(raw: pd.DataFrame) -> pd.DataFrame:
     """National composite CPI (Table 1) -> long tidy frame."""
     header_row = next(
-        (i for i in range(min(len(raw), 15)) if any("all items index" in _text(v).lower() for v in raw.iloc[i])),
+        (
+            i
+            for i in range(min(len(raw), 15))
+            if any("all items index" in _text(v).lower() for v in raw.iloc[i])
+        ),
         None,
     )
     if header_row is None or header_row + 1 >= len(raw):
-        raise NaijaDataError("Could not find the header of NBS Table 1 (expected 'All Items Index')")
+        raise NaijaDataError(
+            "Could not find the header of NBS Table 1 (expected 'All Items Index')"
+        )
     head, sub = raw.iloc[header_row], raw.iloc[header_row + 1]
 
     starts = [(j, _measure_for(_text(v))) for j, v in enumerate(head) if _text(v)]
@@ -229,7 +236,9 @@ def _parse_table1(raw: pd.DataFrame) -> pd.DataFrame:
             rec = {"date": date, "measure": measure}
             for field in ("index", "index_12m_avg", "mom_pct", "yoy_pct", "avg12m_pct"):
                 c = columns.get((measure, field))
-                rec[field] = pd.to_numeric(row.iloc[c], errors="coerce") if c is not None else float("nan")
+                rec[field] = (
+                    pd.to_numeric(row.iloc[c], errors="coerce") if c is not None else float("nan")
+                )
             if not pd.isna(rec["index"]):
                 records.append(rec)
     df = pd.DataFrame(records)
@@ -249,13 +258,21 @@ def _to_month(cell) -> pd.Timestamp | None:
     return None
 
 
-_STATE_NAMES = {"abuja": "Federal Capital Territory", "fct": "Federal Capital Territory", "fct abuja": "Federal Capital Territory"}
+_STATE_NAMES = {
+    "abuja": "Federal Capital Territory",
+    "fct": "Federal Capital Territory",
+    "fct abuja": "Federal Capital Territory",
+}
 
 
 def _parse_table5(raw: pd.DataFrame) -> pd.DataFrame:
     """State CPI (Table 5) -> long tidy frame for the release month."""
     hdr = next(
-        (i for i in range(min(len(raw), 15)) if any(_text(v).lower() == "state" for v in raw.iloc[i])),
+        (
+            i
+            for i in range(min(len(raw), 15))
+            if any(_text(v).lower() == "state" for v in raw.iloc[i])
+        ),
         None,
     )
     if hdr is None or hdr == 0:
@@ -275,7 +292,13 @@ def _parse_table5(raw: pd.DataFrame) -> pd.DataFrame:
         out = {}
         for c in (start, start + 1):
             lab = _text(labels.iloc[c]).lower()
-            out["food" if lab.startswith("food") else "headline" if lab.startswith("all items") else lab] = c
+            out[
+                "food"
+                if lab.startswith("food")
+                else "headline"
+                if lab.startswith("all items")
+                else lab
+            ] = c
         return out
 
     idx_cols, yoy_cols, mom_cols = pair(cur_col), pair(annual_col), pair(monthly_col)
@@ -315,7 +338,9 @@ def _release_for(month, releases: pd.DataFrame) -> pd.Series:
     hit = releases[releases["month"] == target]
     if hit.empty:
         have = ", ".join(releases["month"].dt.strftime("%Y-%m").head(6))
-        raise NaijaDataError(f"No NBS CPI release with tables for {target:%B %Y}. Latest: {have} ...")
+        raise NaijaDataError(
+            f"No NBS CPI release with tables for {target:%B %Y}. Latest: {have} ..."
+        )
     return hit.iloc[0]
 
 

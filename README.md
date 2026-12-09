@@ -20,14 +20,15 @@ pip install naijastats
 ```python
 import naijastats as ns
 
-ns.inflation(measure="headline")              # NBS monthly inflation, from Jan 2023
-ns.state_inflation()                           # inflation in all 36 states + FCT
-ns.exchange_rates("USD")                       # CBN official rates: buying, central, selling
+ns.inflation(measure="headline")  # NBS monthly inflation, from Jan 2023
+ns.state_inflation()  # inflation in all 36 states + FCT
+ns.food_prices(item="rice")  # NBS average food prices, national and by zone
+ns.exchange_rates("USD")  # CBN official rates: buying, central, selling
 ns.exchange_rates(["USD", "GBP", "EUR"], wide=True)
-ns.indicator("inflation", start=2000)          # World Bank series for Nigeria
-ns.indicator("gdp_growth", country="GHA")      # ...or any peer country
-ns.states(zone="South South")                  # states, capitals, zones, ISO codes (offline)
-ns.sources()                                   # where every dataset comes from
+ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
+ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
+ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
+ns.sources()  # where every dataset comes from
 ```
 
 ## Why
@@ -53,7 +54,7 @@ the reproducible alternative:
 | States + FCT, capitals, zones, ISO codes | `states()`, `zones()` | Constitution; ISO 3166-2:NG | Static, 37 units | ✅ ready |
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | Monthly, Jan 2023 onward | ✅ ready |
 | Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
-| Selected Food Prices Watch | `food_prices()` | National Bureau of Statistics | Monthly | 🛠 planned |
+| Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | Monthly, from late 2024 | ✅ ready |
 | Historical CBN exchange-rate archive, MPR, money supply | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.3) |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).

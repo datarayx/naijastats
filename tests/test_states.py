@@ -13,8 +13,12 @@ def test_thirty_seven_units():
 def test_zone_counts():
     counts = dict(zip(ns.zones()["zone"], ns.zones()["n_states"]))
     assert counts == {
-        "North Central": 7, "North East": 6, "North West": 7,
-        "South East": 5, "South South": 6, "South West": 6,
+        "North Central": 7,
+        "North East": 6,
+        "North West": 7,
+        "South East": 5,
+        "South South": 6,
+        "South West": 6,
     }
 
 

@@ -23,7 +23,12 @@ fig, ax = plt.subplots(figsize=(12, 6.75), dpi=150)
 fig.subplots_adjust(left=0.08, right=0.95, top=0.80, bottom=0.17)
 ax.plot(fx["year"], fx["value"], color=BLUE, lw=3, solid_capstyle="round", zorder=3)
 
-marks = {first: f"₦{d[first]:,.0f}", 2016: "2016 float", 2023: "2023 unification", last: f"₦{d[last]:,.0f}"}
+marks = {
+    first: f"₦{d[first]:,.0f}",
+    2016: "2016 float",
+    2023: "2023 unification",
+    last: f"₦{d[last]:,.0f}",
+}
 for year, label in marks.items():
     if year not in d:
         continue
@@ -31,8 +36,17 @@ for year, label in marks.items():
     text = label if year in (first, last) else f"₦{d[year]:,.0f}\n{label}"
     ha = "center" if year in (first, last) else "right"
     off = (0, 14) if year in (first, last) else (-10, 12)
-    ax.annotate(text, (year, d[year]), xytext=off, textcoords="offset points", ha=ha, va="bottom",
-                fontsize=13, color=INK, fontweight="bold" if year in (first, last) else "normal")
+    ax.annotate(
+        text,
+        (year, d[year]),
+        xytext=off,
+        textcoords="offset points",
+        ha=ha,
+        va="bottom",
+        fontsize=13,
+        color=INK,
+        fontweight="bold" if year in (first, last) else "normal",
+    )
 
 ax.set_ylim(0, max(d.values()) * 1.15)
 ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"₦{v:,.0f}"))
@@ -44,12 +58,29 @@ ax.spines["bottom"].set_color("#bdbdbd")
 ax.tick_params(colors=INK2, labelsize=12, length=0)
 
 ratio = d[last] / d[first]
-fig.text(0.08, 0.92, f"The naira against the US dollar, {first}–{last}",
-         fontsize=22, fontweight="bold", color=INK)
-fig.text(0.08, 0.86, f"Official exchange rate, naira per US$ (annual average). "
-         f"About {ratio:.0f}× weaker over the period.", fontsize=13.5, color=INK2)
-fig.text(0.08, 0.035, "Source: World Bank (PA.NUS.FCRF) via naijastats  ·  pip install naijastats",
-         fontsize=10.5, color=INK2)
+fig.text(
+    0.08,
+    0.92,
+    f"The naira against the US dollar, {first}–{last}",
+    fontsize=22,
+    fontweight="bold",
+    color=INK,
+)
+fig.text(
+    0.08,
+    0.86,
+    f"Official exchange rate, naira per US$ (annual average). "
+    f"About {ratio:.0f}× weaker over the period.",
+    fontsize=13.5,
+    color=INK2,
+)
+fig.text(
+    0.08,
+    0.035,
+    "Source: World Bank (PA.NUS.FCRF) via naijastats  ·  pip install naijastats",
+    fontsize=10.5,
+    color=INK2,
+)
 # Optional: Datarayx Insight logo, bottom right (used for the gallery image)
 logo_file = Path(__file__).resolve().parents[1] / "docs" / "assets" / "datarayx-logo.png"
 if logo_file.exists():

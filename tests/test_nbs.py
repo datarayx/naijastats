@@ -18,7 +18,9 @@ def offline(monkeypatch):
     files = {
         OCT: make_zip(make_xlsx(), "cpi_1New_October2026.xlsx"),
         MAR: make_zip(make_xls(), "cpi_1New_March2026.xls", folder="March_2026"),
-        JAN: make_zip(make_xlsx(extra_top_row=True, dates_as_datetime=True), "cpi_January2026.xlsx"),
+        JAN: make_zip(
+            make_xlsx(extra_top_row=True, dates_as_datetime=True), "cpi_January2026.xlsx"
+        ),
         JUN_TABLES: make_xlsx(),
     }
     calls = []
@@ -36,9 +38,15 @@ def offline(monkeypatch):
 
 # ----------------------------------------------------------------- releases
 
+
 def test_releases_one_usable_file_per_month(offline):
     rel = ns.cpi_releases()
-    assert rel["month"].dt.strftime("%Y-%m").tolist() == ["2026-10", "2026-03", "2026-01", "2025-06"]
+    assert rel["month"].dt.strftime("%Y-%m").tolist() == [
+        "2026-10",
+        "2026-03",
+        "2026-01",
+        "2025-06",
+    ]
     # June 2025: the PDF report is skipped in favour of the Excel "Tables" file
     june = rel[rel["month"] == "2025-06-01"].iloc[0]
     assert june["extension"] == "xlsx" and june["kind"] == "tables"
@@ -68,6 +76,7 @@ def test_releases_layout_change_is_reported(monkeypatch):
 
 # ----------------------------------------------------------------- national (Table 1)
 
+
 def test_inflation_matches_published_october_2026(offline):
     df = ns.inflation()
     oct26 = df[df["date"] == "2026-10-01"].set_index("measure")
@@ -82,7 +91,15 @@ def test_inflation_matches_published_october_2026(offline):
 
 def test_inflation_columns_years_and_filters(offline):
     df = ns.inflation(measure="headline", start="2026-01")
-    assert list(df.columns) == ["date", "measure", "index", "index_12m_avg", "mom_pct", "yoy_pct", "avg12m_pct"]
+    assert list(df.columns) == [
+        "date",
+        "measure",
+        "index",
+        "index_12m_avg",
+        "mom_pct",
+        "yoy_pct",
+        "avg12m_pct",
+    ]
     assert set(df["measure"]) == {"headline"}
     assert df["date"].min() == pd.Timestamp("2026-09-01")
     full = ns.inflation(measure=["headline", "food"])
@@ -96,9 +113,13 @@ def test_inflation_columns_years_and_filters(offline):
 def test_inflation_header_one_row_lower(monkeypatch):
     import io
 
-    raw = pd.read_excel(io.BytesIO(make_xlsx(extra_top_row=True)), sheet_name="Table1", header=None, dtype=object)
+    raw = pd.read_excel(
+        io.BytesIO(make_xlsx(extra_top_row=True)), sheet_name="Table1", header=None, dtype=object
+    )
     df = nbs._parse_table1(raw)
-    assert df[(df["date"] == "2026-10-01") & (df["measure"] == "headline")]["yoy_pct"].iloc[0] == pytest.approx(14.06)
+    assert df[(df["date"] == "2026-10-01") & (df["measure"] == "headline")]["yoy_pct"].iloc[
+        0
+    ] == pytest.approx(14.06)
 
 
 def test_inflation_tolerates_spacer_row():
@@ -118,6 +139,7 @@ def test_bad_measure():
 
 
 # ----------------------------------------------------------------- states (Table 5)
+
 
 def test_state_inflation_latest(offline):
     df = ns.state_inflation()

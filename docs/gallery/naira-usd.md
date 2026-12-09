@@ -11,6 +11,7 @@ which the average rate more than doubled between 2023 and 2024.
 
 ```python
 import naijastats as ns
+
 fx = ns.indicator("official_exchange_rate", start=2000)
 ```
 
@@ -20,7 +21,7 @@ Requires `pip install naijastats matplotlib`. The script updates itself: it alwa
 latest year the World Bank has published.
 
 ```python
---8<-- "examples/naira_usd_chart.py"
+--8 < --"examples/naira_usd_chart.py"
 ```
 
 **Source:** World Bank, *Official exchange rate (LCU per US$, period average)*, indicator PA.NUS.FCRF.

@@ -35,3 +35,26 @@ def test_nbs_state_inflation_early_2025_tables_live():
     # Feb-Jun 2025 were published as standalone Excel "CPI Tables" files, not ZIPs
     df = ns.state_inflation(month="2025-02", measure="headline")
     assert df["state"].nunique() == 37 and df["yoy_pct"].notna().all()
+
+
+@pytest.mark.live
+def test_food_prices_latest_live():
+    df = ns.food_prices()
+    assert df["date"].nunique() == 1
+    assert len(df) >= 35
+    assert df["price"].gt(0).all()
+    assert set(df["highest_state"].dropna()) <= set(ns.states()["state"])
+    zones = ns.food_prices(level="zone")
+    assert zones["zone"].nunique() == 6
+
+
+@pytest.mark.live
+def test_food_prices_history_live():
+    # Figures checked by hand against the NBS Excel tables
+    df = ns.food_prices(item=["Agric hen eggs", "Beans Brown"], start="2025-01", end="2025-09").set_index(
+        ["date", "item"]
+    )["price"]
+    assert df[(pd.Timestamp("2025-01-01"), "Beans Brown")] == pytest.approx(2458.53)
+    assert df[(pd.Timestamp("2025-03-01"), "Beans Brown")] == pytest.approx(2616.26)
+    assert df[(pd.Timestamp("2025-08-01"), "Agric hen eggs")] == pytest.approx(254.70)
+    assert df[(pd.Timestamp("2025-09-01"), "Agric hen eggs")] == pytest.approx(248.22)

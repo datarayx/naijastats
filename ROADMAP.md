@@ -8,7 +8,7 @@
 
 ## v0.2: National Bureau of Statistics (NBS)
 - [x] CPI and headline / food / core inflation (national and by state)
-- [ ] Selected Food Prices Watch (item × state × month)
+- [x] Selected Food Price Watch (item × month, national and six zones, highest/lowest state)
 - [ ] GDP by sector (quarterly)
 - [ ] Labour force statistics
 

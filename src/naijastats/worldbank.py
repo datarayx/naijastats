@@ -23,7 +23,10 @@ INDICATORS: dict[str, tuple[str, str]] = {
     "poverty_headcount": ("SI.POV.DDAY", "Poverty headcount at international poverty line (%)"),
     "life_expectancy": ("SP.DYN.LE00.IN", "Life expectancy at birth (years)"),
     "under5_mortality": ("SH.DYN.MORT", "Under-5 mortality rate (per 1,000 live births)"),
-    "official_exchange_rate": ("PA.NUS.FCRF", "Official exchange rate (LCU per US$, period average)"),
+    "official_exchange_rate": (
+        "PA.NUS.FCRF",
+        "Official exchange rate (LCU per US$, period average)",
+    ),
 }
 
 

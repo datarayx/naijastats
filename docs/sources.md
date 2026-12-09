@@ -10,7 +10,7 @@ Where every dataset in naijastats comes from. This page is generated from the co
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
 | `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
 | `state_inflation()` | [CPI and inflation by state (36 states + FCT): headline and food](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
-| `food_prices()` | [Selected Food Prices Watch (item × state × month)](https://nigerianstat.gov.ng/elibrary) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | 🛠 planned |
+| `food_prices()` | [Selected Food Price Watch: average prices of ~42 food items, national and by zone](https://microdata.nigerianstat.gov.ng/index.php/catalog/162) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
 
 ## Details
 
@@ -61,12 +61,12 @@ Where every dataset in naijastats comes from. This page is generated from the co
 
 ### `food_prices()`
 
-- **Dataset:** Selected Food Prices Watch (item × state × month)
+- **Dataset:** Selected Food Price Watch: average prices of ~42 food items, national and by zone
 - **Publisher:** National Bureau of Statistics (NBS)
-- **Web page:** <https://nigerianstat.gov.ng/elibrary>
-- **Retrieved from:** Monthly Excel releases (parser planned)
-- **Coverage:** Planned
-- **How it's fetched:** Planned
+- **Web page:** <https://microdata.nigerianstat.gov.ng/index.php/catalog/162>
+- **Retrieved from:** Monthly Food Price Watch release (Excel tables) on the NBS Microdata Catalog
+- **Coverage:** Releases with Excel tables, from late 2024; national, six zones, highest/lowest state
+- **How it's fetched:** Downloaded from NBS on each call (cached for the session)
 
 ## Our data policy
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (2026-12-09)
+- **NBS food prices.** New `ns.food_prices()`: average prices of about 42 food items from the
+  NBS Selected Food Price Watch, national or by geopolitical zone, with month-on-month and
+  year-on-year change and the highest- and lowest-priced state for each item.
+- New `ns.food_items()` (the items covered) and `ns.food_releases()` (the releases available).
+- Handles releases that cover two months (August–September 2025) and titles without a year.
+
 ## 0.2.0 (2026-12-09)
 - **NBS inflation.** New `ns.inflation()`: national CPI and inflation (headline, food, core,
   all items less farm produce) from January 2023, base 2024 = 100, read from the latest NBS
