@@ -30,6 +30,13 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: false
+      include: ["notebooks/*.ipynb"]
+      include_source: true  # adds a download button
+
 nav:
   - Home: index.md
   - Getting started: getting-started.md
@@ -46,6 +53,7 @@ nav:
   - Gallery:
       - gallery/index.md
       - Interest rates vs inflation: gallery/mpr-inflation.md
+      - "Notebook: exchange-rate pass-through": notebooks/exchange_rate_pass_through.ipynb
       - The naira vs the US dollar: gallery/naira-usd.md
       - Inflation by state: gallery/state-inflation.md
   - Cite naijastats: cite.md
