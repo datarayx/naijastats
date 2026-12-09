@@ -78,7 +78,8 @@ reports.
 - **Base year 2024 = 100.** NBS rebased the CPI in early 2025 (new basket of 934 items, 13 COICOP
   divisions). The national series runs from January 2023 on the new base. Figures published before
   the rebasing (on the 2009 base) are **not** mixed in.
-- **State data** are available for each release that includes Excel tables, from early 2025.
+- **State data** are available for every release from **February 2025** (checked daily against NBS).
+- Releases before the rebasing (2024 and earlier, on the 2009 base) are excluded automatically.
 - Values are exactly as published by NBS; nothing is estimated or filled in.
 
 **Source:** National Bureau of Statistics, *Consumer Price Index and Inflation* (NGA-NBS-CPI),

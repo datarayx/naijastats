@@ -6,7 +6,8 @@
   monthly release.
 - New `ns.state_inflation()`: CPI and inflation for all 36 states + FCT, for any release month
   or range of months.
-- New `ns.cpi_releases()`: list the NBS monthly CPI releases available.
+- New `ns.cpi_releases()`: list the NBS monthly CPI releases available (2024-base releases only;
+  older 2009-base files are excluded so the two bases are never mixed).
 - Downloads are cached for the session; new dependencies `openpyxl` and `python-calamine` for NBS Excel files (pandas 2.2 or newer).
 - Daily live checks now include NBS.
 

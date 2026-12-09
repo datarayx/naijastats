@@ -48,7 +48,16 @@ def test_releases_one_usable_file_per_month(offline):
 
 def test_releases_all_documents(offline):
     allrel = ns.cpi_releases(with_tables_only=False)
-    assert len(allrel) == 5 and "pdf" in set(allrel["extension"])
+    assert len(allrel) == 6 and "pdf" in set(allrel["extension"])
+
+
+def test_old_2009_base_releases_are_excluded(offline):
+    # December 2024 tables use the old 2009 base and must never be mixed in
+    assert pd.Timestamp("2024-12-01") not in set(ns.cpi_releases()["month"])
+    df = ns.state_inflation(end="2026-01")  # open-ended range must not reach 2024
+    assert df["date"].min() >= pd.Timestamp("2025-01-01")
+    with pytest.raises(NaijaDataError, match="No NBS CPI release"):
+        ns.state_inflation(month="2024-12")
 
 
 def test_releases_layout_change_is_reported(monkeypatch):

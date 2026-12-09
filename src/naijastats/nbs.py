@@ -27,6 +27,10 @@ from naijastats._http import NaijaDataError, get_bytes, get_text
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials"
 
+# NBS rebased the CPI to 2024 = 100 from the January 2025 release. Earlier releases use the
+# old 2009 base and are excluded so the two bases are never mixed.
+REBASE_START = pd.Timestamp("2025-01-01")
+
 MEASURES = ("headline", "food", "core", "all_less_farm")
 STATE_MEASURES = ("headline", "food")
 
@@ -83,8 +87,9 @@ def cpi_releases(with_tables_only: bool = True) -> pd.DataFrame:
     Parameters
     ----------
     with_tables_only : bool, default True
-        Keep only releases that contain Excel tables (ZIP or XLSX/XLS), one row per month.
-        Set to False to list every CPI document, including PDF-only reports.
+        Keep only releases on the 2024 = 100 base (from January 2025) that contain Excel
+        tables (ZIP or XLSX/XLS), one row per month. Set to False to list every CPI document,
+        including PDF-only reports and older releases on the 2009 base.
 
     Returns
     -------
@@ -94,7 +99,7 @@ def cpi_releases(with_tables_only: bool = True) -> pd.DataFrame:
     df = _parse_releases(get_text(CATALOG_URL))
     if not with_tables_only:
         return df
-    usable = df[df["extension"].isin(("zip",) + _EXCEL_EXT)].copy()
+    usable = df[df["extension"].isin(("zip", *_EXCEL_EXT)) & (df["month"] >= REBASE_START)].copy()
     # Prefer the ZIP "Report" (it bundles the tables); fall back to a standalone "Tables" file.
     usable["rank"] = (usable["extension"] != "zip").astype(int)
     usable = usable.sort_values(["month", "rank"], ascending=[False, True])
