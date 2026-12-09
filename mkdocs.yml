@@ -42,6 +42,7 @@ nav:
   - Gallery:
       - gallery/index.md
       - The naira vs the US dollar: gallery/naira-usd.md
+      - Inflation by state: gallery/state-inflation.md
   - Cite naijastats: cite.md
   - Contributing: contributing.md
 

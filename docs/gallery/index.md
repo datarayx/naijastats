@@ -9,6 +9,11 @@ Real analyses made with naijastats, each with the full code to reproduce it.
     **[The naira against the US dollar, 2000–2025](naira-usd.md)**
     Official annual rate from the World Bank: about 15× weaker in 25 years.
 
+- [![Inflation by state, October 2026](../assets/state-inflation.png)](state-inflation.md)
+
+    **[Inflation by state, October 2026](state-inflation.md)**
+    NBS state CPI: from 6.1% in Taraba to 28.7% in Imo.
+
 </div>
 
 ## Add yours
