@@ -20,12 +20,13 @@ jobs:
         run: |
           mkdir -p out && cd out
           for f in ../examples/*_chart.py; do
-            echo "::group::$f"; python "$f"; echo "::endgroup::"
+            echo "::group::$f"; python "$f" || echo "::warning::$f failed (a source may be down)"; echo "::endgroup::"
           done
       - name: Run every example notebook (executed copies go to the review branch)
         run: |
           for nb in examples/*.ipynb; do
-            jupyter nbconvert --to notebook --execute "$nb" --output-dir out --ExecutePreprocessor.timeout=600
+            jupyter nbconvert --to notebook --execute "$nb" --output-dir out --ExecutePreprocessor.timeout=600 \
+              || echo "::warning::$nb failed (a source may be down)"
           done
       - name: Push images to the gallery-charts branch (review, then copy to docs/assets)
         run: |
@@ -33,6 +34,6 @@ jobs:
           git init -q -b gallery-charts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.png *.ipynb
+          git add -A .
           git commit -q -m "Gallery charts from ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gallery-charts

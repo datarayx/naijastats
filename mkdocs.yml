@@ -54,6 +54,7 @@ nav:
       - gallery/index.md
       - Interest rates vs inflation: gallery/mpr-inflation.md
       - "Notebook: exchange-rate pass-through": notebooks/exchange_rate_pass_through.ipynb
+      - "Notebook: Nigeria vs peers": notebooks/nigeria_vs_peers.ipynb
       - The naira vs the US dollar: gallery/naira-usd.md
       - Inflation by state: gallery/state-inflation.md
   - Cite naijastats: cite.md
