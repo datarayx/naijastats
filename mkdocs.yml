@@ -35,7 +35,7 @@ plugins:
   - mkdocs-jupyter:
       execute: false
       include: ["notebooks/*.ipynb"]
-      include_source: true  # adds a download button
+      include_source: true  # publishes the .ipynb next to the page (linked from the notebook)
 
 nav:
   - Home: index.md
