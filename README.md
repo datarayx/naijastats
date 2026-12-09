@@ -59,7 +59,7 @@ the reproducible alternative:
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | Monthly, Jan 2023 onward | ✅ ready |
 | Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
 | Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | Monthly, from late 2024 | ✅ ready |
-| Historical CBN exchange-rate archive, MPR, money supply | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.3) |
+| Historical CBN exchange-rate archive, MPR, money supply | – | Central Bank of Nigeria | Daily / monthly | 🛠 planned (v0.4) |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).
 
