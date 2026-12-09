@@ -15,14 +15,14 @@
 ## v0.3: More CBN series and caching
 - [ ] Historical exchange-rate archive
 - [ ] Monetary policy rate, money supply, interbank rates
-- [ ] Local disk cache (`nd.set_cache_dir(...)`) for offline and classroom use
+- [ ] Local disk cache (`ns.set_cache_dir(...)`) for offline and classroom use
 
 ## v0.4: Health and household surveys (headline indicators)
 - [ ] NDHS / MICS state-level indicators
 - [ ] Links to microdata loaders (e.g. LSMS_Library, pdhs) rather than duplicating them
 
 ## Teaching
-- [ ] `naijadata.datasets`: cleaned, documented teaching datasets with exercises
+- [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises
 - [ ] Example notebooks: inflation and exchange-rate pass-through, state comparisons
 
 ## Publication

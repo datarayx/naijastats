@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use naijadata, please cite it as below, and cite the original data publishers."
-title: "naijadata: Nigerian statistics as tidy pandas DataFrames"
+message: "If you use naijastats, please cite it as below, and cite the original data publishers."
+title: "naijastats: Nigerian statistics as tidy pandas DataFrames"
 type: software
 version: 0.1.0
 license: MIT
@@ -8,5 +8,5 @@ authors:
   - family-names: Apeh
     given-names: Kenneth
     affiliation: Datarayx Insight
-repository-code: "https://github.com/datarayx/naijadata"
+repository-code: "https://github.com/datarayx/naijastats"
 keywords: [Nigeria, statistics, econometrics, open data, Python]

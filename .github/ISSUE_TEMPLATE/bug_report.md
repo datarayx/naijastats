@@ -8,12 +8,12 @@ labels: bug
 
 **Code to reproduce**
 ```python
-import naijadata as nd
+import naijastats as ns
 ```
 
 **What did you expect?**
 
 **Versions**
-- naijadata:  (`python -c "import naijadata; print(naijadata.__version__)"`)
+- naijastats:  (`python -c "import naijastats; print(naijastats.__version__)"`)
 - Python:
 - Operating system:

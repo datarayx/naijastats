@@ -12,7 +12,7 @@ from collections.abc import Iterable
 
 import pandas as pd
 
-from naijadata._http import NaijaDataError, get_json
+from naijastats._http import NaijaDataError, get_json
 
 CBN_RATES_URL = "https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH"
 

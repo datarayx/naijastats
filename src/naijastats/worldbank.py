@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from naijadata._http import NaijaDataError, get_json
+from naijastats._http import NaijaDataError, get_json
 
 WB_URL = "https://api.worldbank.org/v2/country/{country}/indicator/{code}"
 

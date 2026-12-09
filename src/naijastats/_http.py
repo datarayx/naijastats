@@ -8,7 +8,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-USER_AGENT = "naijadata (+https://pypi.org/project/naijadata/)"
+USER_AGENT = "naijastats (+https://pypi.org/project/naijastats/)"
 DEFAULT_TIMEOUT = 30
 
 

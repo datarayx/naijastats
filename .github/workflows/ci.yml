@@ -19,7 +19,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check src tests
-      - run: pytest -m "not live" --cov=naijadata --cov-report=term-missing
+      - run: pytest -m "not live" --cov=naijastats --cov-report=term-missing
 
   live:
     # Real-API smoke tests; informative only, so an upstream outage doesn't block PRs.

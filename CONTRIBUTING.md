@@ -1,4 +1,4 @@
-# Contributing to naijadata
+# Contributing to naijastats
 
 Thank you for helping make Nigerian data easier to use. Contributions of
 every size are welcome: code, documentation, bug reports, new data sources,
@@ -14,8 +14,8 @@ teaching examples, or just telling us what data you need.
 ## Development setup
 
 ```bash
-git clone https://github.com/datarayx/naijadata
-cd naijadata
+git clone https://github.com/datarayx/naijastats
+cd naijastats
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest -m "not live"      # fast offline tests
@@ -25,7 +25,7 @@ ruff check src tests
 
 ## Adding a new source
 
-1. Create a module in `src/naijadata/` (e.g. `nbs.py`). Fetch with `naijadata._http.get_json`
+1. Create a module in `src/naijastats/` (e.g. `nbs.py`). Fetch with `naijastats._http.get_json`
    (or add a similar helper for CSV/Excel) so timeouts, retries and errors stay consistent.
 2. Return a **tidy** DataFrame: one row per observation, lowercase snake_case column names,
    real `datetime`/numeric dtypes, and a clear unit in the column name or docstring.

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "naijadata"
+name = "naijastats"
 dynamic = ["version"]
 description = "Nigerian economic and social statistics as tidy pandas DataFrames (CBN, World Bank and reference data)."
 readme = "README.md"
@@ -27,14 +27,14 @@ dependencies = ["pandas>=1.5", "requests>=2.28"]
 dev = ["pytest>=7", "pytest-cov", "ruff"]
 
 [project.urls]
-Homepage = "https://github.com/datarayx/naijadata"
-Issues = "https://github.com/datarayx/naijadata/issues"
+Homepage = "https://github.com/datarayx/naijastats"
+Issues = "https://github.com/datarayx/naijastats/issues"
 
 [tool.hatch.version]
-path = "src/naijadata/__init__.py"
+path = "src/naijastats/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/naijadata"]
+packages = ["src/naijastats"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
