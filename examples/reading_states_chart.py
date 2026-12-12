@@ -1,0 +1,72 @@
+"""Gallery example: children who can read, by state, from MICS 2021 (UNICEF).
+
+Run:  python examples/reading_states_chart.py   (needs matplotlib: pip install matplotlib)
+Writes reading-states.png in the current folder.
+"""
+
+from pathlib import Path
+
+import matplotlib.image as mpimg
+import matplotlib.pyplot as plt
+
+import naijastats as ns
+
+# 1. Data: share of children aged 7-14 with foundational reading skills, by state (MICS 2021)
+df = ns.unicef("foundational_reading", level="state")
+df = df.merge(ns.states()[["state", "zone"]], left_on="area", right_on="state")
+year = int(df["year"].iloc[0])
+df["region"] = df["zone"].str.startswith("North").map({True: "North", False: "South"})
+df = df.sort_values("value")
+df["label"] = df["area"].replace({"Federal Capital Territory": "FCT"})
+
+# 2. Chart
+NORTH, SOUTH, INK, INK2 = "#c2410c", "#257de0", "#191919", "#666666"
+fig, ax = plt.subplots(figsize=(9, 11), dpi=150)
+fig.subplots_adjust(left=0.2, right=0.93, top=0.88, bottom=0.07)
+colors = df["region"].map({"North": NORTH, "South": SOUTH})
+ax.barh(df["label"], df["value"], color=colors, height=0.68, zorder=3)
+for y, (v, c) in enumerate(zip(df["value"], colors)):
+    ax.text(v + 0.6, y, f"{v:.1f}", va="center", fontsize=8.5, color=INK)
+ax.set_xlim(0, df["value"].max() * 1.12)
+ax.set_ylim(-0.6, len(df) - 0.1)
+ax.xaxis.set_visible(False)
+for side in ("top", "right", "bottom", "left"):
+    ax.spines[side].set_visible(False)
+ax.tick_params(axis="y", length=0, labelsize=9, colors=INK)
+# legend as coloured words
+fig.text(0.2, 0.895, "■ Northern states", color=NORTH, fontsize=10, fontweight="bold")
+fig.text(0.4, 0.895, "■ Southern states", color=SOUTH, fontsize=10, fontweight="bold")
+
+north_avg = df.loc[df["region"] == "North", "value"].median()
+south_avg = df.loc[df["region"] == "South", "value"].median()
+fig.text(0.04, 0.96, "Can children read? By state", fontsize=20, fontweight="bold", color=INK)
+fig.text(
+    0.04,
+    0.93,
+    f"% of children aged 7-14 who can read a simple text, MICS {year}. "
+    f"Median state: North {north_avg:.0f}%, South {south_avg:.0f}%",
+    fontsize=10.5,
+    color=INK2,
+)
+fig.text(
+    0.04,
+    0.025,
+    "Source: NBS and UNICEF, MICS 2021 (foundational learning skills), via naijastats  ·  "
+    "pip install naijastats",
+    fontsize=8,
+    color=INK2,
+)
+
+# Optional: Datarayx Insight logo, bottom right (used for the gallery image)
+logo_file = Path(__file__).resolve().parents[1] / "docs" / "assets" / "datarayx-logo.png"
+if logo_file.exists():
+    logo = mpimg.imread(logo_file)
+    w = 0.2
+    h = w * logo.shape[0] / logo.shape[1] * (9 / 11)
+    lax = fig.add_axes([0.96 - w, 0.01, w, h])
+    lax.imshow(logo)
+    lax.axis("off")
+
+fig.savefig("reading-states.png", facecolor="white")
+print(f"MICS {year}: median North {north_avg}%, South {south_avg}%")
+print(df[["area", "zone", "value", "ci_low", "ci_high"]].to_string(index=False))
