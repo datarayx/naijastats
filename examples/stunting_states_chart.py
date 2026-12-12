@@ -11,12 +11,14 @@ import matplotlib.pyplot as plt
 
 import naijastats as ns
 
-# 1. Data: stunting by state in the latest survey that has state figures, plus the national rate
-states = ns.dhs("stunting", level="state")
-survey = states.loc[states["year"].idxmax(), "survey"]
-df = states[states["survey"] == survey].merge(
-    ns.states()[["state", "zone"]], left_on="area", right_on="state"
-)
+# 1. Data: stunting by state in the 2024 DHS, plus the national rate.
+# Why 2024 and not the newer 2025 DHS: in 2025 the published nutrition figures for Imo are 0-0.8%
+# (stunting, wasting and underweight), against about 17% stunting in 2013, 2018 and 2024 - a
+# measurement problem in that state's data. The 2024 round is the latest with sound state figures.
+SURVEY = "NG2024DHS"
+states = ns.dhs("stunting", level="state", survey=SURVEY)
+survey = SURVEY
+df = states.merge(ns.states()[["state", "zone"]], left_on="area", right_on="state")
 year = int(df["year"].iloc[0])
 national = ns.dhs("stunting", survey=survey)["value"].item()
 df["region"] = df["zone"].str.startswith("North").map({True: "North", False: "South"})

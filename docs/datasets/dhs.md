@@ -60,6 +60,11 @@ DHS: 1990, 2003, 2008, 2013, 2018, 2024, 2025. MIS: 2010, 2015, 2021. Sample des
 definitions are kept comparable by DHS, but check the survey reports before comparing very old
 rounds, and remember that each figure is a survey estimate with a confidence interval.
 
+!!! warning "Imo, 2025 DHS: child nutrition figures"
+    The 2025 DHS reports 0–0.8% stunting, wasting and underweight for Imo, against about 17%
+    stunting in 2013, 2018 and 2024. naijastats returns the figures as published; check the DHS
+    final report before using them, or use the 2024 round for state comparisons of nutrition.
+
 ## Citation (required by The DHS Program)
 
 Please cite the DHS Program in any work that uses these figures:
