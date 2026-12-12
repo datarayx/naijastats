@@ -4,6 +4,11 @@ Real analyses made with naijastats, each with the full code to reproduce it.
 
 <div class="grid cards" markdown>
 
+- [![Oil and the naira](../assets/oil-naira.png)](oil-naira.md)
+
+    **[Oil and the naira](oil-naira.md)**
+    Oil price, oil production and the naira since 2006, with the three oil crashes marked.
+
 - [![Interest rates vs inflation](../assets/mpr-inflation.png)](mpr-inflation.md)
 
     **[Interest rates vs inflation](mpr-inflation.md)**

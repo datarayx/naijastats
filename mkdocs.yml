@@ -53,6 +53,7 @@ nav:
   - Sources: sources.md
   - Gallery:
       - gallery/index.md
+      - Oil and the naira: gallery/oil-naira.md
       - Interest rates vs inflation: gallery/mpr-inflation.md
       - "Notebook: exchange-rate pass-through": notebooks/exchange_rate_pass_through.ipynb
       - "Notebook: Nigeria vs peers": notebooks/nigeria_vs_peers.ipynb
