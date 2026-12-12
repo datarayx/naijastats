@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- **Crude oil.** New `ns.crude_oil()`: Bonny Light price (US$ per barrel) and Nigeria's oil
+  production and exports (million barrels per day), monthly from January 2006, from CBN.
+  `frequency="daily"` gives the daily price from October 2009, with a `suspect` flag for likely
+  keying errors.
+
 ## 0.5.0 (2026-12-12)
 - **GDP by sector.** New `ns.gdp()`: real and nominal GDP for 57 activities and groups (from
   total GDP down to e.g. cement or telecoms), in billions of naira. By default the current NBS

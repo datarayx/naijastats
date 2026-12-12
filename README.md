@@ -35,6 +35,7 @@ ns.nfem_rates()  # CBN official market rate with high/low, deals and turnover
 ns.interest_rates("mpr")  # Monetary Policy Rate, monthly
 ns.money_supply(["m1", "m2", "m3"])  # money supply, millions of naira
 ns.gdp(["agriculture", "industry", "services"], wide=True)  # GDP by sector (NBS, 2019 base)
+ns.crude_oil()  # Bonny Light price, oil production and exports, monthly from 2006
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
@@ -71,6 +72,7 @@ the reproducible alternative:
 | MPR, Treasury bill, deposit and lending rates | `interest_rates()` | Central Bank of Nigeria | Monthly from 2006 | ✅ ready |
 | Interbank rates (OBB, call, term) | `interbank_rates()` | Central Bank of Nigeria | Daily from 2001 | ✅ ready |
 | GDP by sector (57 activities and groups), real and nominal | `gdp()` | NBS (2019 base); CBN (2010 base) | 2019 base: annual from 2019, quarterly from 2023. 2010 base: 1981–2024 | ✅ ready |
+| Crude oil: Bonny Light price, production, exports | `crude_oil()` | Central Bank of Nigeria | Monthly from 2006, daily price from 2009 | ✅ ready |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).
 

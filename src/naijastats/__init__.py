@@ -15,6 +15,7 @@ from naijastats.food import food_items, food_prices, food_releases
 from naijastats.gdp import gdp, gdp_sectors
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
 from naijastats.nbs import cpi_releases, inflation, state_inflation
+from naijastats.oil import crude_oil
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
@@ -29,6 +30,7 @@ __all__ = [
     "cache_info",
     "clear_cache",
     "cpi_releases",
+    "crude_oil",
     "exchange_rates",
     "food_items",
     "food_prices",

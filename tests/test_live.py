@@ -116,6 +116,18 @@ def test_gdp_2019_base_live():
     assert gap.max() < 0.001
 
 
+def test_crude_oil_live():
+    m = ns.crude_oil().set_index("date")
+    assert m.index.min() == pd.Timestamp("2006-01-01")
+    assert list(m.index) == list(pd.date_range("2006-01-01", m.index.max(), freq="MS"))  # no gaps
+    assert m.loc["2006-01-01"].tolist() == [63.85, 2.59, 2.14]  # checked against the CBN page
+    assert m["production"].between(0.5, 3.5).all()
+    d = ns.crude_oil(frequency="daily").set_index("date")
+    assert d.index.is_unique and d.index.min() <= pd.Timestamp("2009-12-31")
+    assert d.loc["2022-12-28", "suspect"]
+    assert d["suspect"].mean() < 0.01
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

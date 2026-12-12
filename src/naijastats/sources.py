@@ -77,6 +77,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Downloaded on each call (NBS files cached for the session)",
         "status": "ready",
     },
+    "crude_oil": {
+        "dataset": "Crude oil: Bonny Light price (US$/barrel), Nigeria's production and exports (mbpd)",
+        "publisher": "Central Bank of Nigeria (CBN)",
+        "url": "https://www.cbn.gov.ng/rates/crudeoil.html",
+        "endpoint": "https://www.cbn.gov.ng/api/GetAllCrudeOilPrices (monthly); .../GetAllDailyCrude (daily)",
+        "frequency": "Monthly; daily (price)",
+        "coverage": "Monthly from January 2006; daily price from October 2009",
+        "terms": "Public information published by CBN; cite CBN as the source",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",

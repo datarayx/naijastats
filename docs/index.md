@@ -52,6 +52,7 @@ the publishers and returns them ready for analysis.
 | MPR and interest rates | `interest_rates()` | Central Bank of Nigeria | ✅ ready |
 | Interbank rates | `interbank_rates()` | Central Bank of Nigeria | ✅ ready |
 | GDP by sector | `gdp()` | NBS (2019 base), CBN (2010 base) | ✅ ready |
+| Crude oil price, production, exports | `crude_oil()` | Central Bank of Nigeria | ✅ ready |
 | World Bank indicators | `indicator()` | World Bank | ✅ ready |
 | States, capitals, zones | `states()`, `zones()` | Constitution; ISO 3166-2:NG | ✅ ready |
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | ✅ ready |
