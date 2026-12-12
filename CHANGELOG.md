@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 (2026-12-12)
 - **Child indicators from UNICEF (MICS and UN estimates).** New `ns.unicef()`, from the UNICEF
   Data Warehouse API.
   - MICS-only topics: child labour, violent discipline, early childhood development and children

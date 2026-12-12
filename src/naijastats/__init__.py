@@ -22,7 +22,7 @@ from naijastats.states import states, zones
 from naijastats.unicef import unicef, unicef_indicators
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 __all__ = [
     "INDICATORS",
