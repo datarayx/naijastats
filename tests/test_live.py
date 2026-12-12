@@ -149,7 +149,8 @@ def test_unicef_live():
     # Figures checked by hand against the UNICEF SDMX API (Dec 2026)
     u5 = ns.unicef("under5_mortality")
     assert u5["year"].max() >= 2024 and u5["year"].min() <= 1970
-    assert u5["value"].between(50, 400).all()
+    assert u5["value"].between(50, 500).all()  # peaks at ~407 in 1968 (civil war)
+    assert not u5.duplicated(["year", "source"]).any()
     lab = ns.unicef("child_labour")
     assert (lab["source"].str.contains("MICS 2021") & (lab["year"] == 2021)).any()
     st = ns.unicef("under5_mortality", level="state")
