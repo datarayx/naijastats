@@ -25,7 +25,10 @@
 - [ ] Labour force statistics: deferred. NBS publishes the Labour Force Survey only as PDF reports
   (latest Q2 2024), with no Excel tables; `ns.indicator("unemployment")` gives the ILO modelled rate
 
-## v0.6: Health and household surveys (headline indicators)
+## v0.6: Crude oil
+- [x] Bonny Light price, oil production and exports (CBN), monthly from 2006, daily price from 2009
+
+## v0.7: Health and household surveys (headline indicators)
 - [ ] NDHS / MICS state-level indicators
 
 ## Teaching
