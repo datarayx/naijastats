@@ -30,7 +30,9 @@
 
 ## v0.7: Health and household surveys (headline indicators)
 - [x] DHS and MIS indicators via the DHS Program API: national, zones, states (`ns.dhs()`)
-- [ ] MICS (UNICEF) indicators
+- [x] MICS and UN estimates via the UNICEF Data Warehouse: national series; state child mortality
+  2000–2021 and foundational learning 2021 (`ns.unicef()`). Full MICS state tables need the
+  microdata (registration), so they are not included
 
 ## Teaching
 - [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises

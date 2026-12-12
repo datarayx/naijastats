@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+- **Child indicators from UNICEF (MICS and UN estimates).** New `ns.unicef()`, from the UNICEF
+  Data Warehouse API.
+  - MICS-only topics: child labour, violent discipline, early childhood development and children
+    with disabilities.
+  - Yearly UN estimates: child and maternal mortality, vaccination, malnutrition, water and
+    sanitation.
+  - By state: under-5 and neonatal mortality every year 2000–2021 (UN IGME, with uncertainty
+    intervals), and foundational reading and numeracy (MICS 2021).
+  - `ns.unicef_indicators()` lists and searches the ~300 indicators for Nigeria.
+
 ## 0.7.0 (2026-12-12)
 - **Health and household surveys.** New `ns.dhs()`: headline indicators from Nigeria's
   Demographic and Health Surveys (1990–2025) and Malaria Indicator Surveys (2010–2021) via The
