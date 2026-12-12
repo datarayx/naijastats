@@ -44,24 +44,31 @@ def feeds(monkeypatch):
 
 
 def test_annual_total(feeds):
-    df = ns.gdp("gdp")
+    df = ns.gdp("gdp", base="2010")
     assert list(df.columns) == ["date", "sector", "parent", "value"]
     assert df["date"].dt.year.tolist() == [1981, 2024]
     assert df.set_index("date").loc["2024-01-01", "value"] == pytest.approx(80606.53)
 
 
 def test_quarterly_dates_and_sum(feeds):
-    q = ns.gdp("gdp_basic_prices", frequency="quarterly")
+    q = ns.gdp("gdp_basic_prices", frequency="quarterly", base="2010")
     assert q["date"].dt.strftime("%Y-%m").tolist() == ["2024-01", "2024-04", "2024-07", "2024-10"]
-    assert q["value"].sum() == pytest.approx(ns.gdp("gdp_basic_prices", start=2024)["value"].item())
+    assert q["value"].sum() == pytest.approx(
+        ns.gdp("gdp_basic_prices", start=2024, base="2010")["value"].item()
+    )
 
 
 def test_hierarchy_and_parents(feeds):
-    df = ns.gdp(start=2024)
+    df = ns.gdp(start=2024, base="2010")
     parents = df.set_index("sector")["parent"].to_dict()
     assert pd.isna(parents["gdp"]) and parents["agriculture"] == "gdp_basic_prices"
     assert parents["crop_production"] == "agriculture"
-    w = ns.gdp(["agriculture", "industry", "services", "gdp_basic_prices"], start=2024, wide=True)
+    w = ns.gdp(
+        ["agriculture", "industry", "services", "gdp_basic_prices"],
+        start=2024,
+        wide=True,
+        base="2010",
+    )
     assert list(w.columns) == ["gdp_basic_prices", "agriculture", "industry", "services"]
     row = w.iloc[0]
     assert row[["agriculture", "industry", "services"]].sum() == pytest.approx(
@@ -70,9 +77,9 @@ def test_hierarchy_and_parents(feeds):
 
 
 def test_nominal_and_end_year(feeds):
-    assert ns.gdp("gdp", prices="nominal")["value"].item() == pytest.approx(277493.78)
-    assert ns.gdp("gdp", end=1990)["date"].dt.year.tolist() == [1981]
-    assert ns.gdp("gdp", end=2024)["date"].dt.year.tolist() == [1981, 2024]
+    assert ns.gdp("gdp", prices="nominal", base="2010")["value"].item() == pytest.approx(277493.78)
+    assert ns.gdp("gdp", end=1990, base="2010")["date"].dt.year.tolist() == [1981]
+    assert ns.gdp("gdp", end=2024, base="2010")["date"].dt.year.tolist() == [1981, 2024]
 
 
 def test_gdp_sectors():
@@ -84,12 +91,14 @@ def test_gdp_sectors():
 
 
 def test_bad_args(feeds):
+    with pytest.raises(ValueError, match="base"):
+        ns.gdp(base="2015")
     with pytest.raises(ValueError, match="Unknown sector"):
-        ns.gdp("oil")
+        ns.gdp("oil", base="2010")
     with pytest.raises(ValueError):
-        ns.gdp(prices="ppp")
+        ns.gdp(prices="ppp", base="2010")
     with pytest.raises(ValueError):
-        ns.gdp(frequency="monthly")
+        ns.gdp(frequency="monthly", base="2010")
 
 
 def test_malformed(monkeypatch):
@@ -97,4 +106,75 @@ def test_malformed(monkeypatch):
         gdp_mod, "get_json", lambda url, params=None, timeout=30: [{"tyear": "2024"}]
     )
     with pytest.raises(NaijaDataError, match="missing fields"):
-        ns.gdp()
+        ns.gdp(base="2010")
+
+
+# ------------------------------------------------------------------ NBS, 2019 base
+
+from gdp_fixtures import BASE, LEAVES, RELEASES_HTML, files
+
+
+@pytest.fixture
+def nbs_feed(monkeypatch):
+    from naijastats import nbs
+
+    data = files()
+    calls = []
+    monkeypatch.setattr(gdp_mod, "get_text", lambda url, timeout=30: RELEASES_HTML)
+
+    def fake_bytes(url, timeout=120):
+        calls.append(url)
+        return data[url]
+
+    monkeypatch.setattr(nbs, "get_bytes", fake_bytes)
+    nbs._download.cache_clear()
+    yield calls
+    nbs._download.cache_clear()
+
+
+def test_nbs_downloads_only_what_is_needed(nbs_feed):
+    ns.gdp("gdp")
+    assert sorted(nbs_feed) == sorted([BASE + "1442", BASE + "1259", BASE + "1257"])
+
+
+def test_nbs_annual_and_quarterly_coverage(nbs_feed):
+    ann = ns.gdp("gdp", prices="nominal")
+    assert ann["date"].dt.year.tolist() == [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    q = ns.gdp("gdp", prices="nominal", frequency="quarterly")
+    assert q["date"].min() == pd.Timestamp("2023-01-01")
+    assert q["date"].max() == pd.Timestamp("2026-07-01")
+    assert len(q) == 15  # 2023Q1-2026Q3, no gaps
+
+
+def test_nbs_units_and_newest_wins(nbs_feed):
+    q = ns.gdp("crop_production", prices="nominal", frequency="quarterly").set_index("date")[
+        "value"
+    ]
+    first_leaf = LEAVES[0][1]
+    # 2024Q1 comes from the newest release (offset 0), in billions
+    assert q.loc["2024-01-01"] == pytest.approx(first_leaf / 1000)
+    # 2023Q1 only exists in the Q1 2025 tables (offset 100)
+    assert q.loc["2023-01-01"] == pytest.approx(first_leaf * 1.01**100 / 1000)
+    # 2024 annual: newest quarterly release ("Total" column) beats the rebasing file
+    ann = ns.gdp("crop_production", prices="nominal").set_index("date")["value"]
+    assert ann.loc["2024-01-01"] == pytest.approx(first_leaf * 1.01**4 / 1000)
+    assert ann.loc["2019-01-01"] == pytest.approx(first_leaf / 1000)
+
+
+def test_nbs_groups_add_up_and_deflators_ignored(nbs_feed):
+    w = ns.gdp(prices="real", frequency="quarterly", wide=True)
+    row = w.loc["2025-01-01"]
+    assert row["agriculture"] == pytest.approx(row["crop_production"] + row["livestock"])
+    assert row["industry"] == pytest.approx(
+        row["mining_and_quarrying"] + row["manufacturing"] + row["construction"]
+    )
+    assert row["gdp_basic_prices"] == pytest.approx(
+        row["agriculture"] + row["industry"] + row["services"]
+    )
+    assert row["gdp"] == pytest.approx(row["gdp_basic_prices"] + row["net_taxes_on_products"])
+    assert not (w == 999 / 1000).any().any()  # the 999 deflator rows never leak in
+
+
+def test_nbs_telecoms_label_variant(nbs_feed):
+    t = ns.gdp("telecommunications_and_information_services", frequency="quarterly")
+    assert t["date"].min() == pd.Timestamp("2023-01-01")  # from the "Telecommunications" file

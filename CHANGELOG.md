@@ -1,9 +1,11 @@
 # Changelog
 
 ## Unreleased
-- **GDP by sector.** New `ns.gdp()`: real and nominal GDP for 57 activities (from total GDP down
-  to e.g. cement or telecoms), annual from 1981 and quarterly from 2010, in billions of naira
-  (2010 base, via CBN). New `ns.gdp_sectors()` lists the sectors and how they nest.
+- **GDP by sector.** New `ns.gdp()`: real and nominal GDP for 57 activities and groups (from
+  total GDP down to e.g. cement or telecoms), in billions of naira. By default the current NBS
+  series on the **2019 base** (annual from 2019, quarterly from Q1 2023), read from NBS's release
+  tables with the newest release winning. `base=2010` gives the previous series via CBN (annual
+  1981–2024, quarterly 2010–2024). New `ns.gdp_sectors()` lists the sectors and how they nest.
 
 ## 0.4.0 (2026-12-09)
 - **CBN exchange-rate archive.** `ns.exchange_rates()` now reaches back to **December 2001**: give

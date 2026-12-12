@@ -75,7 +75,7 @@ def test_cache_live(tmp_path):
 def test_gdp_live():
     tree = ns.gdp_sectors()
     hierarchy = dict(zip(tree["sector"], tree["parent"]))
-    real = ns.gdp(start=1981)
+    real = ns.gdp(start=1981, base=2010)
     assert real["date"].dt.year.min() == 1981
     tot = real[real["sector"] == "gdp"].set_index("date")["value"]
     assert tot.loc["2024-01-01"] == pytest.approx(80606.53)  # checked against the CBN page
@@ -85,11 +85,35 @@ def test_gdp_live():
         kids = [s for s, p in hierarchy.items() if p == parent]
         gap = (v[kids].sum(axis=1) - v[parent]).abs() / v[parent]
         assert gap.max() < 0.01, parent
-    q = ns.gdp("gdp", frequency="quarterly")
+    q = ns.gdp("gdp", frequency="quarterly", base=2010)
     assert q["date"].min() == pd.Timestamp("2010-01-01")
     assert q[q["date"].dt.year == 2023]["value"].sum() == pytest.approx(
         tot.loc["2023-01-01"], rel=1e-4
     )
+
+
+def test_gdp_2019_base_live():
+    # Figures checked by hand against NBS's Excel tables (billions of naira)
+    nom = ns.gdp("gdp", prices="nominal").set_index("date")["value"]
+    assert nom.index.min() == pd.Timestamp("2019-01-01")
+    assert nom.loc["2024-01-01"] == pytest.approx(372822.83, abs=0.01)
+    assert nom.loc["2025-01-01"] == pytest.approx(441535.41, abs=0.01)
+    real = ns.gdp("gdp").set_index("date")["value"]
+    assert real.loc["2025-01-01"] == pytest.approx(226519.40, abs=0.01)
+    crop = ns.gdp("crop_production", prices="nominal", frequency="quarterly").set_index("date")[
+        "value"
+    ]
+    assert crop.index.min() == pd.Timestamp("2023-01-01")
+    assert crop.loc["2023-01-01"] == pytest.approx(10188.0, abs=0.01)
+    # no missing quarter from Q1 2023 to the latest
+    expected = pd.date_range("2023-01-01", crop.index.max(), freq="QS")
+    assert list(crop.index) == list(expected)
+    # computed groups match NBS's own total: agriculture + industry + services = GDP at basic prices
+    w = ns.gdp(
+        ["agriculture", "industry", "services", "gdp_basic_prices"], prices="nominal", wide=True
+    )
+    gap = (w[["agriculture", "industry", "services"]].sum(axis=1) / w["gdp_basic_prices"] - 1).abs()
+    assert gap.max() < 0.001
 
 
 def test_worldbank_live():

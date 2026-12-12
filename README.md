@@ -33,7 +33,7 @@ ns.exchange_rates("USD", start="2001-12-10")  # full CBN archive, daily since 20
 ns.nfem_rates()  # CBN official market rate with high/low, deals and turnover
 ns.interest_rates("mpr")  # Monetary Policy Rate, monthly
 ns.money_supply(["m1", "m2", "m3"])  # money supply, millions of naira
-ns.gdp(["agriculture", "industry", "services"], wide=True)  # GDP by sector since 1981
+ns.gdp(["agriculture", "industry", "services"], wide=True)  # GDP by sector (NBS, 2019 base)
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
@@ -69,7 +69,7 @@ the reproducible alternative:
 | Money supply (M1, M2, M3) and credit aggregates | `money_supply()` | Central Bank of Nigeria | Monthly from 1993, annual 1960–1992 | ✅ ready |
 | MPR, Treasury bill, deposit and lending rates | `interest_rates()` | Central Bank of Nigeria | Monthly from 2006 | ✅ ready |
 | Interbank rates (OBB, call, term) | `interbank_rates()` | Central Bank of Nigeria | Daily from 2001 | ✅ ready |
-| GDP by sector (~55 activities), real and nominal | `gdp()` | CBN, from NBS national accounts | Annual 1981–2024, quarterly 2010–2024 | ✅ ready |
+| GDP by sector (57 activities and groups), real and nominal | `gdp()` | NBS (2019 base); CBN (2010 base) | 2019 base: annual from 2019, quarterly from 2023. 2010 base: 1981–2024 | ✅ ready |
 
 See the [roadmap](ROADMAP.md) and the [open issues](https://github.com/datarayx/naijastats/issues).
 

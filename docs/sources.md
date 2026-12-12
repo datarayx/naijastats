@@ -10,7 +10,7 @@ Where every dataset in naijastats comes from. This page is generated from the co
 | `money_supply()` | [Money supply (M1, M2, M3), base money and credit aggregates](https://www.cbn.gov.ng/rates/mnycredit.html) | Central Bank of Nigeria (CBN) | Monthly (annual before 1993) | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `interest_rates()` | [Monetary Policy Rate, Treasury bill, deposit and lending rates](https://www.cbn.gov.ng/rates/mnymktind.html) | Central Bank of Nigeria (CBN) | Monthly | Public information published by CBN; cite CBN as the source | ✅ ready |
 | `interbank_rates()` | [Interbank rates: open buy-back (OBB), call and term rates](https://www.cbn.gov.ng/rates/interbankrates.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public information published by CBN; cite CBN as the source | ✅ ready |
-| `gdp()` | [GDP by economic activity (~55 sectors), real and nominal, 2010 base year](https://www.cbn.gov.ng/rates/RealGDP.html) | Central Bank of Nigeria (CBN), from NBS national accounts | Annual and quarterly | Public information published by CBN; cite CBN and NBS as the source | ✅ ready |
+| `gdp()` | [GDP by economic activity (57 sectors), real and nominal; 2019 base (NBS) and 2010 base (CBN)](https://microdata.nigerianstat.gov.ng/index.php/catalog/147) | National Bureau of Statistics (NBS); Central Bank of Nigeria (CBN) for the 2010 base | Annual and quarterly | Public NBS and CBN publications; cite NBS (and CBN for the 2010 base) | ✅ ready |
 | `indicator()` | [World Development Indicators and other World Bank series](https://data.worldbank.org/country/nigeria) | World Bank | Annual (most series) | CC BY 4.0 (World Bank open data terms) | ✅ ready |
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
 | `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
@@ -66,12 +66,12 @@ Where every dataset in naijastats comes from. This page is generated from the co
 
 ### `gdp()`
 
-- **Dataset:** GDP by economic activity (~55 sectors), real and nominal, 2010 base year
-- **Publisher:** Central Bank of Nigeria (CBN), from NBS national accounts
-- **Web page:** <https://www.cbn.gov.ng/rates/RealGDP.html>
-- **Retrieved from:** https://www.cbn.gov.ng/api/GetAllRealGDP (and GetAllNominalGDP)
-- **Coverage:** Annual 1981-2024, quarterly 2010-2024; billions of naira
-- **How it's fetched:** Live on each call
+- **Dataset:** GDP by economic activity (57 sectors), real and nominal; 2019 base (NBS) and 2010 base (CBN)
+- **Publisher:** National Bureau of Statistics (NBS); Central Bank of Nigeria (CBN) for the 2010 base
+- **Web page:** <https://microdata.nigerianstat.gov.ng/index.php/catalog/147>
+- **Retrieved from:** NBS GDP release Excel tables (2019 base); https://www.cbn.gov.ng/api/GetAllRealGDP (2010 base)
+- **Coverage:** 2019 base: annual from 2019, quarterly from Q1 2023. 2010 base: annual 1981-2024, quarterly 2010-2024. Billions of naira
+- **How it's fetched:** Downloaded on each call (NBS files cached for the session)
 
 ### `indicator()`
 
