@@ -1,5 +1,7 @@
 """Smoke tests against the real APIs. Run with: pytest -m live"""
 
+import importlib
+
 import pandas as pd
 import pytest
 
@@ -140,6 +142,27 @@ def test_dhs_live():
     assert ns.dhs("fertility_rate", survey="NG2025DHS")["value"].item() == 4.2
     allind = ns.dhs_indicators(all_indicators=True)
     missing = set(ns.dhs_indicators()["dhs_id"]) - set(allind["dhs_id"])
+    assert not missing, missing  # every friendly name maps to a real indicator for Nigeria
+
+
+def test_unicef_live():
+    # Figures checked by hand against the UNICEF SDMX API (Dec 2026)
+    u5 = ns.unicef("under5_mortality")
+    assert u5["year"].max() >= 2024 and u5["year"].min() <= 1970
+    assert u5["value"].between(50, 400).all()
+    lab = ns.unicef("child_labour")
+    assert (lab["source"].str.contains("MICS 2021") & (lab["year"] == 2021)).any()
+    st = ns.unicef("under5_mortality", level="state")
+    assert set(st["area"]) == set(ns.states()["state"])
+    assert st["year"].min() == 2000 and st["year"].max() >= 2021
+    imo = st[(st["area"] == "Imo") & (st["year"] == 2021)]
+    assert round(imo["value"].item(), 1) == 103.8
+    fls = ns.unicef("foundational_reading", level="state")
+    assert len(fls) == 37 and fls.set_index("area").loc["Kano", "value"] == 9.6
+    allind = ns.unicef_indicators(all_indicators=True)
+    missing = set(importlib.import_module("naijastats.unicef").INDICATORS.values()) - set(
+        allind["code"]
+    )
     assert not missing, missing  # every friendly name maps to a real indicator for Nigeria
 
 

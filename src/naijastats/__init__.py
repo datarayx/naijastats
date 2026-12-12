@@ -19,6 +19,7 @@ from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.oil import crude_oil
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
+from naijastats.unicef import unicef, unicef_indicators
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
 __version__ = "0.7.0"
@@ -51,5 +52,7 @@ __all__ = [
     "sources",
     "state_inflation",
     "states",
+    "unicef",
+    "unicef_indicators",
     "zones",
 ]

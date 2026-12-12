@@ -99,6 +99,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "unicef": {
+        "dataset": "UNICEF Data Warehouse: MICS results and UN estimates of child mortality, vaccination, nutrition, WASH; state child mortality and learning",
+        "publisher": "UNICEF (with NBS for MICS; UN IGME, WHO/UNICEF, JMP, UN DESA estimates)",
+        "url": "https://data.unicef.org/country/nga/",
+        "endpoint": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data",
+        "frequency": "Yearly estimates; survey rounds (MICS 2007-2021, DHS)",
+        "coverage": "National, varies by series (1960 onward for mortality); states: under-5 and neonatal mortality 2000-2021, foundational learning 2021",
+        "terms": "CC BY 3.0 IGO; cite UNICEF Data Warehouse (data.unicef.org) and the original source",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",
