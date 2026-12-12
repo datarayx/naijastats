@@ -22,7 +22,7 @@
 ## v0.5: More NBS series
 - [x] GDP by sector, 2010 base (annual 1981–2024, quarterly 2010–2024, via CBN)
 - [x] GDP on NBS's 2019 base (rebased 2025): annual from 2019, quarterly from Q1 2023
-- [ ] Labour force statistics
+- [ ] Labour force statistics (moved to v0.6)
 
 ## v0.6: Health and household surveys (headline indicators)
 - [ ] NDHS / MICS state-level indicators

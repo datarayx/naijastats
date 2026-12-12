@@ -19,7 +19,7 @@ from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "INDICATORS",

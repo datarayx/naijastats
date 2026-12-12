@@ -1,11 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-12)
 - **GDP by sector.** New `ns.gdp()`: real and nominal GDP for 57 activities and groups (from
   total GDP down to e.g. cement or telecoms), in billions of naira. By default the current NBS
   series on the **2019 base** (annual from 2019, quarterly from Q1 2023), read from NBS's release
   tables with the newest release winning. `base=2010` gives the previous series via CBN (annual
   1981–2024, quarterly 2010–2024). New `ns.gdp_sectors()` lists the sectors and how they nest.
+- **Teaching notebooks**, shown on the website and runnable in Colab: *Exchange-rate pass-through
+  to inflation* (annual and monthly regressions) and *Nigeria vs its peers* (growth, growth per
+  person and inflation for Nigeria, Ghana, Kenya, South Africa and Egypt).
+- New gallery chart: interest rates (MPR) vs inflation.
 
 ## 0.4.0 (2026-12-09)
 - **CBN exchange-rate archive.** `ns.exchange_rates()` now reaches back to **December 2001**: give
