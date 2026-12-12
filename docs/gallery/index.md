@@ -4,6 +4,11 @@ Real analyses made with naijastats, each with the full code to reproduce it.
 
 <div class="grid cards" markdown>
 
+- [![Child stunting by state](../assets/stunting-states.png)](stunting-states.md)
+
+    **[Child stunting by state](stunting-states.md)**
+    2024 DHS: 46% in the median northern state, 20% in the median southern state.
+
 - [![Oil and the naira](../assets/oil-naira.png)](oil-naira.md)
 
     **[Oil and the naira](oil-naira.md)**

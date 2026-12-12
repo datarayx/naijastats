@@ -54,6 +54,7 @@ nav:
   - Sources: sources.md
   - Gallery:
       - gallery/index.md
+      - Child stunting by state: gallery/stunting-states.md
       - Oil and the naira: gallery/oil-naira.md
       - Interest rates vs inflation: gallery/mpr-inflation.md
       - "Notebook: exchange-rate pass-through": notebooks/exchange_rate_pass_through.ipynb

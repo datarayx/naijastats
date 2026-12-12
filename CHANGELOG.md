@@ -7,6 +7,7 @@
   water, electricity and more, nationally, by zone (from 2003) and by state (from 2013), with
   confidence intervals. 23 friendly names, or any of ~4,000 DHS indicator IDs;
   `ns.dhs_indicators()` lists and searches them.
+- New gallery chart: child stunting by state, showing the North–South divide (2024 DHS).
 
 ## 0.6.0 (2026-12-12)
 - **Crude oil.** New `ns.crude_oil()`: Bonny Light price (US$ per barrel) and Nigeria's oil
