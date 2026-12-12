@@ -8,5 +8,6 @@ authors:
   - family-names: Apeh
     given-names: Kenneth
     affiliation: Datarayx Insight
+doi: 10.5281/zenodo.25109568
 repository-code: "https://github.com/datarayx/naijastats"
 keywords: [Nigeria, statistics, econometrics, open data, Python]

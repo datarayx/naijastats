@@ -11,21 +11,28 @@ Run `ns.sources()` to get the publisher and URL of every dataset you used.
 
 ## Then cite the tool
 
-If naijastats helped your work, please also cite the package:
+If naijastats helped your work, please also cite the package. It has a permanent DOI on
+[Zenodo](https://doi.org/10.5281/zenodo.25109568):
 
-> Apeh, K. (2026). *naijastats: Official Nigerian statistics as tidy pandas DataFrames* (Version 0.1).
-> Datarayx Insight. https://github.com/datarayx/naijastats
+> Apeh, K. (2026). *naijastats: Nigerian statistics as tidy pandas DataFrames*. Datarayx Insight.
+> Zenodo. https://doi.org/10.5281/zenodo.25109568
+
+This DOI always resolves to the latest version. To cite the exact version you used, open the
+Zenodo page and pick that version's own DOI (v0.5.0 is
+[10.5281/zenodo.25109569](https://doi.org/10.5281/zenodo.25109569)), and give the version number
+from `ns.__version__`.
 
 BibTeX:
 
 ```bibtex
 @software{apeh_naijastats_2026,
   author    = {Apeh, Kenneth},
-  title     = {naijastats: Official Nigerian statistics as tidy pandas DataFrames},
+  title     = {naijastats: Nigerian statistics as tidy pandas DataFrames},
   year      = {2026},
-  publisher = {Datarayx Insight},
-  url       = {https://github.com/datarayx/naijastats},
-  version   = {0.1}
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25109568},
+  url       = {https://doi.org/10.5281/zenodo.25109568},
+  note      = {Datarayx Insight. Python package}
 }
 ```
 

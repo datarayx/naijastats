@@ -10,6 +10,7 @@
 [![CI](https://github.com/datarayx/naijastats/actions/workflows/ci.yml/badge.svg)](https://github.com/datarayx/naijastats/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-datarayx.github.io%2Fnaijastats-blue)](https://datarayx.github.io/naijastats/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25109568.svg)](https://doi.org/10.5281/zenodo.25109568)
 
 > **Status: alpha (v0.5).** Function names may still change before v1.0. Breaking changes are listed
 > in the [changelog](CHANGELOG.md). Data are fetched live from the publishers, so values match what
