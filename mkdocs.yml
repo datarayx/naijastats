@@ -55,6 +55,7 @@ nav:
   - Sources: sources.md
   - Gallery:
       - gallery/index.md
+      - Can children read? By state: gallery/reading-states.md
       - Child stunting by state: gallery/stunting-states.md
       - Oil and the naira: gallery/oil-naira.md
       - Interest rates vs inflation: gallery/mpr-inflation.md

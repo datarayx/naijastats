@@ -10,6 +10,7 @@
   - By state: under-5 and neonatal mortality every year 2000–2021 (UN IGME, with uncertainty
     intervals), and foundational reading and numeracy (MICS 2021).
   - `ns.unicef_indicators()` lists and searches the ~300 indicators for Nigeria.
+- New gallery chart: children who can read, by state (MICS 2021).
 
 ## 0.7.0 (2026-12-12)
 - **Health and household surveys.** New `ns.dhs()`: headline indicators from Nigeria's

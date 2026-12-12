@@ -4,6 +4,11 @@ Real analyses made with naijastats, each with the full code to reproduce it.
 
 <div class="grid cards" markdown>
 
+- [![Can children read? By state](../assets/reading-states.png)](reading-states.md)
+
+    **[Can children read? By state](reading-states.md)**
+    MICS 2021: 87% of children aged 7–14 in Lagos can read a simple text; 2% in Jigawa.
+
 - [![Child stunting by state](../assets/stunting-states.png)](stunting-states.md)
 
     **[Child stunting by state](stunting-states.md)**
