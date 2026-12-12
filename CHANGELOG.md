@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-12)
 - **Crude oil.** New `ns.crude_oil()`: Bonny Light price (US$ per barrel) and Nigeria's oil
   production and exports (million barrels per day), monthly from January 2006, from CBN.
   `frequency="daily"` gives the daily price from October 2009, with a `suspect` flag for likely
