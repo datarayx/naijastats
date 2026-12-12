@@ -48,6 +48,7 @@ nav:
       - Money and interest rates (CBN): datasets/monetary.md
       - GDP by sector (NBS, CBN): datasets/gdp.md
       - Crude oil (CBN): datasets/oil.md
+      - Health and household surveys (DHS): datasets/dhs.md
       - World Bank indicators: datasets/world-bank.md
       - States and zones: datasets/states.md
   - Sources: sources.md

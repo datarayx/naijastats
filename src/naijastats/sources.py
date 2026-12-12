@@ -88,6 +88,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "dhs": {
+        "dataset": "Demographic and Health Survey indicators: mortality, nutrition, fertility, vaccination, maternal care, water, electricity",
+        "publisher": "The DHS Program (ICF), with the National Population Commission (NPC) and NMEP",
+        "url": "https://api.dhsprogram.com",
+        "endpoint": "https://api.dhsprogram.com/rest/dhs/data",
+        "frequency": "Survey rounds (DHS 1990-2025, MIS 2010-2021)",
+        "coverage": "National; six zones from 2003; 36 states and FCT from 2013",
+        "terms": "Cite: The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by USAID. Available from api.dhsprogram.com",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",

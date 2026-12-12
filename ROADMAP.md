@@ -29,7 +29,8 @@
 - [x] Bonny Light price, oil production and exports (CBN), monthly from 2006, daily price from 2009
 
 ## v0.7: Health and household surveys (headline indicators)
-- [ ] NDHS / MICS state-level indicators
+- [x] DHS and MIS indicators via the DHS Program API: national, zones, states (`ns.dhs()`)
+- [ ] MICS (UNICEF) indicators
 
 ## Teaching
 - [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises

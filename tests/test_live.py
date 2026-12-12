@@ -128,6 +128,21 @@ def test_crude_oil_live():
     assert d["suspect"].mean() < 0.01
 
 
+def test_dhs_live():
+    # Figures checked by hand against the DHS API
+    u5 = ns.dhs("under5_mortality").set_index("survey")
+    assert u5.loc["NG1990DHS", "value"] == 193 and u5.loc["NG2024DHS", "value"] == 110
+    assert u5.loc["NG2024DHS", ["ci_low", "ci_high"]].tolist() == [103, 117]
+    st = ns.dhs("stunting", level="state", survey="NG2024DHS")
+    assert len(st) == 37 and set(st["area"]) == set(ns.states()["state"])
+    zones = ns.dhs("stunting", level="zone", survey="NG2024DHS")
+    assert len(zones) == 6
+    assert ns.dhs("fertility_rate", survey="NG2025DHS")["value"].item() == 4.2
+    allind = ns.dhs_indicators(all_indicators=True)
+    missing = set(ns.dhs_indicators()["dhs_id"]) - set(allind["dhs_id"])
+    assert not missing, missing  # every friendly name maps to a real indicator for Nigeria
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()

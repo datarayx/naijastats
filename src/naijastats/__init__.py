@@ -11,6 +11,7 @@ Quick start
 
 from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
 from naijastats.cbn import exchange_rates, nfem_rates
+from naijastats.dhs import dhs, dhs_indicators
 from naijastats.food import food_items, food_prices, food_releases
 from naijastats.gdp import gdp, gdp_sectors
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
@@ -31,6 +32,8 @@ __all__ = [
     "clear_cache",
     "cpi_releases",
     "crude_oil",
+    "dhs",
+    "dhs_indicators",
     "exchange_rates",
     "food_items",
     "food_prices",

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- **Health and household surveys.** New `ns.dhs()`: headline indicators from Nigeria's
+  Demographic and Health Surveys (1990–2025) and Malaria Indicator Surveys (2010–2021) via The
+  DHS Program API: child mortality, stunting, fertility, vaccination, maternal care, malaria,
+  water, electricity and more, nationally, by zone (from 2003) and by state (from 2013), with
+  confidence intervals. 23 friendly names, or any of ~4,000 DHS indicator IDs;
+  `ns.dhs_indicators()` lists and searches them.
+
 ## 0.6.0 (2026-12-12)
 - **Crude oil.** New `ns.crude_oil()`: Bonny Light price (US$ per barrel) and Nigeria's oil
   production and exports (million barrels per day), monthly from January 2006, from CBN.

@@ -7,6 +7,8 @@ The numbers belong to their publishers. In your references, cite the **original 
 - Central Bank of Nigeria (2026). *Official exchange rates*. Retrieved via naijastats from https://www.cbn.gov.ng.
 - World Bank (2026). *World Development Indicators*. Retrieved via naijastats from https://data.worldbank.org. Licence: CC BY 4.0.
 
+- The DHS Program (2026). *The DHS Program Indicator Data API*. ICF. Originally funded by USAID. Available from api.dhsprogram.com. **Required** if you use `ns.dhs()`.
+
 Run `ns.sources()` to get the publisher and URL of every dataset you used.
 
 ## Then cite the tool
