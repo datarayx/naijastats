@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 (2026-12-12)
 - **Health and household surveys.** New `ns.dhs()`: headline indicators from Nigeria's
   Demographic and Health Surveys (1990–2025) and Malaria Indicator Surveys (2010–2021) via The
   DHS Program API: child mortality, stunting, fertility, vaccination, maternal care, malaria,
