@@ -10,6 +10,8 @@ on:
 jobs:
   paper:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     name: Build the paper PDF
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +25,11 @@ jobs:
         with:
           name: paper
           path: paper/paper.pdf
+      - name: Save the PDF on the branch (for reading on GitHub)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/paper.pdf
+          git commit -m "Paper PDF [skip ci]" || echo "PDF unchanged"
+          git push
