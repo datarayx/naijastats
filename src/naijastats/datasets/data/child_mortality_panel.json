@@ -1,0 +1,34 @@
+{
+  "name": "child_mortality_panel",
+  "title": "Child mortality by state, 2000-2021 (panel)",
+  "description": "UN Inter-agency Group for Child Mortality Estimation (UN IGME) estimates of under-5 and neonatal mortality for every state and year, with 90% uncertainty bounds. A balanced panel for teaching growth rates, convergence and panel models.",
+  "unit_of_observation": "state-year",
+  "columns": {
+    "state": "State name",
+    "zone": "Geopolitical zone",
+    "year": "Year",
+    "under5_mortality": "Deaths before age 5 per 1,000 live births",
+    "under5_low": "Lower 90% uncertainty bound",
+    "under5_high": "Upper 90% uncertainty bound",
+    "neonatal_mortality": "Deaths in the first 28 days per 1,000 live births",
+    "neonatal_low": "Lower 90% uncertainty bound",
+    "neonatal_high": "Upper 90% uncertainty bound"
+  },
+  "sources": [
+    "UNICEF Data Warehouse, United Nations Children's Fund, data.unicef.org (CC BY 3.0 IGO)"
+  ],
+  "notes": [
+    "These are model estimates that smooth several surveys, not direct survey figures.",
+    "Years are smooth by construction, so year-to-year changes understate noise."
+  ],
+  "exercises": [
+    "Compute each state's average annual rate of reduction (ARR) in under-5 mortality between 2000 and 2021. Which states improved fastest?",
+    "Test for beta-convergence: regress the ARR on the 2000 level. Are states with higher mortality catching up?",
+    "Has the gap between the North and the South narrowed? Plot the zone medians.",
+    "What share of under-5 deaths happen in the first month, and is it rising?",
+    "Fit a fixed-effects model of log mortality on a time trend with state effects."
+  ],
+  "rows": 814,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

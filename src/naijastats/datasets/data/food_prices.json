@@ -1,0 +1,38 @@
+{
+  "name": "food_prices",
+  "title": "Prices of common foods in Nigeria, monthly (NBS)",
+  "description": "National average retail prices of staple foods from the NBS Selected Food Price Watch, in naira for the quantity NBS states in each column's description.",
+  "unit_of_observation": "month",
+  "columns": {
+    "date": "Month",
+    "rice": "Average price, naira: Rice Local, short-Grained",
+    "beans": "Average price, naira: Beans Brown",
+    "garri": "Average price, naira: Garri white",
+    "yam": "Average price, naira: Yam Tuber",
+    "maize": "Average price, naira: Maize (Corn) Grains (White) sold loose",
+    "tomato": "Average price, naira: Tomatoes, fresh",
+    "onion": "Average price, naira: Onions, fresh",
+    "palm_oil": "Average price, naira: Palm oil, 75cl",
+    "vegetable_oil": "Average price, naira: Vegetable Oil, 75cl",
+    "bread": "Average price, naira: Bread (sliced), 450g",
+    "eggs": "Average price, naira: Agric hen eggs",
+    "beef": "Average price, naira: Beef Boneless",
+    "chicken": "Average price, naira: Chicken meat (Frozen)"
+  },
+  "sources": [
+    "National Bureau of Statistics (NBS), Nigeria"
+  ],
+  "notes": [
+    "Prices are nominal. Deflate with inflation_monthly to compare real prices.",
+    "Months NBS did not publish are missing."
+  ],
+  "exercises": [
+    "Which food's price rose most over the period? Compute total and annualised growth.",
+    "Build a simple food basket and compare its inflation with NBS food inflation.",
+    "Which prices move together? Compute correlations of monthly % changes.",
+    "Is there seasonality in tomato or onion prices? Plot by calendar month."
+  ],
+  "rows": 17,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

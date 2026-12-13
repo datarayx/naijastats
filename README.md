@@ -38,6 +38,7 @@ ns.gdp(["agriculture", "industry", "services"], wide=True)  # GDP by sector (NBS
 ns.crude_oil()  # Bonny Light price, oil production and exports, monthly from 2006
 ns.dhs("stunting", level="state")  # DHS survey indicators, by state
 ns.unicef("under5_mortality", level="state")  # UNICEF: MICS and UN estimates
+ns.datasets.load("states")  # bundled teaching datasets: offline, fixed
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)

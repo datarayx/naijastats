@@ -9,6 +9,7 @@ Quick start
 >>> states = ns.states()                                # 36 states + FCT reference table
 """
 
+from naijastats import datasets
 from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
 from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.dhs import dhs, dhs_indicators
@@ -33,6 +34,7 @@ __all__ = [
     "clear_cache",
     "cpi_releases",
     "crude_oil",
+    "datasets",
     "dhs",
     "dhs_indicators",
     "exchange_rates",

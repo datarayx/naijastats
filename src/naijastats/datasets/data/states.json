@@ -1,0 +1,44 @@
+{
+  "name": "states",
+  "title": "Nigeria's 36 states and the FCT: health, learning and prices",
+  "description": "One row per state. Child health and fertility from the 2024 DHS, child mortality (UN IGME estimates, 2021), foundational learning (MICS 2021) and inflation in October 2026 (NBS). Use it for correlation, regression, ranking and comparisons between zones.",
+  "unit_of_observation": "state (36 states and the Federal Capital Territory)",
+  "columns": {
+    "state": "State name, as in ns.states()",
+    "capital": "State capital",
+    "zone": "Geopolitical zone",
+    "region": "North or South (the three northern zones vs the three southern zones)",
+    "stunting": "% of children under 5 too short for their age (DHS 2024)",
+    "wasting": "% of children under 5 too thin for their height (DHS 2024)",
+    "skilled_births": "% of births attended by a skilled provider (DHS 2024)",
+    "vaccination": "% of children 12-23 months with all basic vaccinations (DHS 2024)",
+    "fertility_rate": "Total fertility rate, children per woman (DHS 2024)",
+    "under5_mortality": "Deaths before age 5 per 1,000 live births (UN IGME estimate, 2021)",
+    "neonatal_mortality": "Deaths in the first 28 days per 1,000 live births (UN IGME estimate, 2021)",
+    "reading": "% of children aged 7-14 with foundational reading skills (MICS 2021)",
+    "numeracy": "% of children aged 7-14 with foundational numeracy skills (MICS 2021)",
+    "inflation": "Headline inflation, % year on year, October 2026 (NBS)",
+    "food_inflation": "Food inflation, % year on year, October 2026 (NBS)"
+  },
+  "sources": [
+    "The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by USAID. Available from api.dhsprogram.com",
+    "UNICEF Data Warehouse, United Nations Children's Fund, data.unicef.org (CC BY 3.0 IGO)",
+    "National Bureau of Statistics (NBS), Nigeria"
+  ],
+  "notes": [
+    "Measures come from different years (2021-2024, and the latest month for prices).",
+    "State survey estimates have wide confidence intervals; see ns.dhs() and ns.unicef() for ci_low and ci_high.",
+    "The 2024 DHS is used rather than the 2025 DHS because the 2025 nutrition figures for Imo (0-0.8%) look wrong.",
+    "Correlations across states are ecological: they need not hold for individual children."
+  ],
+  "exercises": [
+    "Regress reading on stunting. Then add region. How much of the relationship is a North-South difference?",
+    "Which states do better on reading than their stunting rate predicts? Look at the residuals.",
+    "Compare the median of each measure by zone. Which zone is most unequal inside?",
+    "Is food inflation related to the health measures? Why might it be, or not?",
+    "Build a summary index from the health and learning columns. How sensitive is the ranking to the weights?"
+  ],
+  "rows": 37,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

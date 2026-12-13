@@ -42,6 +42,7 @@ def save(name: str, df: pd.DataFrame, meta: dict) -> None:
     missing = [c for c in df.columns if c not in meta["columns"]]
     extra = [c for c in meta["columns"] if c not in df.columns]
     assert not missing and not extra, (name, missing, extra)
+    df = df[list(meta["columns"])]  # save columns in the documented order
     df.to_csv(OUT / f"{name}.csv", index=False, float_format="%.6g")
     meta = {
         "name": name,
@@ -336,7 +337,8 @@ def inflation_monthly() -> None:
         {
             "title": "Inflation in Nigeria, monthly (NBS, 2024 base)",
             "description": "Headline, food and core consumer price inflation from the National "
-            "Bureau of Statistics' rebased CPI (2024 = 100), back-cast to January 2023.",
+            "Bureau of Statistics' rebased CPI (2024 = 100). NBS back-cast the index to January "
+            "2023, so inflation rates start in January 2024.",
             "unit_of_observation": "month",
             "columns": cols,
             "sources": [CITE["nbs"]],

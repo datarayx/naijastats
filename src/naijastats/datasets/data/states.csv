@@ -1,0 +1,38 @@
+state,capital,zone,region,stunting,wasting,skilled_births,vaccination,fertility_rate,under5_mortality,neonatal_mortality,reading,numeracy,inflation,food_inflation
+Abia,Umuahia,South East,South,20.2,8.2,95.2,38,3.7,92.9703,35.0758,36.7,22.2,21.0905,24.2243
+Adamawa,Yola,North East,North,48.6,7,24.4,38.4,5.3,122.593,40.2027,22.9,10.6,15.1288,16.4417
+Akwa Ibom,Uyo,South South,South,24.1,11.8,51.5,50.8,3.3,116.962,36.1442,35.4,40.3,12.5051,21.5575
+Anambra,Awka,South East,South,12.9,9.8,91.8,48.7,3.7,68.5128,24.7092,61.8,66.3,19.7696,22.2323
+Bauchi,Bauchi,North East,North,61.7,5.2,28.4,51.4,6.2,153.685,40.4413,9.1,7.7,12.6416,8.18862
+Bayelsa,Yenagoa,South South,South,27.6,8.9,56.7,63.4,3.8,52.246,23.8201,40.6,32.3,15.3093,7.11085
+Benue,Makurdi,North Central,North,25.3,6.7,66.7,25.4,3.5,82.095,31.2596,24.7,23.5,16.7063,15.2037
+Borno,Maiduguri,North East,North,40.9,10.3,37.7,28.5,6.5,92.3132,26.7187,6.7,7.7,14.829,16.6843
+Cross River,Calabar,South South,South,21,5.6,56.2,68.6,3,90.4107,34.026,20.1,19.6,11.2496,16.2874
+Delta,Asaba,South South,South,20,15.1,81.4,68.1,3.7,64.8828,25.3755,33.9,33.3,12.7266,23.907
+Ebonyi,Abakaliki,South East,South,31.6,6.5,73.6,57.9,4.7,95.8395,36.1902,62.9,38.8,20.5484,27.9559
+Edo,Benin City,South South,South,13.6,8,92.8,58.4,3.3,71.6025,29.1852,48,38.6,11.4806,21.5248
+Ekiti,Ado-Ekiti,South West,South,17.1,5,93.5,56.6,3.8,102.064,44.9177,34,37.2,7.64148,20.6051
+Enugu,Enugu,South East,South,15.2,3.9,96.3,51.8,3.5,77.892,26.1678,62,46.5,22.8089,23.4762
+Federal Capital Territory,Abuja,North Central,North,16.3,7,82.4,45.6,3.2,99.5708,32.7197,46.2,34.7,16.4187,15.6958
+Gombe,Gombe,North East,North,50.6,8.8,37.9,49.2,5.5,180.34,45.6393,11,14.7,13.9788,18.7369
+Imo,Owerri,South East,South,17.3,7.1,97.2,59.1,4.4,103.843,31.3525,54.6,57.4,28.6605,29.7543
+Jigawa,Dutse,North West,North,55.7,13.2,24.6,56.9,6.9,213.216,46.3781,2,0.8,10.2579,19.4712
+Kaduna,Kaduna,North West,North,40.7,5.9,35.6,35.7,5.6,193.95,47.2455,17.7,16,21.5484,20.3154
+Kano,Kano,North West,North,51.9,10.4,36.3,35.8,5.8,165.844,39.3008,9.6,11.2,11.6639,7.13155
+Katsina,Katsina,North West,North,64.6,6.7,19.1,45.3,5.7,170.966,35.5052,9.2,13.4,9.29911,19.9325
+Kebbi,Birnin Kebbi,North West,North,60,9.6,9.6,9.7,6.6,252.537,51.7221,4.8,5.6,12.2869,22.2073
+Kogi,Lokoja,North Central,North,34.6,5.9,61.1,16.8,4.9,150.188,40.4673,24.5,28.2,13.4171,13.8115
+Kwara,Ilorin,North Central,North,40.8,6.1,55.3,28.1,4,88.8651,34.4294,38,29.1,16.3232,13.654
+Lagos,Ikeja,South West,South,17.3,6,86.6,66.1,3.2,67.913,37.9171,87,82.3,15.5411,31.4294
+Nasarawa,Lafia,North Central,North,35,9.6,69.2,42.3,4.3,140.833,39.5163,8.6,7.8,11.8531,3.69952
+Niger,Minna,North Central,North,43.9,5.8,33.7,28.3,4.4,136.534,36.4964,12.2,18.5,21.5286,15.7848
+Ogun,Abeokuta,South West,South,17.7,13.4,82.6,51.4,4.1,55.341,26.9178,34.5,35.2,8.48592,22.4668
+Ondo,Akure,South West,South,23.2,10.2,76.3,50.9,3.1,83.4407,36.8875,33.7,43.7,10.3103,31.7411
+Osun,Osogbo,South West,South,30.5,11.8,91.7,55.3,3.3,72.7848,30.0849,48,51.6,9.25142,17.9973
+Oyo,Ibadan,South West,South,23.1,14.4,83.2,31.1,3.3,68.5785,30.2387,37.9,30.3,8.84346,28.8129
+Plateau,Jos,North Central,North,46.4,4.8,50.1,25.3,4.4,119.591,38.5534,15.2,16.8,15.697,16.5592
+Rivers,Port Harcourt,South South,South,12.3,12.7,91.6,55.7,2.9,84.2111,29.1577,43.7,40.2,13.033,25.3274
+Sokoto,Sokoto,North West,North,42.8,6,12.4,8.4,5.4,167.257,42.663,10.8,6.4,6.68367,21.4047
+Taraba,Jalingo,North East,North,45.6,9.5,33.8,26,5.2,150.86,42.8667,10.3,9.5,6.12498,8.93019
+Yobe,Damaturu,North East,North,54.5,10.1,35.4,37.4,7.5,132.915,36.0794,15.7,11.9,16.5294,22.2561
+Zamfara,Gusau,North West,North,64.2,5.3,13.2,9.6,6.3,147.185,37.8185,10.8,4.9,17.3577,22.8791

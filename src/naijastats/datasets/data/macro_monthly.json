@@ -1,0 +1,35 @@
+{
+  "name": "macro_monthly",
+  "title": "Nigeria's monetary and oil economy, monthly since 2009",
+  "description": "The official naira-dollar rate, policy and market interest rates, money supply, private credit and crude oil, from the Central Bank of Nigeria. For time-series teaching: trends, growth rates, lags, structural breaks and simple VARs.",
+  "unit_of_observation": "month (first day of the month)",
+  "columns": {
+    "date": "Month",
+    "usd_rate": "Official exchange rate, naira per US dollar, monthly average of daily central rates (CBN; days flagged as likely keying errors excluded)",
+    "mpr": "Monetary Policy Rate, % per year, end of month",
+    "treasury_bill": "91-day Treasury bill rate, % per year",
+    "prime_lending": "Prime lending rate, % per year",
+    "m2_bn": "Broad money (M2), billions of naira",
+    "private_credit_bn": "Credit to the private sector, billions of naira",
+    "oil_price": "Bonny Light crude, US$ per barrel, monthly average",
+    "oil_production": "Nigeria's crude oil production, million barrels per day",
+    "oil_exports": "Nigeria's crude oil exports, million barrels per day"
+  },
+  "sources": [
+    "Central Bank of Nigeria (CBN), statistics database"
+  ],
+  "notes": [
+    "In June 2023 the official and market exchange rates were unified: the official rate jumped from about 460 to over 750 naira per dollar. Treat it as a structural break.",
+    "Series end at different months depending on CBN's release calendar."
+  ],
+  "exercises": [
+    "Plot usd_rate on a log scale. Date the major devaluations.",
+    "Compute annual M2 growth and compare it with the MPR. Did tightening slow money growth?",
+    "Regress monthly changes in the log exchange rate on changes in the log oil price, before and after June 2023.",
+    "Test usd_rate for a unit root (ADF) and for a break in June 2023.",
+    "How did oil production move during 2016 and 2021? What explains the falls?"
+  ],
+  "rows": 216,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "inflation_monthly",
+  "title": "Inflation in Nigeria, monthly (NBS, 2024 base)",
+  "description": "Headline, food and core consumer price inflation from the National Bureau of Statistics' rebased CPI (2024 = 100). NBS back-cast the index to January 2023, so inflation rates start in January 2024.",
+  "unit_of_observation": "month",
+  "columns": {
+    "date": "Month",
+    "headline_yoy": "Headline (all items) inflation, % change from the same month a year earlier",
+    "headline_mom": "Headline (all items) inflation, % change from the previous month",
+    "food_yoy": "Food inflation, % change from the same month a year earlier",
+    "food_mom": "Food inflation, % change from the previous month",
+    "core_yoy": "Core (all items less farm produce and energy) inflation, % change from the same month a year earlier",
+    "core_mom": "Core (all items less farm produce and energy) inflation, % change from the previous month",
+    "all_less_farm_yoy": "All items less farm produce inflation, % change from the same month a year earlier",
+    "all_less_farm_mom": "All items less farm produce inflation, % change from the previous month"
+  },
+  "sources": [
+    "National Bureau of Statistics (NBS), Nigeria"
+  ],
+  "notes": [
+    "NBS rebased the CPI in January 2025; earlier figures on the old (2009) base are not comparable and are not included."
+  ],
+  "exercises": [
+    "Annualise the month-on-month rates and compare them with the year-on-year rates. Which reacts faster to a price shock?",
+    "When did food inflation fall below headline inflation, and why might it?",
+    "Join with macro_monthly and look at the exchange rate's lagged effect on inflation."
+  ],
+  "rows": 34,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

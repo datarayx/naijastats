@@ -27,6 +27,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -e . -r docs/requirements.txt
       - run: python scripts/gen_sources_page.py
+      - run: python scripts/gen_teaching_page.py
       - run: mkdocs build --strict
       - uses: actions/upload-pages-artifact@v4
         with:

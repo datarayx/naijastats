@@ -35,7 +35,7 @@
   microdata (registration), so they are not included
 
 ## Teaching
-- [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises
+- [x] `naijastats.datasets`: cleaned, documented teaching datasets with exercises (six, offline)
 - [x] Example notebooks: inflation and exchange-rate pass-through, Nigeria vs peers, state comparisons
 
 ## Publication

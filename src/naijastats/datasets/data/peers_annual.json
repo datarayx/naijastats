@@ -1,0 +1,30 @@
+{
+  "name": "peers_annual",
+  "title": "Nigeria and four peers, annual since 1990 (World Bank)",
+  "description": "Growth, inflation, income per person, population, life expectancy and child mortality for Nigeria, Ghana, Kenya, South Africa and Egypt, from the World Development Indicators.",
+  "unit_of_observation": "country-year",
+  "columns": {
+    "country": "Country",
+    "year": "Year",
+    "gdp_growth": "Real GDP growth, % per year",
+    "inflation": "Consumer price inflation, % per year",
+    "gdp_per_capita": "GDP per person, current US$",
+    "population": "Total population",
+    "life_expectancy": "Life expectancy at birth, years",
+    "under5_mortality": "Deaths before age 5 per 1,000 live births"
+  },
+  "sources": [
+    "World Bank, World Development Indicators (CC BY 4.0)"
+  ],
+  "notes": [
+    "GDP per person in current US$ moves with exchange rates; use growth rates or PPP data for comparisons of living standards."
+  ],
+  "exercises": [
+    "Compute growth in GDP per person (GDP growth minus population growth). How does Nigeria compare since 2015?",
+    "Plot inflation for all five countries. Which had the most stable prices?",
+    "Regress under-5 mortality on log GDP per person across country-years. Is Nigeria above or below the line?"
+  ],
+  "rows": 180,
+  "snapshot": "2026-12-13",
+  "naijastats_version": "0.8.0"
+}

@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **Teaching datasets (`ns.datasets`).** Six small, documented snapshots bundled with the package.
+  They work offline and give the same numbers every time: `states` (37 states: health, learning,
+  prices), `child_mortality_panel` (state x year, 2000–2021), `macro_monthly` (exchange rate,
+  interest rates, money, oil, since 2009), `inflation_monthly`, `food_prices` and
+  `peers_annual` (Nigeria and four peers since 1990). Each has column definitions, sources,
+  caveats and exercises: `ns.datasets.describe("states")`.
 - New notebook: comparing Nigeria's states on stunting, skilled births, under-5 mortality, reading
   and food inflation, combining `ns.dhs()`, `ns.unicef()` and `ns.state_inflation()`.
 

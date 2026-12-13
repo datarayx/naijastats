@@ -52,6 +52,7 @@ nav:
       - Child indicators (UNICEF, MICS): datasets/unicef.md
       - World Bank indicators: datasets/world-bank.md
       - States and zones: datasets/states.md
+  - Teaching datasets: teaching.md
   - Sources: sources.md
   - Gallery:
       - gallery/index.md
