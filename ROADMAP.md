@@ -42,4 +42,6 @@
 - [x] Documentation site
 - [x] Release on PyPI
 - [ ] conda-forge (submitted)
-- [ ] Software paper for the Journal of Open Source Software (JOSS)
+- [ ] Software paper for the Journal of Open Source Software (JOSS): draft on the `joss-paper`
+  branch. JOSS needs six months of public history, so submit after 8 June 2027, with evidence of
+  research use
