@@ -1,0 +1,34 @@
+name: Build teaching datasets
+
+# Rebuilds the bundled teaching datasets from the live sources and pushes them to the
+# `datasets-snapshot` branch for review. Copy them to main only after checking.
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Datasets to build (space-separated; empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Build
+        run: python scripts/build_datasets.py ${{ github.event.inputs.names }} 2>&1 | tee build.log
+      - name: Push to the datasets-snapshot branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B datasets-snapshot
+          git add -f src/naijastats/datasets/data build.log
+          git commit -m "Dataset snapshot $(date -u +%F)" || echo "nothing new"
+          git push -f origin datasets-snapshot
