@@ -1,0 +1,86 @@
+== states: 37 rows x 15 columns
+       state  capital         zone region  stunting  wasting  skilled_births  vaccination  fertility_rate  under5_mortality  neonatal_mortality  reading  numeracy  inflation  food_inflation
+0       Abia  Umuahia   South East  South      20.2      8.2            95.2         38.0             3.7         92.970311           35.075756     36.7      22.2  21.090490       24.224269
+1    Adamawa     Yola   North East  North      48.6      7.0            24.4         38.4             5.3        122.593097           40.202711     22.9      10.6  15.128841       16.441719
+2  Akwa Ibom      Uyo  South South  South      24.1     11.8            51.5         50.8             3.3        116.961884           36.144245     35.4      40.3  12.505069       21.557514
+       stunting  wasting  skilled_births  vaccination  fertility_rate  under5_mortality  neonatal_mortality  reading  numeracy  inflation  food_inflation
+count     37.00    37.00           37.00        37.00           37.00             37.00               37.00    37.00     37.00      37.00           37.00
+mean      34.29     8.44           58.52        42.59            4.54            117.05               35.79    29.32     26.89      14.31           19.34
+std       16.44     2.96           28.33        16.71            1.27             47.65                6.91    20.22     18.77       4.98            6.77
+min       12.30     3.90            9.60         8.40            2.90             52.25               23.82     2.00      0.80       6.12            3.70
+25%       20.00     6.00           35.40        28.50            3.50             82.09               30.24    10.80     11.20      11.25           15.78
+50%       31.60     8.00           56.70        45.60            4.30            102.06               36.14    24.70     23.50      13.42           20.32
+75%       46.40    10.20           83.20        55.70            5.50            150.19               40.20    40.60     38.60      16.53           22.88
+max       64.60    15.10           97.20        68.60            7.50            252.54               51.72    87.00     82.30      28.66           31.74
+== child_mortality_panel: 814 rows x 9 columns
+  state        zone  year  under5_mortality  under5_low  under5_high  neonatal_mortality  neonatal_low  neonatal_high
+0  Abia  South East  2000        157.857961  133.609390   182.349233           44.284373     35.125246      54.113735
+1  Abia  South East  2001        155.471494  133.865718   179.401494           44.242450     35.946449      54.450243
+2  Abia  South East  2002        151.560065  131.523712   172.307387           43.269122     35.483307      52.159166
+         year  under5_mortality  under5_low  under5_high  neonatal_mortality  neonatal_low  neonatal_high
+count   814.0            814.00      814.00       814.00              814.00        814.00         814.00
+mean   2010.5            146.64      129.45       166.06               40.10         33.62          47.84
+std      6.35             61.28       58.28        64.13                8.94          8.42           9.70
+min    2000.0             52.25       36.76        72.82               23.65         17.00          28.36
+25%    2005.0            100.38       86.31       117.65               33.38         27.02          40.66
+50%    2010.5            131.40      115.57       150.07               39.68         32.89          47.52
+75%    2016.0            179.09      160.97       202.88               46.05         39.03          54.05
+max    2021.0            339.68      308.97       371.88               65.09         56.23          76.00
+== macro_monthly: 216 rows x 10 columns
+         date  usd_rate   mpr  treasury_bill  prime_lending  private_credit_bn      m2_bn  oil_price  oil_production  oil_exports
+0  2009-01-01  142.2565  9.75           3.88          16.78          8508.5795  9294.0359      44.95            2.03         1.58
+1  2009-02-01  145.1775  9.75           2.00          18.90          8467.9781  9087.9670      46.52            2.06         1.61
+2  2009-03-01  145.8000  9.75           2.53          19.19          8226.4426  8997.8173      49.70            2.07         1.62
+       usd_rate     mpr  treasury_bill  prime_lending  private_credit_bn      m2_bn  oil_price  oil_production  oil_exports
+count    216.00  214.00         212.00         214.00             213.00     213.00     214.00          214.00       214.00
+mean     470.09   14.36           9.17          16.12           31282.46   39435.74      79.13            1.84         1.39
+std      463.63    5.91           5.15           2.20           22954.15   36179.23      24.98            0.43         0.43
+min      142.26    6.00           0.03          11.13            8226.44    8720.58      14.28            0.94         0.49
+25%      155.26   11.50           4.09          15.09           15692.04   15424.05      62.16            1.43         0.98
+50%      305.38   13.00          10.00          16.64           22290.66   23591.73      76.37            1.96         1.51
+75%      415.91   14.00          13.50          17.39           37448.53   47146.65      99.30            2.20         1.75
+max     1670.28   27.50          19.07          19.66           94610.07  141145.35     130.10            2.88         2.43
+== inflation_monthly: 34 rows x 9 columns
+measure        date  headline_yoy   food_yoy   core_yoy  all_less_farm_yoy  headline_mom  food_mom  core_mom  all_less_farm_mom
+0        2024-01-01     29.899059  35.413277  23.591767          23.435510      2.640207  3.211921  2.240537           2.126279
+1        2024-02-01     31.698232  37.919947  25.126898          24.670152      3.117392  3.789654  2.171541           2.075393
+2        2024-03-01     33.201433  40.014567  25.895484          25.387901      3.019031  3.616515  2.539208           2.428356
+measure  headline_yoy  food_yoy  core_yoy  all_less_farm_yoy  headline_mom  food_mom  core_mom  all_less_farm_mom
+count           34.00     34.00     34.00              34.00         34.00     34.00     34.00              34.00
+mean            24.43     26.56     22.33              21.79          1.65      1.83      1.52               1.49
+std              7.78     10.49      5.40               5.36          1.47      2.43      1.18               1.21
+min             14.06      8.89     10.78              10.91         -2.88     -6.02     -1.69              -1.80
+25%             15.74     17.92     17.05              16.12          1.00      1.26      1.04               0.99
+50%             25.67     25.26     24.44              24.21          2.00      2.49      1.75               1.72
+75%             32.56     37.88     26.99              26.34          2.41      3.19      2.19               2.16
+max             34.80     40.87     29.28              28.40          4.18      5.56      4.03               4.24
+All items: ['Agric hen eggs', 'Agric hen eggs, (a Crate of 30 pieces)', 'Beans Brown', 'Beans white', 'Beef Boneless', 'Bread (sliced), 450g', 'Bread (unsliced), 450g', 'Carrots, fresh', 'Cat fresh fish', 'Chicken Wings', 'Chicken feet', 'Chicken meat (Frozen)', 'Cray fish small white', 'Dried fish, Bonga', 'Garri Yellow', 'Garri white', 'Ginger, fresh', 'Goat Meat Bone in', 'Groundnut oil, 75cl', 'Groundnuts, roasted,75cl bottle', 'Irish Potatoe', 'Local Rice (Broken)', 'Mackerel, Frozen', 'Maize (Corn) Grains (White) sold loose', 'Onions, fresh', 'Palm oil, 75cl', 'Plantain (ripe)', 'Plantain (unripe)', 'Rice Local, short-Grained', 'Rice Long-Grained (Imported)', 'Semovita, Prepacked (1kg)', 'Smoked fish (Mackerel)', 'Sweet potatoes', 'Tilapia fresh fish (Epiya)', 'Tin Milk-Evaporated, Peak Milk, 150g', 'Tin Milk-Evaporated, Three Crown Milk, 160g', 'Titus, frozen', 'Tomatoes, fresh', 'Vegetable Oil, 75cl', 'Watermelon whole, medium size fresh', 'Wheat Flour, Prepacked (2kg)', 'Yam Tuber']
+Chosen: {'Rice Local, short-Grained': 'rice', 'Beans Brown': 'beans', 'Garri white': 'garri', 'Yam Tuber': 'yam', 'Maize (Corn) Grains (White) sold loose': 'maize', 'Tomatoes, fresh': 'tomato', 'Onions, fresh': 'onion', 'Palm oil, 75cl': 'palm_oil', 'Vegetable Oil, 75cl': 'vegetable_oil', 'Bread (sliced), 450g': 'bread', 'Agric hen eggs': 'eggs', 'Beef Boneless': 'beef', 'Chicken meat (Frozen)': 'chicken'}
+== food_prices: 17 rows x 14 columns
+item        date         rice        beans        garri          yam        maize       tomato        onion     palm_oil  vegetable_oil        bread        eggs         beef      chicken
+0     2025-01-01  2067.997823  2458.533288  1267.634881  1991.329939  1168.337972  1081.439136  1367.621563  2329.542805    2975.961923  1604.784250  248.041391  6122.568294  5497.031135
+1     2025-02-01  2088.821683  2465.962772  1277.247070  2022.032913  1169.321011  1111.139588  1372.041903  2384.151114    3090.510385  1633.185386  251.940517  6269.458819  5552.702703
+2     2025-03-01  2242.638219  2616.263611  1362.959315  2141.130036  1278.759520  1157.345719  1434.849827  2511.772914    3337.008298  1680.174697  261.182346  6523.500991  5675.675676
+item      rice    beans    garri      yam    maize   tomato    onion  palm_oil  vegetable_oil    bread    eggs     beef  chicken
+count    17.00    17.00    17.00    17.00    17.00    17.00    17.00     17.00          17.00    17.00   17.00    17.00    17.00
+mean   1982.38  1870.32  1022.64  2167.98   989.75  1227.59  1332.70   2454.63        3255.74  1664.83  254.83  6758.30  5830.62
+std     122.89   517.48   249.61   159.94   191.30   147.29   159.28     71.93         106.61    20.85    9.09   259.64   139.76
+min    1841.83  1250.11   771.98  1991.33   784.59  1024.65  1123.26   2329.54        2975.96  1604.78  240.16  6122.57  5497.03
+25%    1876.36  1338.93   808.96  2052.46   811.33  1104.95  1172.39   2393.38        3229.63  1659.27  248.22  6662.92  5808.52
+50%    1952.94  1815.76   871.78  2108.99   904.74  1243.02  1335.84   2475.08        3253.35  1667.63  254.70  6860.07  5875.58
+75%    2084.04  2385.15  1277.25  2240.08  1169.32  1285.61  1434.85   2512.12        3337.01  1677.28  261.14  6893.87  5917.61
+max    2242.64  2616.26  1362.96  2484.40  1278.76  1560.56  1607.38   2553.54        3399.60  1688.40  270.77  7171.41  6012.60
+== peers_annual: 180 rows x 8 columns
+  country  year  gdp_growth  inflation  gdp_per_capita  population  life_expectancy  under5_mortality
+0   Egypt  1990    5.667029  16.756375      735.982935    58396618           62.513              86.0
+1   Egypt  1991    1.125405  19.748545      622.829605    60028997           63.059              81.7
+2   Egypt  1992    4.472859  13.637424      680.799239    61480660           63.585              77.5
+          year  gdp_growth  inflation  gdp_per_capita    population  life_expectancy  under5_mortality
+count   180.00      180.00     180.00          180.00  1.800000e+02           175.00            175.00
+mean   2007.50        3.88      13.52         2254.99  7.247020e+07            59.72             79.12
+std      10.42        2.85      11.67         1927.26  5.324332e+07             6.66             46.16
+min    1990.00       -6.37      -0.69          229.00  1.539465e+07            45.48             22.40
+25%    1998.75        2.40       6.17          743.75  3.301932e+07            55.58             42.35
+50%    2007.50        4.16       9.98         1821.48  5.350087e+07            60.58             65.80
+75%    2016.25        5.34      15.54         3086.54  9.962805e+07            64.30            109.50
+max    2025.00       15.33      72.84         8646.06  2.375278e+08            71.81            207.60
