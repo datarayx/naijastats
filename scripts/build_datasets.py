@@ -56,6 +56,14 @@ def save(name: str, df: pd.DataFrame, meta: dict) -> None:
     print(df.describe().round(2).to_string())
 
 
+def _dated(df: pd.DataFrame) -> pd.DataFrame:
+    """Index a frame by its date, whether the date is a column or already the index."""
+    if "date" in df.columns:
+        df = df.set_index("date")
+    df.index = pd.to_datetime(df.index)
+    return df.sort_index()
+
+
 # --------------------------------------------------------------------------- datasets
 
 
@@ -233,13 +241,13 @@ def macro_monthly() -> None:
     start = "2009-01-01"
     fx = ns.exchange_rates("USD", start=start)
     fx = fx[~fx["suspect"]]
-    fx = fx.set_index("date")["central"].resample("MS").mean().rename("usd_rate")
+    fx = _dated(fx)["central"].resample("MS").mean().rename("usd_rate")
     rates = ns.interest_rates(["mpr", "treasury_bill", "prime_lending"], start=start, wide=True)
-    rates = rates.set_index("date").resample("MS").last()
+    rates = _dated(rates).resample("MS").last()
     money = ns.money_supply(["m2", "credit_to_private_sector"], start=start, wide=True)
-    money = money.set_index("date").resample("MS").last() / 1000  # billions of naira
+    money = _dated(money).resample("MS").last() / 1000  # billions of naira
     money = money.rename(columns={"m2": "m2_bn", "credit_to_private_sector": "private_credit_bn"})
-    oil = ns.crude_oil(start=start).set_index("date").resample("MS").mean()
+    oil = _dated(ns.crude_oil(start=start)).resample("MS").mean(numeric_only=True)
     oil = oil.rename(
         columns={"price": "oil_price", "production": "oil_production", "exports": "oil_exports"}
     )
@@ -355,7 +363,7 @@ def inflation_monthly() -> None:
 
 def food_prices() -> None:
     """Monthly national average prices of common staples (NBS Selected Food Price Watch)."""
-    raw = ns.food_prices()
+    raw = ns.food_prices(start="2000-01")  # every release NBS has published
     items = sorted(raw["item"].unique())
     print("All items:", items)
     wanted = {
