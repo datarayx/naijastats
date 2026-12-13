@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- New notebook: comparing Nigeria's states on stunting, skilled births, under-5 mortality, reading
+  and food inflation, combining `ns.dhs()`, `ns.unicef()` and `ns.state_inflation()`.
+
 ## 0.8.0 (2026-12-12)
 - **Child indicators from UNICEF (MICS and UN estimates).** New `ns.unicef()`, from the UNICEF
   Data Warehouse API.

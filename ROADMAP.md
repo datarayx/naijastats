@@ -36,7 +36,7 @@
 
 ## Teaching
 - [ ] `naijastats.datasets`: cleaned, documented teaching datasets with exercises
-- [ ] Example notebooks: inflation and exchange-rate pass-through, state comparisons
+- [x] Example notebooks: inflation and exchange-rate pass-through, Nigeria vs peers, state comparisons
 
 ## Publication
 - [x] Documentation site

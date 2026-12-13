@@ -49,6 +49,12 @@ Real analyses made with naijastats, each with the full code to reproduce it.
   population growth is taken out. Add any country with one line.
   [Open in Colab](https://colab.research.google.com/github/datarayx/naijastats/blob/main/examples/nigeria_vs_peers.ipynb)
 
+- [**Comparing Nigeria's states: health, learning and prices**](../notebooks/state_comparisons.ipynb):
+  stunting, skilled births, under-5 mortality, reading and food inflation for all 36 states and
+  the FCT, from DHS, MICS, UN IGME and NBS. Rankings, zone medians, correlations, a summary index
+  and exercises.
+  [Open in Colab](https://colab.research.google.com/github/datarayx/naijastats/blob/main/examples/state_comparisons.ipynb)
+
 ## Add yours
 
 Made something with naijastats? Add it to the gallery: put the script in `examples/` and a page in
