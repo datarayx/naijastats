@@ -363,31 +363,32 @@ def inflation_monthly() -> None:
 
 def food_prices() -> None:
     """Monthly national average prices of common staples (NBS Selected Food Price Watch)."""
-    raw = ns.food_prices(start="2000-01")  # every release NBS has published
-    items = sorted(raw["item"].unique())
-    print("All items:", items)
+    # NBS changed the basket (items, quantities, names) in January 2025; use the new basket only,
+    # so each column measures the same product throughout.
+    raw = ns.food_prices(start="2025-01")
+    items = set(raw["item"])
+    print("All items:", sorted(items))
     wanted = {
-        "rice": r"^rice local",
-        "beans": r"^beans.*brown",
-        "garri": r"^gari.*white|^garri.*white",
-        "yam": r"^yam",
-        "maize": r"^maize.*white",
-        "tomato": r"^tomato",
-        "onion": r"^onion",
-        "palm_oil": r"^palm oil",
-        "vegetable_oil": r"^vegetable oil",
-        "bread": r"^bread",
-        "eggs": r"egg",
-        "beef": r"^beef",
-        "chicken": r"chicken.*frozen|frozen.*chicken",
+        "rice": ["Rice Local, short-Grained"],
+        "beans": ["Beans Brown"],
+        "garri": ["Garri white"],
+        "yam": ["Yam Tuber"],
+        "maize": ["Maize (Corn) Grains (White) sold loose"],
+        "tomato": ["Tomatoes, fresh"],
+        "onion": ["Onions, fresh"],
+        "palm_oil": ["Palm oil, 75cl"],
+        "vegetable_oil": ["Vegetable Oil, 75cl"],
+        "bread": ["Bread (sliced), 450g"],
+        "eggs": ["Agric hen eggs, (a Crate of 30 pieces)", "Agric hen eggs"],
+        "beef": ["Beef Boneless"],
+        "chicken": ["Chicken meat (Frozen)"],
     }
     chosen = {}
-    for key, pattern in wanted.items():
-        match = [
-            i for i in items if pd.Series([i]).str.contains(pattern, case=False, regex=True)[0]
-        ]
-        if match:
-            chosen[match[0]] = key
+    for key, names in wanted.items():
+        present = [n for n in names if n in items]
+        if present:  # the name with the most months
+            counts = raw[raw["item"].isin(present)].groupby("item")["date"].nunique()
+            chosen[counts.idxmax()] = key
     print("Chosen:", chosen)
     sel = raw[raw["item"].isin(chosen)]
     df = sel.pivot_table(index="date", columns="item", values="price").rename(columns=chosen)
