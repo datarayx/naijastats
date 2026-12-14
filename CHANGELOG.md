@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 (2026-12-14)
 - **Teaching datasets (`ns.datasets`).** Six small, documented snapshots bundled with the package.
   They work offline and give the same numbers every time: `states` (37 states: health, learning,
   prices), `child_mortality_panel` (state x year, 2000–2021), `macro_monthly` (exchange rate,
