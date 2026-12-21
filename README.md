@@ -38,6 +38,8 @@ ns.gdp(["agriculture", "industry", "services"], wide=True)  # GDP by sector (NBS
 ns.crude_oil()  # Bonny Light price, oil production and exports, monthly from 2006
 ns.dhs("stunting", level="state")  # DHS survey indicators, by state
 ns.unicef("under5_mortality", level="state")  # UNICEF: MICS and UN estimates
+ns.faac(item="total_net")  # what each state received from FAAC last month
+ns.reserves(frequency="monthly")  # CBN external reserves, US$ billions
 ns.datasets.load("states")  # bundled teaching datasets: offline, fixed
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
@@ -76,6 +78,8 @@ the reproducible alternative:
 | Interbank rates (OBB, call, term) | `interbank_rates()` | Central Bank of Nigeria | Daily from 2001 | ✅ ready |
 | GDP by sector (57 activities and groups), real and nominal | `gdp()` | NBS (2019 base); CBN (2010 base) | 2019 base: annual from 2019, quarterly from 2023. 2010 base: 1981–2024 | ✅ ready |
 | Crude oil: Bonny Light price, production, exports | `crude_oil()` | Central Bank of Nigeria | Monthly from 2006, daily price from 2009 | ✅ ready |
+| External reserves: gross, liquid, blocked | `reserves()` | Central Bank of Nigeria | Daily from April 2006 | ✅ ready |
+| FAAC allocations to the 36 states, FCT and 774 councils | `faac()` | OAGF, via National Bureau of Statistics | Monthly, from July 2024 | ✅ ready |
 | Health and household survey indicators: mortality, nutrition, vaccination, fertility | `dhs()` | The DHS Program (NPC, NMEP) | DHS 1990–2025, MIS 2010–2021; national, zones, states | ✅ ready |
 | Child indicators from MICS and UN estimates: child labour, early childhood, vaccination, water and sanitation; under-5 mortality and learning by state | `unicef()` | UNICEF (NBS for MICS; UN IGME, WHO, JMP) | National series; states: mortality 2000–2021, learning 2021 | ✅ ready |
 

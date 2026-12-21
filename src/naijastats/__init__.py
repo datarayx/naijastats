@@ -12,8 +12,9 @@ Quick start
 from naijastats import datasets
 from naijastats._mirror import MirrorDataWarning
 from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
-from naijastats.cbn import exchange_rates, nfem_rates
+from naijastats.cbn import exchange_rates, nfem_rates, reserves
 from naijastats.dhs import dhs, dhs_indicators
+from naijastats.faac import faac, faac_releases
 from naijastats.food import food_items, food_prices, food_releases
 from naijastats.gdp import gdp, gdp_sectors
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
@@ -40,6 +41,8 @@ __all__ = [
     "dhs",
     "dhs_indicators",
     "exchange_rates",
+    "faac",
+    "faac_releases",
     "food_items",
     "food_prices",
     "food_releases",
@@ -52,6 +55,7 @@ __all__ = [
     "list_indicators",
     "money_supply",
     "nfem_rates",
+    "reserves",
     "set_cache_dir",
     "sources",
     "state_inflation",

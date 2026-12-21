@@ -5,6 +5,13 @@
   inflation, food prices, GDP on the 2019 base) to the `data-mirror` branch. When NBS can't be
   reached, those functions use the backup and warn with `ns.MirrorDataWarning`, giving its date.
   Turn off with `NAIJASTATS_MIRROR=0`. Live tests always check NBS itself.
+- **State finances: FAAC allocations (`ns.faac()`).** What each state government and each of the
+  774 local government councils received from the Federation Account each month, item by item
+  (statutory allocation, derivation, deductions, VAT, ecological fund, total), from the OAGF
+  tables on NBS. Checked against every published month: state totals match the printed totals,
+  and all 774 councils are present. `ns.faac_releases()` lists the files.
+- **External reserves (`ns.reserves()`).** CBN gross, liquid and blocked reserves in US$
+  billions, daily since April 2006, with a monthly option and a `suspect` flag for keying errors.
 
 ## 0.9.0 (2026-12-14)
 - **Teaching datasets (`ns.datasets`).** Six small, documented snapshots bundled with the package.
