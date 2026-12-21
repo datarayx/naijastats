@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0 (2026-12-21)
 - **Backup for NBS outages.** A nightly job saves the parsed NBS tables (inflation, state
   inflation, food prices, GDP on the 2019 base) to the `data-mirror` branch. When NBS can't be
   reached, those functions use the backup and warn with `ns.MirrorDataWarning`, giving its date.
