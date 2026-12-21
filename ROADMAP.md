@@ -46,7 +46,7 @@
 - [x] FAAC added to the nightly NBS backup
 
 ## Next
-- [x] A web page for people who don't code: [Nigeria in numbers](https://datarayx.github.io/naijastats-explorer/)
+- [x] A web page for people who don't code: [Nigeria in numbers](https://datarayx-data.netlify.app)
 - [ ] Its own address: data.datarayx.tech
 
 ## Teaching
