@@ -293,14 +293,18 @@ def _load_release(release: pd.Series, level: str) -> pd.DataFrame:
 
     content = nbs._download(release["url"])
     parts = []
-    for data, name in _excels(content, release["filename"]):
+    for data, _name in _excels(content, release["filename"]):
         book = pd.ExcelFile(io.BytesIO(data))
-        raw = pd.read_excel(book, sheet_name=_sheet(book, level), header=None, dtype=object)
-        parts.append(
-            (_parse_states if level == "state" else _parse_lgcs)(raw).assign(
-                _rid=release["resource_id"]
-            )
-        )
+        state_raw = pd.read_excel(book, sheet_name=_sheet(book, "state"), header=None, dtype=object)
+        if level == "state":
+            df = _parse_states(state_raw)
+        else:
+            raw = pd.read_excel(book, sheet_name=_sheet(book, "lgc"), header=None, dtype=object)
+            # The council sheet's title is occasionally a month out (October 2024 file); the
+            # state table's title matches the file name, so it dates the whole workbook.
+            month, shared = _months(state_raw)
+            df = _parse_lgcs(raw).assign(month=month, shared=shared)
+        parts.append(df.assign(_rid=release["resource_id"]))
     return pd.concat(parts, ignore_index=True)
 
 

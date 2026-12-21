@@ -36,6 +36,7 @@ for _, r in rel.iterrows():
                 )
             else:
                 n = df[["state", "lgc"]].drop_duplicates()
+                print(m, "councils per state:", n.groupby("state").size().to_dict())
                 summary.append(
                     (
                         m,
