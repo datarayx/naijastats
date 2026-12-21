@@ -247,3 +247,18 @@ def test_faac_live():
     councils = ns.faac(level="lgc", item="total_net")
     assert councils["lgc"].count() == 774
     assert councils.groupby("state").size().get("Kano") == 44
+
+
+@pytest.mark.live
+def test_helpers_live():
+    faac = ns.faac(item="total_net")
+    faac = faac[faac["state"] != "Soku"]
+    out = ns.to_usd(ns.deflate(faac, base=faac["month"].max().strftime("%Y-%m")))
+    # at the base month, real terms equal nominal
+    assert (out["value_real"] - out["value"]).abs().max() < 1
+    usd_bn = out["value_usd"].sum() / 1e9
+    assert 0.2 < usd_bn < 5  # states' monthly FAAC share, in US$ billions
+    merged = ns.merge_states(out)
+    assert merged["zone"].notna().all()
+    daily = pd.DataFrame({"date": pd.to_datetime(["2025-06-02"]), "value": [1_000_000.0]})
+    assert 400 < ns.to_usd(daily)["value_usd"].item() < 1000
