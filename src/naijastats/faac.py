@@ -330,8 +330,13 @@ def _load_release(release: pd.Series, level: str) -> pd.DataFrame:
 
     content = nbs._download(release["url"])
     parts = []
-    for data, _name in _excels(content, release["filename"]):
-        book = pd.ExcelFile(io.BytesIO(data))
+    for data, name in _excels(content, release["filename"]):
+        # legacy .xls: calamine (pandas has deprecated xlrd); .xlsx: openpyxl
+        engine = "calamine" if name.lower().endswith(".xls") else "openpyxl"
+        try:
+            book = pd.ExcelFile(io.BytesIO(data), engine=engine)
+        except Exception as exc:
+            raise NaijaDataError(f"Could not open {name}: {exc}") from exc
         state_raw = pd.read_excel(book, sheet_name=_sheet(book, "state"), header=None, dtype=object)
         if level == "state":
             df = _parse_states(state_raw)
