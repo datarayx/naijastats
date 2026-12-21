@@ -33,6 +33,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "faac": {
+        "dataset": "Federation Account (FAAC) allocations to state governments and the 774 local government councils",
+        "publisher": "Office of the Accountant General of the Federation, via the National Bureau of Statistics (NBS)",
+        "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/156/related-materials",
+        "endpoint": "NBS catalog 156: one Excel workbook per month (Tables III and IV)",
+        "frequency": "Monthly",
+        "coverage": "Revenue months from July 2024 (no September 2024)",
+        "terms": "Public NBS publication; cite OAGF / NBS as the source",
+        "retrieval": "Live on each call (cached on disk if set_cache_dir is used)",
+        "status": "ready",
+    },
     "money_supply": {
         "dataset": "Money supply (M1, M2, M3), base money and credit aggregates",
         "publisher": "Central Bank of Nigeria (CBN)",

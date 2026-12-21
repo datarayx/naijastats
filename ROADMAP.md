@@ -34,6 +34,12 @@
   2000–2021 and foundational learning 2021 (`ns.unicef()`). Full MICS state tables need the
   microdata (registration), so they are not included
 
+## v0.10: Reliability and state finances
+- [x] Nightly backup of the NBS tables, used with a warning when NBS is down
+- [x] FAAC allocations to the 36 states, FCT and 774 local government councils (`ns.faac()`)
+- [x] CBN external reserves, daily from 2006 (`ns.reserves()`)
+- [ ] State debt (DMO): deferred. Recent DMO state debt reports are published as PDF only
+
 ## Teaching
 - [x] `naijastats.datasets`: cleaned, documented teaching datasets with exercises (six, offline)
 - [x] Example notebooks: inflation and exchange-rate pass-through, Nigeria vs peers, state comparisons

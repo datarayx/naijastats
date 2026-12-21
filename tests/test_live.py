@@ -235,3 +235,15 @@ def test_food_prices_late_2024_live():
     assert df[pd.Timestamp("2024-12-01")] == pytest.approx(2501.32, abs=0.01)
     zones = ns.food_prices(level="zone", start="2024-12", end="2024-12")
     assert zones["zone"].nunique() == 6
+
+
+@pytest.mark.live
+def test_faac_live():
+    df = ns.faac(item="total_net")
+    states = df[df["state"] != "Soku"]
+    assert 36 <= states["state"].nunique() <= 37
+    assert df["month"].nunique() == 1 and (df["shared"] > df["month"]).all()
+    assert states["value"].gt(0).all()
+    councils = ns.faac(level="lgc", item="total_net")
+    assert councils["lgc"].count() == 774
+    assert councils.groupby("state").size().get("Kano") == 44

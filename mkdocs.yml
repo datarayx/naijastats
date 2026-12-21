@@ -48,6 +48,8 @@ nav:
       - Money and interest rates (CBN): datasets/monetary.md
       - GDP by sector (NBS, CBN): datasets/gdp.md
       - Crude oil (CBN): datasets/oil.md
+      - External reserves (CBN): datasets/reserves.md
+      - FAAC allocations to states and councils: datasets/faac.md
       - Health and household surveys (DHS): datasets/dhs.md
       - Child indicators (UNICEF, MICS): datasets/unicef.md
       - World Bank indicators: datasets/world-bank.md
