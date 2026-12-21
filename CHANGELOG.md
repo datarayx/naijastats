@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+- **Analysis helpers.** `ns.deflate()` (real terms with NBS CPI, or any price index you pass),
+  `ns.to_usd()` and `ns.to_naira()` (CBN rates, daily or monthly average), `ns.rebase()`,
+  `ns.growth()` (matched by date, so gaps never compare the wrong months), `ns.state_name()` and
+  `ns.merge_states()` (join any two tables by state after cleaning names like "NASSARAWA" and
+  "FCT Abuja"). They work on any table and add a column; your numbers are never changed.
+- `ns.indicator("cpi")`: World Bank consumer price index (2010 = 100), for deflating years
+  before 2023.
+- FAAC allocations are now in the nightly NBS backup too.
+
 ## 0.10.0 (2026-12-21)
 - **Backup for NBS outages.** A nightly job saves the parsed NBS tables (inflation, state
   inflation, food prices, GDP on the 2019 base) to the `data-mirror` branch. When NBS can't be

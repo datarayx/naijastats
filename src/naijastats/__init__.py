@@ -22,6 +22,15 @@ from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.oil import crude_oil
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
+from naijastats.tools import (
+    deflate,
+    growth,
+    merge_states,
+    rebase,
+    state_name,
+    to_naira,
+    to_usd,
+)
 from naijastats.unicef import unicef, unicef_indicators
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
@@ -38,6 +47,7 @@ __all__ = [
     "cpi_releases",
     "crude_oil",
     "datasets",
+    "deflate",
     "dhs",
     "dhs_indicators",
     "exchange_rates",
@@ -48,18 +58,24 @@ __all__ = [
     "food_releases",
     "gdp",
     "gdp_sectors",
+    "growth",
     "indicator",
     "inflation",
     "interbank_rates",
     "interest_rates",
     "list_indicators",
+    "merge_states",
     "money_supply",
     "nfem_rates",
+    "rebase",
     "reserves",
     "set_cache_dir",
     "sources",
     "state_inflation",
+    "state_name",
     "states",
+    "to_naira",
+    "to_usd",
     "unicef",
     "unicef_indicators",
     "zones",

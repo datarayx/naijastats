@@ -40,6 +40,14 @@
 - [x] CBN external reserves, daily from 2006 (`ns.reserves()`)
 - [ ] State debt (DMO): deferred. Recent DMO state debt reports are published as PDF only
 
+## v0.11: Analysis helpers
+- [x] Real terms (`deflate`), rebasing, growth rates, naira/dollar conversion
+- [x] State-name cleaning and joins by state (`state_name`, `merge_states`)
+- [x] FAAC added to the nightly NBS backup
+
+## Next
+- [ ] A web page for people who don't code: pick a dataset and state, see a chart, download a CSV
+
 ## Teaching
 - [x] `naijastats.datasets`: cleaned, documented teaching datasets with exercises (six, offline)
 - [x] Example notebooks: inflation and exchange-rate pass-through, Nigeria vs peers, state comparisons

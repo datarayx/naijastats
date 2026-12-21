@@ -40,6 +40,7 @@ ns.dhs("stunting", level="state")  # DHS survey indicators, by state
 ns.unicef("under5_mortality", level="state")  # UNICEF: MICS and UN estimates
 ns.faac(item="total_net")  # what each state received from FAAC last month
 ns.reserves(frequency="monthly")  # CBN external reserves, US$ billions
+ns.to_usd(ns.deflate(ns.faac(item="total_net")))  # real terms and dollars, in one line
 ns.datasets.load("states")  # bundled teaching datasets: offline, fixed
 ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
 ns.indicator("gdp_growth", country="GHA")  # ...or any peer country

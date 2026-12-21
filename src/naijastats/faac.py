@@ -21,7 +21,7 @@ import re
 
 import pandas as pd
 
-from naijastats import nbs
+from naijastats import _mirror, nbs
 from naijastats._http import NaijaDataError, get_text
 from naijastats.states import states as _states
 
@@ -404,17 +404,19 @@ def faac(
     """
     if level not in LEVELS:
         raise ValueError(f"level must be one of {LEVELS}")
-    releases = faac_releases()
-    parts = []
     latest_only = start is None and end is None
     lo = pd.Timestamp(start) if start else pd.Timestamp.min
     hi = pd.Timestamp(end) if end else pd.Timestamp.max
-    for _, rel in releases.iterrows():
-        part = _load_release(rel, level)
-        parts.append(part)
-        if latest_only or part["month"].max() < lo:
-            break  # releases are newest first
-    df = pd.concat(parts, ignore_index=True)
+    try:
+        parts = []
+        for _, rel in faac_releases().iterrows():
+            part = _load_release(rel, level)
+            parts.append(part)
+            if latest_only or part["month"].max() < lo:
+                break  # releases are newest first
+        df = pd.concat(parts, ignore_index=True)
+    except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
+        df = _mirror.load(f"faac_{level}", exc).rename(columns={"date": "month"}).assign(_rid=0)
     keys = [c for c in COLUMNS[level] if c not in ("label", "value")]
     df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
     if latest_only:

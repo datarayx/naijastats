@@ -44,15 +44,25 @@ KEYS = {
     "food_national": ["date", "item"],
     "food_zone": ["date", "item", "zone"],
     "gdp_2019": ["date", "frequency", "prices", "sector"],
+    "faac_state": ["date", "state", "item"],
+    "faac_lgc": ["date", "state", "lgc", "item"],
 }
+GZIP = {"faac_state", "faac_lgc"}
+DATE_COLUMNS = ["date", "shared"]
+
+
+def path(out: Path, name: str) -> Path:
+    return out / (f"{name}.csv.gz" if name in GZIP else f"{name}.csv")
 
 
 def previous(out: Path, name: str) -> pd.DataFrame | None:
-    f = out / f"{name}.csv"
+    f = path(out, name)
     if not f.exists():
         return None
     df = pd.read_csv(f)
-    df["date"] = pd.to_datetime(df["date"])
+    for col in DATE_COLUMNS:
+        if col in df.columns:
+            df[col] = pd.to_datetime(df[col])
     return df
 
 
@@ -82,6 +92,10 @@ def build(name: str, old: pd.DataFrame | None) -> pd.DataFrame:
         return merge(old, ns.food_prices(start=since(old), level="zone"), KEYS[name])
     if name == "gdp_2019":
         return gdp_mod._nbs_frame()
+    if name in ("faac_state", "faac_lgc"):
+        level = name.split("_")[1]
+        new = ns.faac(level=level, start=since(old)).rename(columns={"month": "date"})
+        return merge(old, new, KEYS[name])
     raise ValueError(name)
 
 
@@ -119,8 +133,10 @@ def build_all(out: Path, manifest: dict, now: str, names: list[str]) -> list[str
             print(f"!! {name}: kept previous backup ({type(exc).__name__}: {exc})")
             continue
         out_df = new.copy()
-        out_df["date"] = out_df["date"].dt.strftime("%Y-%m-%d")
-        out_df.to_csv(out / f"{name}.csv", index=False, float_format="%.10g")
+        for col in DATE_COLUMNS:
+            if col in out_df.columns:
+                out_df[col] = out_df[col].dt.strftime("%Y-%m-%d")
+        out_df.to_csv(path(out, name), index=False, float_format="%.10g")
         manifest[name] = {
             "built": now,
             "rows": len(new),

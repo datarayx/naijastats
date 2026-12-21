@@ -2,8 +2,8 @@
 
 The NBS website (microdata.nigerianstat.gov.ng) is sometimes slow or down for a day or two. A
 scheduled GitHub Actions job (``.github/workflows/nbs-mirror.yml``) rebuilds the full tables
-behind ``ns.inflation()``, ``ns.state_inflation()``, ``ns.food_prices()`` and ``ns.gdp()``
-(2019 base) every night and saves them on the ``data-mirror`` branch of the naijastats
+behind ``ns.inflation()``, ``ns.state_inflation()``, ``ns.food_prices()``, ``ns.gdp()``
+(2019 base) and ``ns.faac()`` every night and saves them on the ``data-mirror`` branch of the naijastats
 repository.
 
 When NBS cannot be reached, and there is no copy in the user's disk cache, these functions load
@@ -24,7 +24,7 @@ import warnings
 
 import pandas as pd
 
-from naijastats._http import NaijaDataError, StaleCacheWarning, get_text
+from naijastats._http import NaijaDataError, StaleCacheWarning, get_bytes, get_text
 
 MIRROR_BASE = "https://raw.githubusercontent.com/datarayx/naijastats/data-mirror/nbs"
 
@@ -35,7 +35,12 @@ TABLES = {
     "food_national": ["date"],
     "food_zone": ["date"],
     "gdp_2019": ["date"],
+    "faac_state": ["date", "shared"],
+    "faac_lgc": ["date", "shared"],
 }
+
+# large tables are stored gzipped
+GZIP = {"faac_state", "faac_lgc"}
 
 
 class MirrorDataWarning(StaleCacheWarning):
@@ -63,8 +68,11 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
         raise cause
     try:
         info = _manifest().get(name, {})
-        text = get_text(f"{MIRROR_BASE}/{name}.csv")
-        df = pd.read_csv(io.StringIO(text))
+        if name in GZIP:
+            data = get_bytes(f"{MIRROR_BASE}/{name}.csv.gz")
+            df = pd.read_csv(io.BytesIO(data), compression="gzip")
+        else:
+            df = pd.read_csv(io.StringIO(get_text(f"{MIRROR_BASE}/{name}.csv")))
     except (NaijaDataError, ValueError, KeyError) as exc:
         raise NaijaDataError(
             f"{cause}\nThe naijastats backup of the NBS data could not be used either: {exc}"

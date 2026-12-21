@@ -15,6 +15,7 @@ WB_URL = "https://api.worldbank.org/v2/country/{country}/indicator/{code}"
 # alias -> (World Bank code, short description)
 INDICATORS: dict[str, tuple[str, str]] = {
     "inflation": ("FP.CPI.TOTL.ZG", "Inflation, consumer prices (annual %)"),
+    "cpi": ("FP.CPI.TOTL", "Consumer price index (2010 = 100)"),
     "gdp": ("NY.GDP.MKTP.CD", "GDP (current US$)"),
     "gdp_growth": ("NY.GDP.MKTP.KD.ZG", "GDP growth (annual %)"),
     "gdp_per_capita": ("NY.GDP.PCAP.CD", "GDP per capita (current US$)"),

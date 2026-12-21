@@ -13,6 +13,7 @@ from naijastats._http import NaijaDataError
 nbs = importlib.import_module("naijastats.nbs")
 food = importlib.import_module("naijastats.food")
 gdp_mod = importlib.import_module("naijastats.gdp")
+faac_mod = importlib.import_module("naijastats.faac")
 
 MANIFEST = {
     "inflation": {"built": "2026-12-20", "rows": 6, "latest": "2026-11"},
@@ -20,6 +21,7 @@ MANIFEST = {
     "food_national": {"built": "2026-12-20", "rows": 3, "latest": "2026-11"},
     "food_zone": {"built": "2026-12-20", "rows": 2, "latest": "2026-11"},
     "gdp_2019": {"built": "2026-12-20", "rows": 2, "latest": "2026-07"},
+    "faac_state": {"built": "2026-12-20", "rows": 4, "latest": "2026-06"},
 }
 
 TABLES = {
@@ -71,6 +73,18 @@ TABLES = {
 }
 
 
+FAAC_STATE = pd.DataFrame(
+    {
+        "date": ["2026-05-01", "2026-05-01", "2026-06-01", "2026-06-01"],
+        "shared": ["2026-06-01", "2026-06-01", "2026-07-01", "2026-07-01"],
+        "state": ["Kano", "Lagos", "Kano", "Lagos"],
+        "item": ["total_net"] * 4,
+        "label": ["Total Net Amount"] * 4,
+        "value": [9.0e10, 1.1e11, 9.5e10, 1.2e11],
+    }
+)
+
+
 @pytest.fixture
 def nbs_down(monkeypatch):
     """NBS unreachable; the backup on GitHub serves the tables above."""
@@ -87,11 +101,35 @@ def nbs_down(monkeypatch):
     def down(*a, **k):
         raise NaijaDataError("Could not fetch https://microdata.nigerianstat.gov.ng: timed out")
 
+    def mirror_get_bytes(url, timeout=120):
+        calls.append(url)
+        assert url.endswith("/nbs/faac_state.csv.gz")
+        return _gz(FAAC_STATE)
+
     monkeypatch.setattr(_mirror, "get_text", mirror_get_text)
+    monkeypatch.setattr(_mirror, "get_bytes", mirror_get_bytes)
+    monkeypatch.setattr(faac_mod, "faac_releases", down)
     monkeypatch.setattr(nbs, "cpi_releases", down)
     monkeypatch.setattr(food, "food_releases", down)
     monkeypatch.setattr(gdp_mod, "_nbs_frame", down)
     return calls
+
+
+def _gz(df: pd.DataFrame) -> bytes:
+    import gzip
+
+    return gzip.compress(df.to_csv(index=False).encode())
+
+
+def test_faac_falls_back_with_warning(nbs_down):
+    with pytest.warns(_mirror.MirrorDataWarning, match="2026-06"):
+        latest = ns.faac()
+    assert latest["month"].unique().tolist() == [pd.Timestamp("2026-06-01")]
+    assert list(latest.columns) == ["month", "shared", "state", "item", "label", "value"]
+    with pytest.warns(_mirror.MirrorDataWarning):
+        kano = ns.faac("kano", start="2026-05", item="total_net")
+    assert kano["value"].tolist() == [9.0e10, 9.5e10]
+    assert pd.api.types.is_datetime64_any_dtype(kano["shared"])
 
 
 def test_inflation_falls_back_with_warning(nbs_down):
