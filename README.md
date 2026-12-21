@@ -63,6 +63,12 @@ the reproducible alternative:
   export to Excel, Stata and R.
 - **Tested in CI** on Python 3.10–3.13, plus daily live checks against the real CBN, NBS and World Bank sources.
 
+## Don't code? Use the explorer
+
+**[Nigeria in numbers](https://datarayx.github.io/naijastats-explorer/)** puts the same data in
+your browser: pick a dataset and a state, see a chart, switch to real terms or US dollars, and
+download a CSV. Refreshed every night.
+
 ## Coverage
 
 | Dataset | Function | Source | Frequency / span | Status |
