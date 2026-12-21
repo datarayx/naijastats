@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-21)
 - **Analysis helpers.** `ns.deflate()` (real terms with NBS CPI, or any price index you pass),
   `ns.to_usd()` and `ns.to_naira()` (CBN rates, daily or monthly average), `ns.rebase()`,
   `ns.growth()` (matched by date, so gaps never compare the wrong months), `ns.state_name()` and
