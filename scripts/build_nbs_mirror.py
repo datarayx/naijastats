@@ -14,6 +14,7 @@ import importlib
 import json
 import os
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -22,8 +23,20 @@ import pandas as pd
 os.environ["NAIJASTATS_MIRROR"] = "0"  # build from NBS itself, never from the backup
 
 import naijastats as ns
+from naijastats import _http
 
 gdp_mod = importlib.import_module("naijastats.gdp")
+
+# NBS is slow: give every request at least 2 minutes (users keep the normal 30 s default)
+_original_get = _http._get
+
+
+def _patient_get(url, params=None, timeout=_http.DEFAULT_TIMEOUT):
+    return _original_get(url, params=params, timeout=max(timeout, 120))
+
+
+_http._get = _patient_get
+RETRY_AFTER_SECONDS = 600
 
 KEYS = {
     "inflation": ["date", "measure"],
@@ -88,13 +101,11 @@ def check(name: str, new: pd.DataFrame, old: pd.DataFrame | None) -> None:
             raise ValueError(f"latest period {new['date'].max():%Y-%m} is older than before")
 
 
-def main(out: Path) -> int:
-    out.mkdir(parents=True, exist_ok=True)
-    mf = out / "manifest.json"
-    manifest = json.loads(mf.read_text()) if mf.exists() else {}
-    now = datetime.now(tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
+def build_all(out: Path, manifest: dict, now: str, names: list[str]) -> list[str]:
+    """Build the named tables; return those that failed (their previous copy is kept)."""
     failed = []
-    for name, keys in KEYS.items():
+    for name in names:
+        keys = KEYS[name]
         old = previous(out, name)
         try:
             new = build(name, old)
@@ -117,6 +128,22 @@ def main(out: Path) -> int:
             "naijastats_version": ns.__version__,
         }
         print(f"== {name}: {len(new)} rows, latest {manifest[name]['latest']}")
+    return failed
+
+
+def main(out: Path) -> int:
+    out.mkdir(parents=True, exist_ok=True)
+    mf = out / "manifest.json"
+    manifest = json.loads(mf.read_text()) if mf.exists() else {}
+    now = datetime.now(tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
+    failed = list(KEYS)
+    for attempt in (1, 2):
+        if attempt == 2:
+            if not failed:
+                break
+            print(f"Retrying {', '.join(failed)} in {RETRY_AFTER_SECONDS // 60} minutes")
+            time.sleep(RETRY_AFTER_SECONDS)
+        failed = build_all(out, manifest, now, failed)
     manifest["_about"] = (
         "Nightly backup of naijastats' parsed NBS tables, used only when NBS is unreachable. "
         "Source: National Bureau of Statistics, Nigeria. See src/naijastats/_mirror.py."
