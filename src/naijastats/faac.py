@@ -204,13 +204,13 @@ def _state_label(label: str, lookup: dict[str, str]) -> str | None:
 
 
 def _serial_column(raw: pd.DataFrame, hr: int, lgc_col: int, state_col: int) -> int:
-    """The council-number column: the numeric column nearest to the left of the council names."""
-    sample = raw.iloc[hr + 1 : hr + 40]
-    for c in range(lgc_col - 1, -1, -1):
+    """The council-number column: the numeric column next to the council names, in this block."""
+    names = raw.iloc[hr + 1 :, lgc_col].map(_t)
+    rows = raw.iloc[hr + 1 :][names.ne("") & ~names.str.contains("total", case=False)]
+    for c in range(lgc_col - 1, max(state_col - 2, -1), -1):
         if c == state_col:
             continue
-        nums = sample.iloc[:, c].map(_number)
-        if nums.notna().mean() > 0.6:
+        if not rows.empty and rows.iloc[:, c].map(_number).notna().mean() > 0.6:
             return c
     raise NaijaDataError("FAAC council table: no council-number column found")
 
