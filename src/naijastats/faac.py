@@ -30,8 +30,8 @@ LEVELS = ("state", "lgc")
 
 # OAGF column label (regex, case-insensitive) -> stable item name. First match wins.
 ITEM_PATTERNS: list[tuple[str, str]] = [
-    (r"total\s+gross\s+amount", "total_gross"),
-    (r"total\s+net\s+(amount|allocation)", "total_net"),
+    (r"total\s+gross\s+(amount|allocation)", "total_gross"),
+    (r"total\s+net\s+(amount|allocation)|^total\s+allocation$", "total_net"),
     (r"^gross\s+total", "statutory_gross"),
     (r"net\s+statutory", "statutory_net"),
     (r"13\s*%\s*derivation\s+(on|of)\s+exchange", "exchange_gain_derivation"),
@@ -59,7 +59,7 @@ ITEM_PATTERNS: list[tuple[str, str]] = [
 _SKIP = re.compile(
     r"^(s/?n|beneficiar|states?$|no\.?\s+of\s+lgcs|local\s+government)", re.IGNORECASE
 )
-_FORMULA = re.compile(r"^[\d\s=+\-()]*$")
+_FORMULA = re.compile(r"^[\d\s=+\-()]*$|^\s*\d+[a-z]?\s*=")
 _TITLE_RE = re.compile(
     r"month\s+of\s+(?P<m>[A-Za-z]+),?\s*(?P<y>\d{4})\s+shared\s+in\s+(?P<sm>[A-Za-z]+)\s*,?\s*(?P<sy>\d{4})",
     re.IGNORECASE,
@@ -112,7 +112,7 @@ def _state_lookup() -> dict[str, str]:
 
 def _state_name(label: str, lookup: dict[str, str]) -> str:
     """Official state name, or the label as printed (title case) if it is not a state."""
-    key = re.sub(r"[^A-Z]", "", label.upper())
+    key = re.sub(r"[^A-Z]", "", re.sub(r"\bSTATE$", "", label.upper().strip()))
     return lookup.get(key, label.title())
 
 
@@ -237,10 +237,10 @@ def _parse_lgcs(raw: pd.DataFrame) -> pd.DataFrame:
         state = None
         for r in range(hr + 1, len(raw)):
             s = _t(raw.iat[r, state_col])
-            if s and not s.lower().startswith("total"):
+            if s and "total" not in s.lower():
                 state = _state_name(s, lookup)
             name = _t(raw.iat[r, lc])
-            if not name or name.lower().startswith("total") or state is None or name == "₦":
+            if not name or "total" in name.lower() or state is None or name == "₦":
                 continue
             for c, label in values.items():
                 value = _number(raw.iat[r, c])
