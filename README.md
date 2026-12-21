@@ -65,7 +65,7 @@ the reproducible alternative:
 
 ## Don't code? Use the explorer
 
-**[Nigeria in numbers](https://datarayx-data.netlify.app)** puts the same data in
+The **[NaijaStats website](https://datarayx-data.netlify.app)** puts the same data in
 your browser: pick a dataset and a state, see a chart, switch to real terms or US dollars, and
 download a CSV. Refreshed every night.
 

@@ -72,5 +72,5 @@ the publishers and returns them ready for analysis.
 Created and maintained by **Dr Kenneth Apeh** and **[Datarayx Insight](https://datarayx.tech)**, Abuja, Nigeria.
 
 !!! tip "Don't code?"
-    [Nigeria in numbers](https://datarayx-data.netlify.app) puts the same data
+    The [NaijaStats website](https://datarayx-data.netlify.app) puts the same data
     in your browser: pick a dataset and a state, see a chart, and download a CSV.
