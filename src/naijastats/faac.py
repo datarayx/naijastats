@@ -117,7 +117,7 @@ def _state_name(label: str, lookup: dict[str, str]) -> str:
 
 
 def _month(name: str, year: str) -> pd.Timestamp:
-    return pd.Timestamp(year=int(year), month=nbs._MONTHS[name[:3].lower()], day=1)
+    return pd.Timestamp(year=int(year), month=nbs._MONTH3[name[:3].lower()], day=1)
 
 
 def _months(raw: pd.DataFrame) -> tuple[pd.Timestamp, pd.Timestamp]:
