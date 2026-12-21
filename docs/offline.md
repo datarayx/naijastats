@@ -50,3 +50,29 @@ figures, with or without internet.
 !!! note
     Cached data is what the publisher showed **when it was downloaded**. CBN and NBS sometimes
     revise figures; clear the cache or lower `max_age_hours` when you need the latest values.
+
+## When the NBS website is down
+
+The NBS website is sometimes slow or offline for a day or two. To keep your code working,
+naijastats keeps a **backup of the NBS tables** it reads (national and state inflation, food
+prices, and GDP on the 2019 base), refreshed every night from NBS by an automated job on GitHub.
+
+If NBS cannot be reached and you have no cached copy, `ns.inflation()`, `ns.state_inflation()`,
+`ns.food_prices()` and `ns.gdp()` load the backup instead and warn you:
+
+```text
+MirrorDataWarning: NBS could not be reached (NaijaDataError), so naijastats used its backup of
+the NBS figures, taken 2026-12-21 20:01 UTC (latest period: 2026-11). The numbers are as NBS
+published them; anything released since is missing.
+```
+
+- The figures are exactly those NBS published: the backup stores naijastats' own parsed tables,
+  nothing is estimated or filled in.
+- The order is: NBS → your disk cache (if switched on) → the backup → an error.
+- A month the backup doesn't hold still raises the original error rather than returning nothing.
+- To turn it off, set the environment variable `NAIJASTATS_MIRROR=0`; then an NBS outage raises
+  an error, as before. To treat the warning as an error in a pipeline:
+  `warnings.simplefilter("error", ns.MirrorDataWarning)`.
+
+The backup lives on the [`data-mirror` branch](https://github.com/datarayx/naijastats/tree/data-mirror/nbs)
+of the repository, with a `manifest.json` showing when each table was last refreshed.

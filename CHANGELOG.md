@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- **Backup for NBS outages.** A nightly job saves the parsed NBS tables (inflation, state
+  inflation, food prices, GDP on the 2019 base) to the `data-mirror` branch. When NBS can't be
+  reached, those functions use the backup and warn with `ns.MirrorDataWarning`, giving its date.
+  Turn off with `NAIJASTATS_MIRROR=0`. Live tests always check NBS itself.
+
 ## 0.9.0 (2026-12-14)
 - **Teaching datasets (`ns.datasets`).** Six small, documented snapshots bundled with the package.
   They work offline and give the same numbers every time: `states` (37 states: health, learning,

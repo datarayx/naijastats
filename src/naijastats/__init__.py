@@ -10,6 +10,7 @@ Quick start
 """
 
 from naijastats import datasets
+from naijastats._mirror import MirrorDataWarning
 from naijastats.cache import StaleCacheWarning, cache_info, clear_cache, set_cache_dir
 from naijastats.cbn import exchange_rates, nfem_rates
 from naijastats.dhs import dhs, dhs_indicators
@@ -28,6 +29,7 @@ __version__ = "0.9.0"
 __all__ = [
     "INDICATORS",
     "SOURCES",
+    "MirrorDataWarning",
     "StaleCacheWarning",
     "__version__",
     "cache_info",
