@@ -195,6 +195,26 @@ def _parse_states(raw: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(records, columns=COLUMNS["state"])
 
 
+def _state_label(label: str, lookup: dict[str, str]) -> str | None:
+    """State named in a council-table cell; "EDO TOTAL" names Edo, a bare "Total" names none."""
+    text = re.sub(r"\btotal\b", "", label, flags=re.IGNORECASE).strip()
+    if not text:
+        return None
+    return _state_name(text, lookup)
+
+
+def _serial_column(raw: pd.DataFrame, hr: int, lgc_col: int, state_col: int) -> int:
+    """The council-number column: the numeric column nearest to the left of the council names."""
+    sample = raw.iloc[hr + 1 : hr + 40]
+    for c in range(lgc_col - 1, -1, -1):
+        if c == state_col:
+            continue
+        nums = sample.iloc[:, c].map(_number)
+        if nums.notna().mean() > 0.6:
+            return c
+    raise NaijaDataError("FAAC council table: no council-number column found")
+
+
 def _parse_lgcs(raw: pd.DataFrame) -> pd.DataFrame:
     """Table IV: 774 councils in two side-by-side blocks; the state is named once per group."""
     month, shared = _months(raw)
@@ -220,9 +240,11 @@ def _parse_lgcs(raw: pd.DataFrame) -> pd.DataFrame:
         if re.fullmatch(r"local government councils?", v, re.IGNORECASE)
     ]
     lookup = _state_lookup()
-    records = []
+    rows = []  # (group, council, {col: value}, values-labels)
+    group, group_states = -1, {}
     for i, lc in enumerate(lgc_cols):
         state_col = max(c for c in range(lc) if re.fullmatch(r"states?", head[c], re.IGNORECASE))
+        serial_col = _serial_column(raw, hr, lc, state_col)
         stop = lgc_cols[i + 1] - 2 if i + 1 < len(lgc_cols) else raw.shape[1]
         values = {}
         for c in range(lc + 1, stop):
@@ -234,18 +256,33 @@ def _parse_lgcs(raw: pd.DataFrame) -> pd.DataFrame:
                 break
             values[c] = head[c]
         items = _items(values)
-        state = None
         for r in range(hr + 1, len(raw)):
-            s = _t(raw.iat[r, state_col])
-            if s and "total" not in s.lower():
-                state = _state_name(s, lookup)
             name = _t(raw.iat[r, lc])
-            if not name or "total" in name.lower() or state is None or name == "₦":
+            if not name or "total" in name.lower() or name == "₦":
                 continue
-            for c, label in values.items():
-                value = _number(raw.iat[r, c])
-                if pd.notna(value):
-                    records.append((month, shared, state, name.title(), items[c], label, value))
+            # council numbers restart at 1 for each state, which marks where a state begins
+            # (the state's name is not always on its first row); a block that starts part-way
+            # through a state carries on the previous group
+            if _number(raw.iat[r, serial_col]) == 1 or group < 0:
+                group += 1
+            label = _t(raw.iat[r, state_col])
+            if label and group not in group_states:
+                state = _state_label(label, lookup)
+                if state:
+                    group_states[group] = state
+            vals = {(items[c], lab): _number(raw.iat[r, c]) for c, lab in values.items()}
+            rows.append((group, name.title(), vals))
+    missing = sorted({g for g, _, _ in rows} - set(group_states))
+    if missing:
+        raise NaijaDataError(
+            f"FAAC council table: could not tell the state of {len(missing)} group(s)"
+        )
+    records = [
+        (month, shared, group_states[g], council, item, label, value)
+        for g, council, vals in rows
+        for (item, label), value in vals.items()
+        if pd.notna(value)
+    ]
     df = pd.DataFrame(records, columns=COLUMNS["lgc"])
     if df.empty:
         raise NaijaDataError("No council rows found in the FAAC council table")
