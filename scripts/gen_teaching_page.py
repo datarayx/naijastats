@@ -31,9 +31,7 @@ lines = [
 ]
 table = ns.datasets.list_datasets()
 for _, r in table.iterrows():
-    lines.append(
-        f"| [`{r['name']}`](#{r['name']}) | {r['title']} | {r['rows']} | {r['unit']} |"
-    )
+    lines.append(f"| [`{r['name']}`](#{r['name']}) | {r['title']} | {r['rows']} | {r['unit']} |")
 
 for name in table["name"]:
     m = ns.datasets.info(name)

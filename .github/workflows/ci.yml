@@ -34,3 +34,5 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest -m live -v
+        env:
+          NAIJASTATS_MIRROR: "0"

@@ -23,6 +23,7 @@ from functools import lru_cache
 
 import pandas as pd
 
+from naijastats import _mirror
 from naijastats._http import NaijaDataError, get_bytes, get_text
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials"
@@ -359,6 +360,22 @@ def _check_measure(measure, allowed):
     return wanted
 
 
+def _filter_months(df: pd.DataFrame, month, start, end, cause: Exception) -> pd.DataFrame:
+    """Select months from a backed-up table the way the live function would."""
+    if start is None and end is None:
+        target = pd.Timestamp(month) if month is not None else df["date"].max()
+        out = df[df["date"] == target]
+    else:
+        out = df
+        if start is not None:
+            out = out[out["date"] >= pd.Timestamp(start)]
+        if end is not None:
+            out = out[out["date"] <= pd.Timestamp(end)]
+    if out.empty:  # the backup doesn't have what was asked for
+        raise cause
+    return out
+
+
 def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
     """National CPI and inflation from the latest NBS release (base 2024 = 100).
 
@@ -377,7 +394,10 @@ def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
         month per measure, from January 2023 (NBS back-cast on the 2024 base).
     """
     wanted = _check_measure(measure, MEASURES)
-    df = _parse_table1(_load(_release_for(None, cpi_releases()), r"Table ?1"))
+    try:
+        df = _parse_table1(_load(_release_for(None, cpi_releases()), r"Table ?1"))
+    except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
+        df = _mirror.load("inflation", exc)
     df = df[df["measure"].isin(wanted)]
     if start is not None:
         df = df[df["date"] >= pd.Timestamp(start)]
@@ -412,19 +432,24 @@ def state_inflation(month=None, start=None, end=None, measure=None) -> pd.DataFr
     (``yoy_pct``, ``mom_pct``) can be compared.
     """
     wanted = _check_measure(measure, STATE_MEASURES)
-    releases = cpi_releases()
-    if start is None and end is None:
-        targets = [_release_for(month, releases)]
-    else:
-        if month is not None:
-            raise ValueError("Use either month= or start=/end=, not both")
-        lo = pd.Timestamp(start) if start else releases["month"].min()
-        hi = pd.Timestamp(end) if end else releases["month"].max()
-        sel = releases[(releases["month"] >= lo) & (releases["month"] <= hi)]
-        if sel.empty:
-            raise NaijaDataError("No NBS CPI releases with tables in that date range")
-        targets = [r for _, r in sel.sort_values("month").iterrows()]
-    frames = [_parse_table5(_load(r, r"Table[ -]?5")) for r in targets]
-    df = pd.concat(frames, ignore_index=True)
+    if month is not None and (start is not None or end is not None):
+        raise ValueError("Use either month= or start=/end=, not both")
+    try:
+        releases = cpi_releases()
+        if start is None and end is None:
+            targets = [_release_for(month, releases)]
+        else:
+            lo = pd.Timestamp(start) if start else releases["month"].min()
+            hi = pd.Timestamp(end) if end else releases["month"].max()
+            sel = releases[(releases["month"] >= lo) & (releases["month"] <= hi)]
+            if sel.empty:
+                raise ValueError("No NBS CPI releases with tables in that date range")
+            targets = [r for _, r in sel.sort_values("month").iterrows()]
+        frames = [_parse_table5(_load(r, r"Table[ -]?5")) for r in targets]
+        df = pd.concat(frames, ignore_index=True)
+    except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
+        df = _filter_months(_mirror.load("state_inflation", exc), month, start, end, exc)
+    except ValueError as exc:
+        raise NaijaDataError(str(exc)) from exc
     df = df[df["measure"].isin(wanted)]
     return df.sort_values(["date", "state", "measure"]).reset_index(drop=True)

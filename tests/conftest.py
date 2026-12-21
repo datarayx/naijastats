@@ -86,3 +86,10 @@ def fake_get(monkeypatch):
         return calls
 
     return install
+
+
+@pytest.fixture(autouse=True)
+def _no_nbs_backup(monkeypatch):
+    """Tests see NBS failures directly: the nightly backup would hide a broken parser.
+    Tests of the backup itself switch it back on."""
+    monkeypatch.setenv("NAIJASTATS_MIRROR", "0")

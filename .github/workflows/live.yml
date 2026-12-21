@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  NAIJASTATS_MIRROR: "0"  # test the real sources, never the backup
   LABEL: upstream-change
   TITLE: "Live data check failing: a source may have changed its format"
 

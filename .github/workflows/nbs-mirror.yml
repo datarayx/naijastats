@@ -1,0 +1,52 @@
+name: NBS backup
+
+# Every night, refresh the backup of the parsed NBS tables on the `data-mirror` branch.
+# naijastats falls back to it (with a warning) when the NBS website is unreachable.
+on:
+  schedule:
+    - cron: "10 4 * * *"  # 05:10 in Lagos
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nbs-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+
+      - name: Get the previous backup
+        run: |
+          if git ls-remote --exit-code --heads origin data-mirror >/dev/null; then
+            git fetch --depth 1 origin data-mirror
+            git worktree add mirror origin/data-mirror
+          else
+            git worktree add --detach mirror
+            (cd mirror && git checkout --orphan data-mirror && git rm -rfq .)
+          fi
+
+      - name: Build
+        run: python scripts/build_nbs_mirror.py mirror/nbs
+
+      - name: Save
+        working-directory: mirror
+        run: |
+          printf '%s\n' "# naijastats NBS backup" "" \
+            "Nightly copy of the NBS tables parsed by naijastats, used automatically when the NBS" \
+            "website is down. Source: National Bureau of Statistics, Nigeria. Do not edit by hand." > README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -qm "NBS backup $(date -u +%F)"
+          git push origin HEAD:data-mirror

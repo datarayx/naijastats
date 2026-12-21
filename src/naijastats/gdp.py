@@ -18,7 +18,7 @@ import re
 
 import pandas as pd
 
-from naijastats import nbs
+from naijastats import _mirror, nbs
 from naijastats._http import NaijaDataError, get_json, get_text
 
 URLS = {
@@ -494,7 +494,10 @@ def gdp(
     if base == "2010":
         df = _cbn_frame(prices, frequency)
     else:
-        df = _nbs_frame()
+        try:
+            df = _nbs_frame()
+        except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
+            df = _mirror.load("gdp_2019", exc)
         df = df[(df["prices"] == prices) & (df["frequency"] == frequency)][
             ["date", "sector", "value"]
         ]

@@ -23,7 +23,7 @@ import zipfile
 
 import pandas as pd
 
-from naijastats import nbs
+from naijastats import _mirror, nbs
 from naijastats._http import NaijaDataError, get_text
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/162/related-materials"
@@ -285,6 +285,34 @@ def _load_release(release: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
 # --------------------------------------------------------------------------- public API
 
 
+def _live_food(level: str, start, end, keys: list[str]) -> pd.DataFrame:
+    """Download and parse the Food Price Watch releases covering the requested months."""
+    releases = food_releases()
+
+    if start is None and end is None:
+        targets = [releases.iloc[0]]
+    else:
+        lo = pd.Timestamp(start) if start else pd.Timestamp.min
+        hi = pd.Timestamp(end) if end else pd.Timestamp.max
+
+        def wanted(months):
+            # releases whose month can't be read from the title are opened to check
+            return not months or any(lo <= m <= hi for m in months)
+
+        sel = releases[releases["months"].apply(wanted)]
+        if sel.empty:
+            raise NaijaDataError("No NBS Food Price Watch releases in that date range")
+        targets = [r for _, r in sel.iterrows()]
+
+    parts = [_load_release(r) for r in targets]
+    idx = 0 if level == "national" else 1
+    df = pd.concat([p[idx] for p in parts], ignore_index=True)
+    # if a month appears in more than one release, keep the newest release's figures
+    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
+
+    return df
+
+
 def food_prices(item=None, start=None, end=None, level: str = "national") -> pd.DataFrame:
     """Average food prices from the NBS Selected Food Price Watch.
 
@@ -310,29 +338,11 @@ def food_prices(item=None, start=None, end=None, level: str = "national") -> pd.
     """
     if level not in LEVELS:
         raise ValueError(f"level must be one of {LEVELS}")
-    releases = food_releases()
-
-    if start is None and end is None:
-        targets = [releases.iloc[0]]
-    else:
-        lo = pd.Timestamp(start) if start else pd.Timestamp.min
-        hi = pd.Timestamp(end) if end else pd.Timestamp.max
-
-        def wanted(months):
-            # releases whose month can't be read from the title are opened to check
-            return not months or any(lo <= m <= hi for m in months)
-
-        sel = releases[releases["months"].apply(wanted)]
-        if sel.empty:
-            raise NaijaDataError("No NBS Food Price Watch releases in that date range")
-        targets = [r for _, r in sel.iterrows()]
-
-    parts = [_load_release(r) for r in targets]
-    idx = 0 if level == "national" else 1
-    df = pd.concat([p[idx] for p in parts], ignore_index=True)
     keys = ["date", "item"] + (["zone"] if level == "zone" else [])
-    # if a month appears in more than one release, keep the newest release's figures
-    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
+    try:
+        df = _live_food(level, start, end, keys)
+    except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
+        df = _mirror.load("food_national" if level == "national" else "food_zone", exc)
 
     if start is None and end is None:
         df = df[df["date"] == df["date"].max()]
