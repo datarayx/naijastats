@@ -1,24 +1,33 @@
 {
   "_about": "Nightly backup of naijastats' parsed NBS tables, used only when NBS is unreachable. Source: National Bureau of Statistics, Nigeria. See src/naijastats/_mirror.py.",
   "food_national": {
-    "last_error": "2026-12-21 19:51 UTC: NaijaDataError: Could not fetch https://microdata.nigerianstat.gov.ng/index.php/catalog/162/related-materials: HTTPSConnectionPool(host='microdata.nigerianstat.gov.ng', port=443): Max retries exceeded with url: /index.php/catalog/162/related-materials (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='microdata"
+    "built": "2026-12-21 20:01 UTC",
+    "latest": "2026-05",
+    "naijastats_version": "0.9.0",
+    "rows": 800
   },
   "food_zone": {
-    "built": "2026-12-21 19:51 UTC",
+    "built": "2026-12-21 20:01 UTC",
     "latest": "2026-05",
     "naijastats_version": "0.9.0",
     "rows": 4800
   },
   "gdp_2019": {
-    "built": "2026-12-21 19:51 UTC",
+    "built": "2026-12-21 20:01 UTC",
     "latest": "2026-07",
     "naijastats_version": "0.9.0",
     "rows": 2508
   },
   "inflation": {
-    "last_error": "2026-12-21 19:51 UTC: NaijaDataError: Could not fetch https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials: HTTPSConnectionPool(host='microdata.nigerianstat.gov.ng', port=443): Max retries exceeded with url: /index.php/catalog/154/related-materials (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='microdata"
+    "built": "2026-12-21 20:01 UTC",
+    "latest": "2026-11",
+    "naijastats_version": "0.9.0",
+    "rows": 188
   },
   "state_inflation": {
-    "last_error": "2026-12-21 19:51 UTC: NaijaDataError: Could not fetch https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials: HTTPSConnectionPool(host='microdata.nigerianstat.gov.ng', port=443): Max retries exceeded with url: /index.php/catalog/154/related-materials (Caused by ReadTimeoutError(\"HTTPSConnectionPool(host='microdata"
+    "built": "2026-12-21 20:01 UTC",
+    "latest": "2026-11",
+    "naijastats_version": "0.9.0",
+    "rows": 1628
   }
 }
