@@ -110,6 +110,17 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
+    "reserves": {
+        "dataset": "External reserves: gross, liquid and blocked, daily",
+        "publisher": "Central Bank of Nigeria (CBN)",
+        "url": "https://www.cbn.gov.ng/intops/reserve.html",
+        "endpoint": "https://www.cbn.gov.ng/api/GetAllReserves",
+        "frequency": "Daily (business days)",
+        "coverage": "April 2006 to date",
+        "terms": "Public CBN statistics; cite Central Bank of Nigeria",
+        "retrieval": "Live on each call",
+        "status": "ready",
+    },
     "indicator": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",

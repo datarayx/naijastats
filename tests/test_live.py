@@ -167,6 +167,15 @@ def test_unicef_live():
     assert not missing, missing  # every friendly name maps to a real indicator for Nigeria
 
 
+def test_reserves_live():
+    df = ns.reserves(start="2026-01-01")
+    assert df["gross"].between(20, 100).all() and not df["suspect"].any()
+    full = ns.reserves()
+    assert full["date"].min() <= pd.Timestamp("2006-04-30")
+    bad = full[full["suspect"]]
+    assert pd.Timestamp("2007-11-20") in set(bad["date"])  # the known keying error
+
+
 def test_worldbank_live():
     df = ns.indicator("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()
