@@ -50,6 +50,7 @@ nav:
       - Crude oil (CBN): datasets/oil.md
       - External reserves (CBN): datasets/reserves.md
       - FAAC allocations to states and councils: datasets/faac.md
+      - Jobs, poverty and population (NBS): datasets/people.md
       - Health and household surveys (DHS): datasets/dhs.md
       - Child indicators (UNICEF, MICS): datasets/unicef.md
       - World Bank indicators: datasets/world-bank.md

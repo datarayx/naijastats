@@ -20,6 +20,7 @@ from naijastats.gdp import gdp, gdp_sectors
 from naijastats.monetary import interbank_rates, interest_rates, money_supply
 from naijastats.nbs import cpi_releases, inflation, state_inflation
 from naijastats.oil import crude_oil
+from naijastats.people import jobs, population, poverty
 from naijastats.sources import SOURCES, sources
 from naijastats.states import states, zones
 from naijastats.tools import (
@@ -35,7 +36,7 @@ from naijastats.unicef import unicef, unicef_indicators
 from naijastats.website import catalog, load
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "INDICATORS",
@@ -65,11 +66,14 @@ __all__ = [
     "inflation",
     "interbank_rates",
     "interest_rates",
+    "jobs",
     "list_indicators",
     "load",
     "merge_states",
     "money_supply",
     "nfem_rates",
+    "population",
+    "poverty",
     "rebase",
     "reserves",
     "set_cache_dir",

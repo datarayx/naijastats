@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 (2026-12-24)
+- **Jobs, poverty and population for every state.** `ns.jobs()` (unemployment, underemployment,
+  informal work: quarterly for Nigeria, and every state in 2023 by sex), `ns.poverty()` (NBS's
+  multidimensional poverty index for 2022, with its intervals) and `ns.population()` (2023
+  projections by sex). Read from NBS's PDF reports, checked against the counts and national totals,
+  and bundled, so they work offline.
+- **Five more World Bank shortcuts** for `ns.indicator()`: `school_enrolment_primary`,
+  `literacy_rate`, `maternal_mortality`, `cereal_yield` and `access_electricity`. Thanks to
+  @preetmali.
+
 ## 0.12.0 (2026-12-23)
 - **Every table on the NaijaStats website, with one command (`ns.load()`).** `ns.load("treasury_bills")`,
   `ns.load("telecoms")`, `ns.load("fuel_prices")` and so on. This adds treasury bill rates, phone lines
