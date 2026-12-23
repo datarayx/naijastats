@@ -32,6 +32,7 @@ from naijastats.tools import (
     to_usd,
 )
 from naijastats.unicef import unicef, unicef_indicators
+from naijastats.website import catalog, load
 from naijastats.worldbank import INDICATORS, indicator, list_indicators
 
 __version__ = "0.11.0"
@@ -43,6 +44,7 @@ __all__ = [
     "StaleCacheWarning",
     "__version__",
     "cache_info",
+    "catalog",
     "clear_cache",
     "cpi_releases",
     "crude_oil",
@@ -64,6 +66,7 @@ __all__ = [
     "interbank_rates",
     "interest_rates",
     "list_indicators",
+    "load",
     "merge_states",
     "money_supply",
     "nfem_rates",
