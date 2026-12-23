@@ -262,3 +262,17 @@ def test_helpers_live():
     assert merged["zone"].notna().all()
     daily = pd.DataFrame({"date": pd.to_datetime(["2025-06-02"]), "value": [1_000_000.0]})
     assert 400 < ns.to_usd(daily)["value_usd"].item() < 1000
+
+
+def test_website_tables_live():
+    names = ns.catalog()["name"].tolist()
+    assert {"treasury_bills", "telecoms", "fuel_prices", "faac_national", "faac_lgc_2019"} <= set(
+        names
+    )
+    for name in names:
+        df = ns.load(name)
+        assert len(df) > 5, name
+        assert pd.api.types.is_datetime64_any_dtype(df["date"]), name
+        assert df.attrs["publisher"] and df.attrs["source_url"].startswith("http"), name
+    assert ns.load("faac_lgc_2019")["date"].min() == pd.Timestamp("2019-07-01")
+    assert ns.load("fuel_prices")["product"].isin(["Petrol", "Cooking gas"]).all()

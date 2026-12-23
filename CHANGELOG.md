@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 (2026-12-23)
 - **Every table on the NaijaStats website, with one command (`ns.load()`).** `ns.load("treasury_bills")`,
   `ns.load("telecoms")`, `ns.load("fuel_prices")` and so on. This adds treasury bill rates, phone lines
   and internet use (NCC), petrol and cooking gas prices (NMDPRA) and FAAC since July 2019.
