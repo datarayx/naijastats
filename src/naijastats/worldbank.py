@@ -27,6 +27,17 @@ INDICATORS: dict[str, tuple[str, str]] = {
         "PA.NUS.FCRF",
         "Official exchange rate (LCU per US$, period average)",
     ),
+
+    "school_enrolment_primary": ( "SE.PRM.ENRR", "School enrollment, primary (% gross)",),
+
+    "literacy_rate": ("SE.ADT.LITR.ZS","Literacy rate, adult total (% of people ages 15 and above)",),
+
+    "maternal_mortality": ("SH.STA.MMRT", "Maternal mortality ratio (modeled estimate, per 100,000 live births)",),
+
+    "cereal_yield": ("AG.YLD.CREL.KG","Cereal yield (kg per hectare)",),
+
+    "access_electricity": ("EG.ELC.ACCS.ZS", "Access to electricity (% of population)",),
+
 }
 
 
