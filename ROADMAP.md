@@ -46,8 +46,8 @@
 - [x] FAAC added to the nightly NBS backup
 
 ## Next
-- [x] A web page for people who don't code: [NaijaStats website](https://naijastats.datarayx.tech)
-- [x] Its own address: naijastats.datarayx.tech (naijastats.com later)
+- [x] A web page for people who don't code: [NaijaStats website](https://naijastats.com)
+- [x] Its own address: naijastats.com
 
 ## Teaching
 - [x] `naijastats.datasets`: cleaned, documented teaching datasets with exercises (six, offline)

@@ -66,7 +66,7 @@ the reproducible alternative:
 
 ## Don't code? Use the explorer
 
-The **[NaijaStats website](https://naijastats.datarayx.tech)** puts the same data in
+The **[NaijaStats website](https://naijastats.com)** puts the same data in
 your browser: pick a dataset and a state, see a chart, switch to real terms or US dollars, and
 download a CSV. Refreshed every night.
 

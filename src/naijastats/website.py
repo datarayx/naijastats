@@ -1,4 +1,4 @@
-"""Ready-made tables from the NaijaStats website, https://naijastats.datarayx.tech.
+"""Ready-made tables from the NaijaStats website, https://naijastats.com.
 
 The website checks each publisher several times a day and keeps the results as CSV files. ``ns.load()``
 reads one of them. It is quick, and it includes data that has no function of its own in naijastats:
@@ -18,7 +18,7 @@ from naijastats._http import NaijaDataError, get_text
 
 __all__ = ["catalog", "load"]
 
-BASE = "https://naijastats.datarayx.tech/data"
+BASE = "https://naijastats.com/data"
 _COLS = ["name", "title", "publisher", "frequency", "first", "latest", "rows", "source_url"]
 
 # Files on the website that are not part of its explorer, so not in catalog.json.

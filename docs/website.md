@@ -1,6 +1,6 @@
 # Tables from the website
 
-The [NaijaStats website](https://naijastats.datarayx.tech) checks each publisher several times a day and keeps
+The [NaijaStats website](https://naijastats.com) checks each publisher several times a day and keeps
 the results as tables. `ns.load()` opens any of them.
 
 ```python
