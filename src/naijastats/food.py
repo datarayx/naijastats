@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import io
 import re
+import warnings
 import zipfile
 
 import pandas as pd
@@ -167,6 +168,12 @@ def _header_row(raw: pd.DataFrame) -> int | None:
     return None
 
 
+class _MissingPrices(NaijaDataError):
+    def __init__(self, month: pd.Timestamp):
+        self.month = month
+        super().__init__(f"No usable prices in the Food Price Watch table for {month:%Y-%m}")
+
+
 def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
     h = _header_row(raw)
     if h is None:
@@ -224,7 +231,7 @@ def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
             }
         )
     if not records:
-        raise NaijaDataError("No items with usable prices found in the Food Price Watch table")
+        raise _MissingPrices(month)
     return pd.DataFrame(records)
 
 
@@ -275,15 +282,6 @@ def _parse_excel(excel: bytes, name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     return national, zone
 
 
-def _load_release(release: pd.Series) -> tuple[pd.DataFrame, pd.DataFrame]:
-    content = nbs._download(release["url"])
-    parts = [_parse_excel(x, n) for x, n in _excels(content, release["filename"])]
-    nat = pd.concat([p[0] for p in parts], ignore_index=True)
-    zon = pd.concat([p[1] for p in parts], ignore_index=True)
-    nat["_rid"] = zon["_rid"] = release["resource_id"]
-    return nat, zon
-
-
 # --------------------------------------------------------------------------- public API
 
 
@@ -291,24 +289,45 @@ def _live_food(level: str, start, end, keys: list[str]) -> pd.DataFrame:
     """Download and parse the Food Price Watch releases covering the requested months."""
     releases = food_releases()
 
+    lo = pd.Timestamp(start) if start else pd.Timestamp.min
+    hi = pd.Timestamp(end) if end else pd.Timestamp.max
+
+    def wanted(months):
+        # releases whose month can't be read from the title are opened to check
+        return not months or any(lo <= m <= hi for m in months)
+
     if start is None and end is None:
         targets = [releases.iloc[0]]
     else:
-        lo = pd.Timestamp(start) if start else pd.Timestamp.min
-        hi = pd.Timestamp(end) if end else pd.Timestamp.max
-
-        def wanted(months):
-            # releases whose month can't be read from the title are opened to check
-            return not months or any(lo <= m <= hi for m in months)
-
         sel = releases[releases["months"].apply(wanted)]
-        if sel.empty:
-            raise NaijaDataError("No NBS Food Price Watch releases in that date range")
         targets = [r for _, r in sel.iterrows()]
 
-    parts = [_load_release(r) for r in targets]
-    idx = 0 if level == "national" else 1
-    df = pd.concat([p[idx] for p in parts], ignore_index=True)
+    # A ZIP may cover several months. Skip only the workbook with missing prices.
+    parts = []
+    missing = {}
+    for release in targets:
+        content = nbs._download(release["url"])
+        for excel, name in _excels(content, release["filename"]):
+            try:
+                national, zone = _parse_excel(excel, name)
+            except _MissingPrices as exc:
+                if lo <= exc.month <= hi:
+                    missing[exc.month] = exc
+                continue
+            part = national if level == "national" else zone
+            parts.append(part.assign(_rid=release["resource_id"]))
+
+    cause = next(
+        iter(missing.values()),
+        NaijaDataError("No NBS Food Price Watch releases in that date range"),
+    )
+    if not parts:
+        raise cause
+    df = pd.concat(parts, ignore_index=True)
+    if not df.empty or missing:
+        df = nbs._filter_months(df, None, start, end, cause)
+    for month in sorted(missing.keys() - set(df["date"])):
+        warnings.warn(str(missing[month]), stacklevel=3)
     # if a month appears in more than one release, keep the newest release's figures
     df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
 
@@ -344,15 +363,9 @@ def food_prices(item=None, start=None, end=None, level: str = "national") -> pd.
     try:
         df = _live_food(level, start, end, keys)
     except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
-        df = _mirror.load("food_national" if level == "national" else "food_zone", exc)
+        backup = _mirror.load("food_national" if level == "national" else "food_zone", exc)
+        df = nbs._filter_months(backup, None, start, end, exc)
 
-    if start is None and end is None:
-        df = df[df["date"] == df["date"].max()]
-    else:
-        if start is not None:
-            df = df[df["date"] >= pd.Timestamp(start)]
-        if end is not None:
-            df = df[df["date"] <= pd.Timestamp(end)]
     if item is not None:
         terms = [item] if isinstance(item, str) else list(item)
         mask = pd.Series(False, index=df.index)
