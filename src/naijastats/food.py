@@ -197,6 +197,9 @@ def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
         item = _clean_item(raw.iloc[i, item_col])
         if not item:
             continue
+        price = pd.to_numeric(raw.iloc[i, price_col], errors="coerce")
+        if pd.isna(price):
+            continue
         hi_state, hi_price = (
             _state_price(raw.iloc[i, hi_col]) if hi_col is not None else (None, float("nan"))
         )
@@ -207,7 +210,7 @@ def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
             {
                 "date": month,
                 "item": item,
-                "price": pd.to_numeric(raw.iloc[i, price_col], errors="coerce"),
+                "price": price,
                 "mom_pct": pd.to_numeric(raw.iloc[i, mom_col], errors="coerce")
                 if mom_col is not None
                 else float("nan"),
@@ -220,10 +223,9 @@ def _parse_national(raw: pd.DataFrame) -> pd.DataFrame:
                 "lowest_price": lo_price,
             }
         )
-    df = pd.DataFrame(records)
-    if df.empty:
-        raise NaijaDataError("No items found in the Food Price Watch table")
-    return df.dropna(subset=["price"]).reset_index(drop=True)
+    if not records:
+        raise NaijaDataError("No items with usable prices found in the Food Price Watch table")
+    return pd.DataFrame(records)
 
 
 def _parse_zone(raw: pd.DataFrame, month: pd.Timestamp) -> pd.DataFrame:

@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from food_fixtures import BASE, RELEASES_HTML, release_files
+from food_fixtures import BASE, RELEASES_HTML, make_food_xlsx, release_files
 
 import naijastats as ns
 from naijastats import food, nbs
@@ -106,6 +106,20 @@ def test_bad_level_and_empty_range(offline):
         ns.food_prices(level="state")
     with pytest.raises(NaijaDataError):
         ns.food_prices(start="2030-01")
+
+
+def test_no_usable_current_prices_raise_data_error(offline, monkeypatch):
+    workbook = make_food_xlsx("Mar-25", "Feb-25", "Mar-24", scale=float("nan"))
+    monkeypatch.setattr(nbs, "get_bytes", lambda url, **kwargs: workbook)
+    with pytest.raises(NaijaDataError):
+        ns.food_prices(start="2025-03", end="2025-03")
+
+
+def test_partial_prices_keep_valid_items():
+    raw = pd.DataFrame([["Item Label", "Average of Mar-25"], ["Rice", "-"], ["Beans", 1200]])
+    result = food._parse_national(raw)
+    assert result["item"].tolist() == ["Beans"]
+    assert result["price"].tolist() == [1200]
 
 
 def test_no_releases(monkeypatch):
