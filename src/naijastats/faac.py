@@ -67,8 +67,8 @@ _TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 COLUMNS = {
-    "state": ["month", "shared", "state", "item", "label", "value"],
-    "lgc": ["month", "shared", "state", "lgc", "item", "label", "value"],
+    "state": ["date", "shared", "state", "item", "label", "value"],
+    "lgc": ["date", "shared", "state", "lgc", "item", "label", "value"],
 }
 
 # --------------------------------------------------------------------------- helpers
@@ -347,7 +347,7 @@ def _load_release(release: pd.Series, level: str) -> pd.DataFrame:
             # The council sheet's title is occasionally a month out (October 2024 file); the
             # state table's title matches the file name, so it dates the whole workbook.
             month, shared = _months(state_raw)
-            df = _parse_lgcs(raw).assign(month=month, shared=shared)
+            df = _parse_lgcs(raw).assign(date=month, shared=shared)
         parts.append(df.assign(_rid=release["resource_id"]))
     return pd.concat(parts, ignore_index=True)
 
@@ -385,9 +385,9 @@ def faac(
     Returns
     -------
     pandas.DataFrame
-        ``month, shared, state, [lgc,] item, label, value``. ``month`` is the month the revenue
-        was earned; ``shared`` is the month FAAC shared it (the following month). ``label`` is
-        the column heading exactly as published; ``value`` is in naira.
+        ``date, shared, state, [lgc,] item, label, value``. ``date`` is the month the revenue
+        was earned (its first day); ``shared`` is the month FAAC shared it (the following month).
+        ``label`` is the column heading exactly as published; ``value`` is in naira.
 
     Notes
     -----
@@ -416,17 +416,17 @@ def faac(
         for _, rel in faac_releases().iterrows():
             part = _load_release(rel, level)
             parts.append(part)
-            if latest_only or part["month"].max() < lo:
+            if latest_only or part["date"].max() < lo:
                 break  # releases are newest first
         df = pd.concat(parts, ignore_index=True)
     except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
-        df = _mirror.load(f"faac_{level}", exc).rename(columns={"date": "month"}).assign(_rid=0)
+        df = _mirror.load(f"faac_{level}", exc).assign(_rid=0)
     keys = [c for c in COLUMNS[level] if c not in ("label", "value")]
     df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
     if latest_only:
-        df = df[df["month"] == df["month"].max()]
+        df = df[df["date"] == df["date"].max()]
     else:
-        df = df[(df["month"] >= lo) & (df["month"] <= hi)]
+        df = df[(df["date"] >= lo) & (df["date"] <= hi)]
     if state is not None:
         wanted = [state] if isinstance(state, str) else list(state)
         wanted = [state_name(w) for w in wanted]
@@ -444,11 +444,14 @@ def faac(
             raise ValueError(f"Unknown item {unknown}. Choose from: {', '.join(sorted(known))}")
         df = df[df["item"].isin(items)]
     df = df.sort_values(keys).reset_index(drop=True)
+    df.attrs["frequency"] = "monthly"  # read by to_usd() and deflate()
     if wide:
         index = [c for c in keys if c != "item"]
-        return (
+        df = (
             df.pivot_table(index=index, columns="item", values="value", aggfunc="first")
             .reset_index()
             .rename_axis(columns=None)
         )
+        df.attrs["frequency"] = "monthly"
+        return df
     return df[COLUMNS[level]]

@@ -124,8 +124,8 @@ def _gz(df: pd.DataFrame) -> bytes:
 def test_faac_falls_back_with_warning(nbs_down):
     with pytest.warns(_mirror.MirrorDataWarning, match="2026-06"):
         latest = ns.faac()
-    assert latest["month"].unique().tolist() == [pd.Timestamp("2026-06-01")]
-    assert list(latest.columns) == ["month", "shared", "state", "item", "label", "value"]
+    assert latest["date"].unique().tolist() == [pd.Timestamp("2026-06-01")]
+    assert list(latest.columns) == ["date", "shared", "state", "item", "label", "value"]
     with pytest.warns(_mirror.MirrorDataWarning):
         kano = ns.faac("kano", start="2026-05", item="total_net")
     assert kano["value"].tolist() == [9.0e10, 9.5e10]
@@ -138,6 +138,8 @@ def test_inflation_falls_back_with_warning(nbs_down):
     assert df["yoy_pct"].tolist() == [15.5]
     assert pd.api.types.is_datetime64_any_dtype(df["date"])
     assert any(u.endswith("/nbs/inflation.csv") for u in nbs_down)
+    # the backup keeps its old column names; users get the new ones
+    assert df["cpi"].tolist() == [131.0] and "index" not in df and "cpi_12m_avg" in df
     assert issubclass(_mirror.MirrorDataWarning, ns.StaleCacheWarning)
 
 

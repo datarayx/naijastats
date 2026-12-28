@@ -3,12 +3,12 @@
 Annual series from the **World Bank Indicators API**, for Nigeria by default or any other country.
 
 ```python
-ns.indicator(name, start=None, end=None, country="NGA")
+ns.world_bank(indicator, start=None, end=None, country="NGA")
 ```
 
 | Argument | Meaning |
 |---|---|
-| `name` | A friendly alias (below) or **any** World Bank indicator code, e.g. `"SP.POP.TOTL"`. |
+| `indicator` | A friendly name (below) or **any** World Bank indicator code, e.g. `"SP.POP.TOTL"`. |
 | `start`, `end` | Year bounds, inclusive. |
 | `country` | ISO3 code, e.g. `"GHA"`, `"KEN"`, `"ZAF"`, `"EGY"`. Default `"NGA"`. |
 
@@ -22,11 +22,11 @@ ns.indicator(name, start=None, end=None, country="NGA")
 | `code` | str | World Bank indicator code |
 | `country` | str | ISO3 country code |
 
-## Built-in aliases
+## Built-in names
 
-Run `ns.list_indicators()` for the current list.
+Run `ns.world_bank_indicators()` for the current list.
 
-| alias | code | description |
+| indicator | code | label |
 |---|---|---|
 | `inflation` | FP.CPI.TOTL.ZG | Inflation, consumer prices (annual %) |
 | `gdp` | NY.GDP.MKTP.CD | GDP (current US$) |
@@ -39,7 +39,7 @@ Run `ns.list_indicators()` for the current list.
 | `under5_mortality` | SH.DYN.MORT | Under-5 mortality rate (per 1,000 live births) |
 | `official_exchange_rate` | PA.NUS.FCRF | Official exchange rate (₦ per US$, period average) |
 
-Want more aliases? It's a [good first issue](https://github.com/datarayx/naijastats/issues/4).
+Want more names? It's a [good first issue](https://github.com/datarayx/naijastats/issues/4).
 
 ## Finding other codes
 

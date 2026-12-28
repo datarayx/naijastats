@@ -30,8 +30,8 @@ ns.inflation(measure=None, start=None, end=None)
 |---|---|
 | `date` | month (first day of the month) |
 | `measure` | `headline` (all items), `food`, `core` (all items less farm produce and energy), `all_less_farm` |
-| `index` | CPI level (base 2024 = 100) |
-| `index_12m_avg` | 12-month average of the index |
+| `cpi` | CPI level (base 2024 = 100) |
+| `cpi_12m_avg` | 12-month average of the CPI |
 | `mom_pct` | month-on-month change (%) |
 | `yoy_pct` | year-on-year change (%), the headline "inflation rate" |
 | `avg12m_pct` | change in the 12-month average (%) |
@@ -50,7 +50,7 @@ ns.state_inflation(month=None, start=None, end=None, measure=None)
 | `start`, `end` | A range of months instead of one `month`. |
 | `measure` | `"headline"` (all items) or `"food"`, or both (default). |
 
-**Output:** one row per state per measure per month: `date, state, measure, index, yoy_pct, mom_pct`.
+**Output:** one row per state per measure per month: `date, state, measure, cpi, yoy_pct, mom_pct`.
 The FCT is named **"Federal Capital Territory"**, so the result joins directly with
 [`ns.states()`](states.md) to summarise by geopolitical zone:
 

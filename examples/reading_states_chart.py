@@ -13,11 +13,11 @@ import naijastats as ns
 
 # 1. Data: share of children aged 7-14 with foundational reading skills, by state (MICS 2021)
 df = ns.unicef("foundational_reading", level="state")
-df = df.merge(ns.states()[["state", "zone"]], left_on="area", right_on="state")
+df = df.merge(ns.states()[["state", "zone"]], on="state")
 year = int(df["year"].iloc[0])
 df["region"] = df["zone"].str.startswith("North").map({True: "North", False: "South"})
 df = df.sort_values("value")
-df["label"] = df["area"].replace({"Federal Capital Territory": "FCT"})
+df["label"] = df["state"].replace({"Federal Capital Territory": "FCT"})
 
 # 2. Chart
 NORTH, SOUTH, INK, INK2 = "#c2410c", "#257de0", "#191919", "#666666"
@@ -69,4 +69,4 @@ if logo_file.exists():
 
 fig.savefig("reading-states.png", facecolor="white")
 print(f"MICS {year}: median North {north_avg}%, South {south_avg}%")
-print(df[["area", "zone", "value", "ci_low", "ci_high"]].to_string(index=False))
+print(df[["state", "zone", "value", "ci_low", "ci_high"]].to_string(index=False))

@@ -77,7 +77,7 @@ def states() -> None:
         level="state",
         survey="NG2024DHS",
     )
-    wide = dhs.pivot_table(index="area", columns="indicator", values="value")
+    wide = dhs.pivot_table(index="state", columns="indicator", values="value")
     wide = wide.rename(
         columns={"skilled_birth_attendance": "skilled_births", "basic_vaccination": "vaccination"}
     )
@@ -93,10 +93,10 @@ def states() -> None:
     df = (
         base.set_index("state")
         .join(wide[["stunting", "wasting", "skilled_births", "vaccination", "fertility_rate"]])
-        .join(u5.set_index("area")["value"].rename("under5_mortality"))
-        .join(nn.set_index("area")["value"].rename("neonatal_mortality"))
-        .join(rd.set_index("area")["value"].rename("reading"))
-        .join(nm.set_index("area")["value"].rename("numeracy"))
+        .join(u5.set_index("state")["value"].rename("under5_mortality"))
+        .join(nn.set_index("state")["value"].rename("neonatal_mortality"))
+        .join(rd.set_index("state")["value"].rename("reading"))
+        .join(nm.set_index("state")["value"].rename("numeracy"))
         .join(last["headline"].rename("inflation"))
         .join(last["food"].rename("food_inflation"))
         .reset_index()
@@ -170,7 +170,7 @@ def child_mortality_panel() -> None:
     """Panel: state x year under-5 and neonatal mortality, 2000-2021."""
     u5 = ns.unicef("under5_mortality", level="state")
     nn = ns.unicef("neonatal_mortality", level="state")
-    keys = ["area", "year"]
+    keys = ["state", "year"]
     df = (
         u5[keys + ["value", "ci_low", "ci_high"]]
         .rename(
@@ -187,7 +187,6 @@ def child_mortality_panel() -> None:
             on=keys,
             how="outer",
         )
-        .rename(columns={"area": "state"})
         .merge(ns.states()[["state", "zone"]], on="state")
     )
     df = df[
@@ -443,7 +442,7 @@ def peers_annual() -> None:
     for code, country in countries.items():
         parts = []
         for n in names:
-            d = ns.indicator(n, start=1990, country=code)
+            d = ns.world_bank(n, start=1990, country=code)
             parts.append(d.set_index("year")["value"].rename(n))
         f = pd.concat(parts, axis=1).reset_index()
         f.insert(0, "country", country)

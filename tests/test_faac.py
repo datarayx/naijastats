@@ -49,7 +49,7 @@ def _state_table(offset=0, extra_rows=()):
 def test_state_table():
     df = faac._parse_states(_state_table())
     assert list(df.columns) == faac.COLUMNS["state"]
-    assert set(df["month"]) == {pd.Timestamp("2026-06-01")} and set(df["shared"]) == {
+    assert set(df["date"]) == {pd.Timestamp("2026-06-01")} and set(df["shared"]) == {
         pd.Timestamp("2026-07-01")
     }
     assert set(df["state"]) == {"Abia", "Nasarawa", "Federal Capital Territory"}
@@ -142,7 +142,7 @@ def test_council_table():
     }
     bade = df[df["lgc"] == "Bade"].set_index("item")["value"].to_dict()
     assert bade == {"statutory_net": 6.0, "vat": 1.0, "total_net": 7.0}
-    assert set(df["month"]) == {pd.Timestamp("2026-05-01")}
+    assert set(df["date"]) == {pd.Timestamp("2026-05-01")}
 
 
 def test_items_never_collide():
@@ -173,7 +173,7 @@ def two_months(monkeypatch):
             pd.Timestamp("2026-06-01") if rel["resource_id"] == 20 else pd.Timestamp("2026-05-01")
         )
         df = faac._parse_states(_state_table()).assign(
-            month=month, shared=month + pd.DateOffset(months=1)
+            date=month, shared=month + pd.DateOffset(months=1)
         )
         return df.assign(_rid=rel["resource_id"])
 
@@ -183,11 +183,11 @@ def two_months(monkeypatch):
 
 def test_faac_latest_filters_and_wide(two_months):
     df = ns.faac()
-    assert set(df["month"]) == {pd.Timestamp("2026-06-01")}
+    assert set(df["date"]) == {pd.Timestamp("2026-06-01")}
     both = ns.faac(start="2026-05", state=["abia", "Nasarawa"], item="total_net")
     assert len(both) == 4 and set(both["item"]) == {"total_net"}
     wide = ns.faac(start="2026-05", wide=True)
-    assert {"month", "shared", "state", "total_net", "vat_gross"} <= set(wide.columns)
+    assert {"date", "shared", "state", "total_net", "vat_gross"} <= set(wide.columns)
     assert len(wide) == 6
     with pytest.raises(ValueError):
         ns.faac(level="county")

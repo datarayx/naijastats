@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.14.0 (unreleased)
+Clearer names, ahead of 1.0. **Old function and option names keep working until 2.0**, with a warning
+that gives the new name. **Renamed columns change now**, so code that reads them by name needs an edit.
+
+| Function | Old column | New column |
+|---|---|---|
+| `ns.inflation()`, `ns.state_inflation()` | `index` | `cpi` |
+| `ns.inflation()` | `index_12m_avg` | `cpi_12m_avg` |
+| `ns.faac()` | `month` | `date` |
+| `ns.dhs()`, `ns.unicef()` | `area` | `state` or `zone`, to match the level; none for national figures |
+| `ns.dhs_indicators()` | `dhs_id` | `code` |
+
+| Old function or option | New |
+|---|---|
+| `ns.indicator(name=...)` | `ns.world_bank(indicator=...)` |
+| `ns.list_indicators()` | `ns.world_bank_indicators()`, with columns `indicator, code, label` |
+| `ns.load()` | `ns.load_table()` |
+| `ns.exchange_rates(value=...)` | `rate=` |
+| `ns.to_usd(how="yearly")`, `ns.to_naira(how="yearly")` | `frequency="annual"` |
+| `ns.deflate(period="year")`, `"quarter"`, `"month"` | `frequency="annual"`, `"quarterly"`, `"monthly"` |
+| `ns.jobs(sex=None)`, `ns.population(sex=None)` | `sex="all"` |
+
+- **New:** `ns.money_supply_series()` and `ns.interest_rate_series()` list the series you can ask for,
+  `ns.gdp_releases()` lists the NBS GDP files, and `ns.NaijaDataError` can be caught directly.
+- `ns.states(zone="south south")` works in any capitals, with or without a hyphen.
+- `ns.to_usd()` and `ns.deflate()` know that `ns.faac()` is monthly, so they no longer warn about it.
+- The columns of the bundled tables (`ns.datasets`) and of the nightly NBS backup have not changed.
+
 ## 0.13.1 (2026-12-28)
 - **Corrected: annual and quarterly amounts in dollars and real terms.** `ns.to_usd()`,
   `ns.to_naira()` and `ns.deflate()` used the rate or CPI of the first month for tables from

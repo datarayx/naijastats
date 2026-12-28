@@ -83,22 +83,22 @@ def test_national_preferred_with_ci(api):
     assert df["year"].tolist() == [1990, 2024]
     row = df.set_index("year").loc[2024]
     assert (row["value"], row["ci_low"], row["ci_high"]) == (110, 103, 117)
-    assert row["indicator"] == "under5_mortality" and row["area"] == "Nigeria"
+    assert row["indicator"] == "under5_mortality" and "area" not in df
     assert api[0][1]["indicatorIds"] == "CM_ECMR_C_U5M" and api[0][1]["countryIds"] == "NG"
 
 
 def test_states_names_and_fct(api):
     df = ns.dhs("stunting", level="state")
     assert set(df["level"]) == {"state"}
-    assert "Federal Capital Territory" in set(df["area"])
-    assert set(df["area"]) <= set(ns.states()["state"])
+    assert "Federal Capital Territory" in set(df["state"])
+    assert set(df["state"]) <= set(ns.states()["state"])
 
 
 def test_zones_and_old_regions(api):
     df = ns.dhs("stunting", level="zone")
     assert set(df["level"]) == {"zone", "region"}
-    assert set(df[df["level"] == "zone"]["area"]) == {"North West", "South South"}
-    assert df[df["level"] == "region"]["area"].tolist() == ["Northeast - 1990"]
+    assert set(df[df["level"] == "zone"]["zone"]) == {"North West", "South South"}
+    assert df[df["level"] == "region"]["zone"].tolist() == ["Northeast - 1990"]
 
 
 def test_dhs_ids_and_lists_and_filters(api):
@@ -113,7 +113,7 @@ def test_indicator_lists(api):
     assert {"stunting", "under5_mortality", "fertility_rate"} <= set(head["indicator"])
     assert len(api) == 0  # the headline list needs no download
     allind = ns.dhs_indicators("anemia", all_indicators=True)
-    assert allind["dhs_id"].tolist() == ["CN_ANMC_C_ANY"]
+    assert allind["code"].tolist() == ["CN_ANMC_C_ANY"]
 
 
 def test_bad_level_and_response(api, monkeypatch):

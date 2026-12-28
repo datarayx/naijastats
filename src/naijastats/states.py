@@ -53,9 +53,11 @@ def states(zone: str | None = None) -> pd.DataFrame:
     """The 36 states and FCT. Optionally filter to one geopolitical zone."""
     df = pd.DataFrame(_STATES, columns=["state", "capital", "zone", "iso_code"])
     if zone is not None:
-        if zone not in ZONES:
+        known = {z.lower(): z for z in ZONES}
+        key = " ".join(str(zone).lower().replace("-", " ").split())
+        if key not in known:
             raise ValueError(f"Unknown zone {zone!r}. Choose from: {', '.join(ZONES)}")
-        df = df[df["zone"] == zone].reset_index(drop=True)
+        df = df[df["zone"] == known[key]].reset_index(drop=True)
     return df
 
 

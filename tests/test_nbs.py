@@ -84,7 +84,7 @@ def test_inflation_matches_published_october_2026(offline):
     assert oct26.loc["food", "yoy_pct"] == pytest.approx(19.13)
     assert oct26.loc["core", "yoy_pct"] == pytest.approx(10.78)
     assert oct26.loc["all_less_farm", "yoy_pct"] == pytest.approx(10.91)
-    assert oct26.loc["headline", "index"] == pytest.approx(147.02)
+    assert oct26.loc["headline", "cpi"] == pytest.approx(147.02)
     assert oct26.loc["headline", "mom_pct"] == pytest.approx(0.43)
     assert offline == [OCT]  # only the latest release is downloaded
 
@@ -94,8 +94,8 @@ def test_inflation_columns_years_and_filters(offline):
     assert list(df.columns) == [
         "date",
         "measure",
-        "index",
-        "index_12m_avg",
+        "cpi",
+        "cpi_12m_avg",
         "mom_pct",
         "yoy_pct",
         "avg12m_pct",
@@ -107,7 +107,7 @@ def test_inflation_columns_years_and_filters(offline):
     assert pd.Timestamp("2023-02-01") in set(full["date"])
     # first month has no change values yet -> NaN, not 0
     jan23 = full[(full["date"] == "2023-01-01") & (full["measure"] == "headline")].iloc[0]
-    assert pd.isna(jan23["mom_pct"]) and jan23["index"] == pytest.approx(66.7716)
+    assert pd.isna(jan23["mom_pct"]) and jan23["cpi"] == pytest.approx(66.7716)
 
 
 def test_inflation_header_one_row_lower(monkeypatch):
@@ -149,11 +149,11 @@ def test_bad_measure():
 
 def test_state_inflation_latest(offline):
     df = ns.state_inflation()
-    assert list(df.columns) == ["date", "state", "measure", "index", "yoy_pct", "mom_pct"]
+    assert list(df.columns) == ["date", "state", "measure", "cpi", "yoy_pct", "mom_pct"]
     assert set(df["date"]) == {pd.Timestamp("2026-10-01")}
     lagos = df[(df["state"] == "Lagos")].set_index("measure")
     assert lagos.loc["food", "yoy_pct"] == pytest.approx(31.4294)
-    assert lagos.loc["headline", "index"] == pytest.approx(150.3979)
+    assert lagos.loc["headline", "cpi"] == pytest.approx(150.3979)
     assert lagos.loc["headline", "mom_pct"] == pytest.approx(-1.7518)
 
 

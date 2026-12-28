@@ -52,8 +52,8 @@ ns.unicef(indicator, level="national", sex="total", start=None, end=None)
 | `sex` | `"total"` (default), `"female"`, `"male"` or `"all"`, where UNICEF publishes the split. |
 | `start`, `end` | Years, inclusive. |
 
-**Output:** `year, period, level, area, indicator, label, sex, age, value, ci_low, ci_high, unit,
-source`.
+**Output:** `year, period, level, indicator, label, sex, age, value, ci_low, ci_high, unit, source`,
+with a `state` column after `level` when you ask for states.
 
 - `period` is the reference period as UNICEF gives it. A survey can be dated to its midpoint,
   e.g. `"2018-10"`.

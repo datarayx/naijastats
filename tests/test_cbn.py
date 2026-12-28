@@ -32,14 +32,14 @@ def test_date_bounds(fake_get):
 
 def test_wide(fake_get):
     fake_get(cbn, CBN_SAMPLE)
-    wide = ns.exchange_rates(currency=["USD", "EUR"], wide=True, value="selling")
+    wide = ns.exchange_rates(currency=["USD", "EUR"], wide=True, rate="selling")
     assert list(wide.columns) == ["EURO", "US DOLLAR"]
     assert wide.loc[pd.Timestamp("2026-11-18"), "US DOLLAR"] == 1363.2331
 
 
 def test_bad_value_arg():
     with pytest.raises(ValueError):
-        ns.exchange_rates(value="mid")
+        ns.exchange_rates(rate="mid")
 
 
 def test_malformed_response(fake_get):

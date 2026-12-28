@@ -13,7 +13,7 @@ from matplotlib.ticker import FuncFormatter
 import naijastats as ns
 
 # 1. Data: official rate, naira per US$ (annual average), from the World Bank
-fx = ns.indicator("official_exchange_rate", start=2000)
+fx = ns.world_bank("official_exchange_rate", start=2000)
 d = dict(zip(fx["year"], fx["value"]))
 first, last = min(d), max(d)
 

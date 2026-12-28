@@ -136,12 +136,12 @@ def test_dhs_live():
     assert u5.loc["NG1990DHS", "value"] == 193 and u5.loc["NG2024DHS", "value"] == 110
     assert u5.loc["NG2024DHS", ["ci_low", "ci_high"]].tolist() == [103, 117]
     st = ns.dhs("stunting", level="state", survey="NG2024DHS")
-    assert len(st) == 37 and set(st["area"]) == set(ns.states()["state"])
+    assert len(st) == 37 and set(st["state"]) == set(ns.states()["state"])
     zones = ns.dhs("stunting", level="zone", survey="NG2024DHS")
     assert len(zones) == 6
     assert ns.dhs("fertility_rate", survey="NG2025DHS")["value"].item() == 4.2
     allind = ns.dhs_indicators(all_indicators=True)
-    missing = set(ns.dhs_indicators()["dhs_id"]) - set(allind["dhs_id"])
+    missing = set(ns.dhs_indicators()["code"]) - set(allind["code"])
     assert not missing, missing  # every friendly name maps to a real indicator for Nigeria
 
 
@@ -154,12 +154,12 @@ def test_unicef_live():
     lab = ns.unicef("child_labour")
     assert (lab["source"].str.contains("MICS 2021") & (lab["year"] == 2021)).any()
     st = ns.unicef("under5_mortality", level="state")
-    assert set(st["area"]) == set(ns.states()["state"])
+    assert set(st["state"]) == set(ns.states()["state"])
     assert st["year"].min() == 2000 and st["year"].max() >= 2021
-    imo = st[(st["area"] == "Imo") & (st["year"] == 2021)]
+    imo = st[(st["state"] == "Imo") & (st["year"] == 2021)]
     assert round(imo["value"].item(), 1) == 103.8
     fls = ns.unicef("foundational_reading", level="state")
-    assert len(fls) == 37 and fls.set_index("area").loc["Kano", "value"] == 9.6
+    assert len(fls) == 37 and fls.set_index("state").loc["Kano", "value"] == 9.6
     allind = ns.unicef_indicators(all_indicators=True)
     missing = set(importlib.import_module("naijastats.unicef").INDICATORS.values()) - set(
         allind["code"]
@@ -177,7 +177,7 @@ def test_reserves_live():
 
 
 def test_worldbank_live():
-    df = ns.indicator("population", start=2015, end=2020)
+    df = ns.world_bank("population", start=2015, end=2020)
     assert len(df) >= 5 and (df["value"] > 1e8).all()
 
 
@@ -185,7 +185,7 @@ def test_nbs_inflation_live():
     df = ns.inflation(measure="headline")
     latest = df.iloc[-1]
     assert df["date"].min() <= pd.Timestamp("2023-01-01")
-    assert 0 < latest["yoy_pct"] < 100 and latest["index"] > 100
+    assert 0 < latest["yoy_pct"] < 100 and latest["cpi"] > 100
 
 
 def test_nbs_state_inflation_live():
@@ -242,7 +242,7 @@ def test_faac_live():
     df = ns.faac(item="total_net")
     states = df[df["state"] != "Soku"]
     assert 36 <= states["state"].nunique() <= 37
-    assert df["month"].nunique() == 1 and (df["shared"] > df["month"]).all()
+    assert df["date"].nunique() == 1 and (df["shared"] > df["date"]).all()
     assert states["value"].gt(0).all()
     councils = ns.faac(level="lgc", item="total_net")
     assert councils["lgc"].count() == 774
@@ -253,7 +253,7 @@ def test_faac_live():
 def test_helpers_live():
     faac = ns.faac(item="total_net")
     faac = faac[faac["state"] != "Soku"]
-    out = ns.to_usd(ns.deflate(faac, base=faac["month"].max().strftime("%Y-%m")))
+    out = ns.to_usd(ns.deflate(faac, base=faac["date"].max().strftime("%Y-%m")))
     # at the base month, real terms equal nominal
     assert (out["value_real"] - out["value"]).abs().max() < 1
     usd_bn = out["value_usd"].sum() / 1e9
@@ -270,9 +270,9 @@ def test_website_tables_live():
         names
     )
     for name in names:
-        df = ns.load(name)
+        df = ns.load_table(name)
         assert len(df) > 5, name
         assert pd.api.types.is_datetime64_any_dtype(df["date"]), name
         assert df.attrs["publisher"] and df.attrs["source_url"].startswith("http"), name
-    assert ns.load("faac_lgc_2019")["date"].min() == pd.Timestamp("2019-07-01")
-    assert ns.load("fuel_prices")["product"].isin(["Petrol", "Cooking gas"]).all()
+    assert ns.load_table("faac_lgc_2019")["date"].min() == pd.Timestamp("2019-07-01")
+    assert ns.load_table("fuel_prices")["product"].isin(["Petrol", "Cooking gas"]).all()

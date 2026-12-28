@@ -45,6 +45,13 @@ TABLES = {
     "faac_lgc": ["date", "shared"],
 }
 
+# The backup keeps the column names of naijastats 0.10 to 0.13, because those versions read it
+# too. backup column -> name used by naijastats since 0.14
+RENAMED = {
+    "inflation": {"index": "cpi", "index_12m_avg": "cpi_12m_avg"},
+    "state_inflation": {"index": "cpi"},
+}
+
 # large tables are stored gzipped
 GZIP = {"faac_state", "faac_lgc"}
 
@@ -108,4 +115,4 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
         MirrorDataWarning,
         stacklevel=3,
     )
-    return df
+    return df.rename(columns=RENAMED.get(name, {}))

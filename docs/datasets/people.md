@@ -8,7 +8,7 @@ import naijastats as ns
 
 ns.jobs()  # unemployment and more, each quarter, October 2022 to June 2024
 ns.jobs("state")  # every state in 2023
-ns.jobs(state=["Lagos", "Kano"], sex=None)  # two states: total, men and women
+ns.jobs(state=["Lagos", "Kano"], sex="all")  # two states: total, men and women
 ns.poverty()  # people lacking several basics, every state, 2022
 ns.population()  # projected population, every state, 2023
 ```
@@ -29,12 +29,12 @@ April to June 2024. There is no separate figure for the last quarter of 2023. St
 a sample of homes, and those for young people rest on few interviews in some states.
 
 **Poverty.** This is the multidimensional index: it counts what people lack, not their income. For the
-national poverty line use `ns.indicator("SI.POV.NAHC")`, and do not compare the two. If the intervals
+national poverty line use `ns.world_bank("SI.POV.NAHC")`, and do not compare the two. If the intervals
 of two states overlap, you cannot say which is higher. NBS says Borno's figure does not represent the
 whole state.
 
 **Population.** These are projections by the National Population Commission from the 2006 census, not a
-count. For the whole country each year use `ns.indicator("population")`.
+count. For the whole country each year use `ns.world_bank("population")`.
 
 ## Columns
 

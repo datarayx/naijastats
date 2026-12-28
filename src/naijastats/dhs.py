@@ -60,7 +60,6 @@ COLUMNS = [
     "survey",
     "year",
     "level",
-    "area",
     "indicator",
     "label",
     "value",
@@ -68,6 +67,11 @@ COLUMNS = [
     "ci_high",
     "denominator",
 ]
+
+
+def _columns(level: str) -> list[str]:
+    """Output columns: figures for zones or states also name the zone or state."""
+    return COLUMNS if level == "national" else [*COLUMNS[:3], level, *COLUMNS[3:]]
 
 
 def _data(url: str, params: dict) -> list[dict]:
@@ -122,8 +126,8 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
         (see :func:`dhs_indicators`), or any DHS indicator ID such as ``"CN_NUTS_C_HA2"``.
     level : {"national", "zone", "state"}
         National totals; the six geopolitical zones (from 2003); or the 36 states and the FCT
-        (from 2013). ``"zone"`` also returns the four old regions used in 1990, as level
-        ``"region"``.
+        (from 2013). ``"zone"`` also returns the four old regions used in 1990, with
+        ``"region"`` in the ``level`` column.
     survey : str or list of str, optional
         DHS survey IDs such as ``"NG2024DHS"`` or ``"NG2021MIS"``. Default: all.
     start, end : int, optional
@@ -132,7 +136,8 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
     Returns
     -------
     pandas.DataFrame
-        ``survey, year, level, area, indicator, label, value, ci_low, ci_high, denominator``.
+        ``survey, year, level, indicator, label, value, ci_low, ci_high, denominator``, with a
+        ``state`` or ``zone`` column after ``level`` for state or zone figures.
         ``indicator`` is the friendly name where there is one, else the DHS ID. Values are as
         DHS publishes them (percent, or a rate per 1,000 for mortality, or children per woman for
         fertility; see ``label``). Where DHS publishes several versions of an estimate (e.g. a
@@ -140,7 +145,8 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
 
     Notes
     -----
-    Please cite the DHS Program in any work that uses these figures; see ``naijastats.dhs.CITATION``.
+    Please cite the DHS Program in any work that uses these figures; see
+    ``from naijastats.dhs import CITATION``.
     """
     if level not in LEVELS:
         raise ValueError(f"level must be one of {LEVELS}")
@@ -158,7 +164,7 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
         params["surveyYearEnd"] = int(end)
     records = _data(f"{API}/data", params)
     if not records:
-        return pd.DataFrame(columns=COLUMNS)
+        return pd.DataFrame(columns=_columns(level))
     raw = pd.DataFrame.from_records(records)
     missing = {"SurveyId", "SurveyYear", "IndicatorId", "Value", "CharacteristicLabel"} - set(
         raw.columns
@@ -171,15 +177,15 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
     if level == "national":
         if "IsTotal" in raw.columns:
             raw = raw[pd.to_numeric(raw["IsTotal"], errors="coerce") == 1]
-        levels = [("national", "Nigeria")] * len(raw)
+        places = [("national", "Nigeria")] * len(raw)
     else:
-        levels = [_area(x) for x in raw["CharacteristicLabel"]]
+        places = [_area(x) for x in raw["CharacteristicLabel"]]
     df = pd.DataFrame(
         {
             "survey": raw["SurveyId"].to_numpy(),
             "year": pd.to_numeric(raw["SurveyYear"], errors="coerce").astype("Int64").to_numpy(),
-            "level": [lv for lv, _ in levels],
-            "area": [a for _, a in levels],
+            "level": [lv for lv, _ in places],
+            level: [a for _, a in places],
             "indicator": raw["IndicatorId"].map(lambda i: _NAMES.get(i, i)).to_numpy(),
             "label": raw["Indicator"].to_numpy() if "Indicator" in raw else None,
             "value": _num(raw, "Value"),
@@ -192,10 +198,11 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
         df = df[df["level"].isin(["zone", "region"])]
     elif level == "state":
         df = df[df["level"] == "state"]
-    df = df.dropna(subset=["value"]).drop_duplicates(["survey", "level", "area", "indicator"])
+    place = [] if level == "national" else [level]
+    df = df.dropna(subset=["value"]).drop_duplicates(["survey", "level", *place, "indicator"])
     return (
-        df[COLUMNS]
-        .sort_values(["indicator", "year", "survey", "level", "area"])
+        df[_columns(level)]
+        .sort_values(["indicator", "year", "survey", "level", *place])
         .reset_index(drop=True)
     )
 
@@ -214,10 +221,10 @@ def dhs_indicators(search: str | None = None, all_indicators: bool = False) -> p
     Returns
     -------
     pandas.DataFrame
-        ``indicator, dhs_id`` for the headline list; ``dhs_id, label, definition, topic`` for all.
+        ``indicator, code`` for the headline list; ``code, label, definition, topic`` for all.
     """
     if not all_indicators:
-        df = pd.DataFrame({"indicator": list(INDICATORS), "dhs_id": list(INDICATORS.values())})
+        df = pd.DataFrame({"indicator": list(INDICATORS), "code": list(INDICATORS.values())})
         if search:
             df = df[df["indicator"].str.contains(search, case=False, regex=False)]
         return df.reset_index(drop=True)
@@ -227,13 +234,13 @@ def dhs_indicators(search: str | None = None, all_indicators: bool = False) -> p
     )
     df = pd.DataFrame.from_records(recs).rename(
         columns={
-            "IndicatorId": "dhs_id",
+            "IndicatorId": "code",
             "Label": "label",
             "Definition": "definition",
             "Level1": "topic",
         }
     )
-    df = df.reindex(columns=["dhs_id", "label", "definition", "topic"])
+    df = df.reindex(columns=["code", "label", "definition", "topic"])
     if search:
         df = df[df["label"].str.contains(search, case=False, regex=False, na=False)]
     return df.reset_index(drop=True)

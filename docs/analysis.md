@@ -30,15 +30,15 @@ All of them look for the value in a column called `value` and the date in `date`
 
 ```python
 ns.deflate(data, value="value", date=None, base=None, measure="headline", cpi=None,
-           period="auto", name=None)
+           frequency="auto", name=None)
 ```
 
 `real = value × CPI(base) / CPI(month of the row)`.
 
 - `base`: the prices to express everything in. A month (`"2025-06"`) or a year (`"2024"`,
   the year's average CPI). Default: the latest month of the CPI.
-- `period`: match each row to the CPI of its `"month"`, or to the average of its `"quarter"` or
-  `"year"`. See [annual and quarterly figures](#annual-and-quarterly-figures).
+- `frequency`: say whether your rows are `"monthly"`, `"quarterly"` or `"annual"`. Each is matched to
+  the CPI of its month, or to the average of its quarter or year. See [annual and quarterly figures](#annual-and-quarterly-figures).
 - `measure`: which NBS CPI: `"headline"`, `"food"` or `"core"`. For food prices,
   `measure="food"` is usually the better choice.
 - NBS's CPI (base 2024 = 100) starts in **January 2023**. Rows before that are left missing,
@@ -46,18 +46,19 @@ ns.deflate(data, value="value", date=None, base=None, measure="headline", cpi=No
 
 ```python
 budget = ...  # a table with year and value columns, in naira
-ns.deflate(budget, cpi=ns.indicator("cpi"), period="year", base="2024")
+ns.deflate(budget, cpi=ns.world_bank("cpi"), frequency="annual", base="2024")
 ```
 
 ## Naira and dollars: `ns.to_usd()` and `ns.to_naira()`
 
 ```python
-ns.to_usd(data, value="value", date=None, currency="USD", rate="central", how="auto", fx=None)
+ns.to_usd(data, value="value", date=None, currency="USD", rate="central",
+          frequency="auto", fx=None)
 ```
 
-- `how="daily"`: the CBN rate of that day; weekends and holidays use the last rate before.
-- `how="monthly"`: the average rate of the month (of the year, for a `year` column).
-- `how="quarterly"` and `how="yearly"`: the average rate of the quarter or year.
+- `frequency="daily"`: the CBN rate of that day; weekends and holidays use the last rate before.
+- `frequency="monthly"`: the average rate of the month (of the year, for a `year` column).
+- `frequency="quarterly"` and `frequency="annual"`: the average rate of the quarter or year.
 - `"auto"` (default) uses monthly when the dates are months, such as FAAC or CPI data.
 - Days CBN published with an obvious keying error (`suspect` in `ns.exchange_rates()`) are
   left out.
@@ -73,24 +74,24 @@ like this:
 - Annual and quarterly tables from `ns.gdp()`, and any table with a `year` column, use the average
   of the whole year or quarter.
 - If the dates of **another** table look annual or quarterly, each row is treated as a single month
-  and you get a warning. Say what the figures are: `how="yearly"` for `to_usd()` and `to_naira()`,
-  `period="year"` for `deflate()`. A single row can't be recognised, so always say so there.
+  and you get a warning. Say what the figures are with `frequency="annual"` or
+  `frequency="quarterly"`. A single row can't be recognised, so always say so there.
 - You are also warned if the rates or the CPI cover only part of a year or quarter.
 
 ```python
 gdp = ns.gdp("gdp", prices="nominal")
 ns.to_usd(gdp)                      # each year at its own average rate
-ns.to_usd(my_table, how="yearly")   # your own annual table, dated 1 January
+ns.to_usd(my_table, frequency="annual")   # your own annual table, dated 1 January
 ```
 
 If you combine or reshape a table from `ns.gdp()`, pandas may drop the note that says it is annual,
-so pass `how=` or `period=` yourself.
+so pass `frequency=` yourself.
 
 ## Rebasing: `ns.rebase()`
 
 ```python
 inf = ns.state_inflation(start="2025-01")
-ns.rebase(inf, value="index", by=["state", "measure"], base="2025-01")
+ns.rebase(inf, value="cpi", by=["state", "measure"], base="2025-01")
 ```
 
 `by=` names the columns that tell separate series apart in a long table; each series is rebased
@@ -113,7 +114,7 @@ ns.state_name(["NASSARAWA", "FCT Abuja", "Akwa-Ibom", "Kano State"])
 
 stunting = ns.dhs("stunting", level="state", survey="NG2024DHS")
 faac = ns.faac(item="total_net")
-ns.merge_states(stunting, faac, left_on="area", right_on="state")
+ns.merge_states(stunting, faac)
 ```
 
 `merge_states()` warns about names that are not states (such as "Soku" in FAAC) and states that
@@ -127,6 +128,6 @@ faac = ns.faac(item="total_net", start="2025-01")
 faac = faac[faac["state"] != "Soku"]
 faac = ns.to_usd(ns.deflate(faac, base="2025-01"))
 faac["real_bn"] = faac["value_real"] / 1e9
-faac.pivot_table(index="month", columns="state", values="real_bn").sum(axis=1).plot(
+faac.pivot_table(index="date", columns="state", values="real_bn").sum(axis=1).plot(
     title="FAAC to the states, ₦ billion at January 2025 prices")
 ```

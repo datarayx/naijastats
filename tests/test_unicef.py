@@ -128,7 +128,7 @@ def test_national(api):
     u5 = df[df["indicator"] == "under5_mortality"]
     assert u5["value"].tolist() == [105.6, 102.2]  # totals only by default
     assert u5.iloc[0][["ci_low", "ci_high"]].tolist() == [85.1, 130.2]
-    assert set(df["area"]) == {"Nigeria"} and set(df["level"]) == {"national"}
+    assert "area" not in df and set(df["level"]) == {"national"}
     # same indicator and year from two sources: both kept, labelled
     st = df[df["indicator"] == "stunting"]
     assert st["period"].tolist() == ["2018-03", "2018-10"] and st["year"].tolist() == [2018, 2018]
@@ -148,16 +148,16 @@ def test_states_mortality(api):
     df = ns.unicef("under5_mortality", level="state")
     url = api[0]
     assert "NGA-1_1+" in url and "NGA-37_1." in url and ".MRY0T4.._T.UN_IGME..." in url
-    assert set(df["area"]) == {"Imo", "Federal Capital Territory"}
+    assert set(df["state"]) == {"Imo", "Federal Capital Territory"}
     assert 999 not in df["value"].tolist()  # only the latest round of estimates
-    imo = df[df["area"] == "Imo"]
+    imo = df[df["state"] == "Imo"]
     assert imo["year"].tolist() == [2020, 2021] and imo["value"].tolist() == [105.1, 103.8]
     assert set(df["source"]) == {"UN IGME estimate"} and set(df["level"]) == {"state"}
 
 
 def test_states_learning(api):
     df = ns.unicef("foundational_reading", level="state")
-    assert df[["area", "value", "sex", "age", "source"]].values.tolist() == [
+    assert df[["state", "value", "sex", "age", "source"]].values.tolist() == [
         ["Kano", 9.6, "total", "Y7T14", "MICS 2021"]
     ]
     girls = ns.unicef("foundational_reading", level="state", sex="female")

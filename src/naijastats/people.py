@@ -5,7 +5,7 @@ the reports once, checked, and bundled with naijastats. They work offline and on
 naijastats is updated. The checks: every rate agrees with the counts it is made from, men and women
 add up to the total, and the states add up to NBS's national figure.
 
-For yearly national series use :func:`naijastats.indicator`, for example ``ns.indicator("population")``.
+For yearly national series use :func:`naijastats.world_bank`, for example ``ns.world_bank("population")``.
 """
 
 from __future__ import annotations
@@ -14,13 +14,15 @@ from importlib import resources
 
 import pandas as pd
 
+from naijastats._deprecated import renamed_options
 from naijastats.states import states as _states
 from naijastats.tools import state_name
 
 __all__ = ["jobs", "population", "poverty"]
 
 _DATA = resources.files("naijastats") / "data"
-_SEX = ("total", "male", "female")
+_SEX = ("total", "male", "female", "all")
+_OLD_SEX = {"sex": {None: "all"}}  # sex=None was the way to ask for all three
 _SOURCE = {
     "jobs_quarterly": (
         "Nigeria Labour Force Survey Q2 2024",
@@ -46,7 +48,7 @@ def _read(name: str) -> pd.DataFrame:
         return pd.read_csv(f)
 
 
-def _finish(df: pd.DataFrame, name: str, state, sex: str | None = "total") -> pd.DataFrame:
+def _finish(df: pd.DataFrame, name: str, state, sex: str = "total") -> pd.DataFrame:
     if state is not None:
         asked = [state] if isinstance(state, str) else list(state)
         known = set(_states()["state"])
@@ -55,10 +57,11 @@ def _finish(df: pd.DataFrame, name: str, state, sex: str | None = "total") -> pd
         if wrong:
             raise ValueError(f"Unknown state: {', '.join(wrong)}. ns.states() lists them all.")
         df = df[df["state"].isin(names)]
-    if "sex" in df and sex is not None:
+    if "sex" in df:
         if sex not in _SEX:
-            raise ValueError(f"sex must be one of {', '.join(_SEX)}, or None for all three")
-        df = df[df["sex"] == sex]
+            raise ValueError(f"sex must be one of {', '.join(_SEX)}")
+        if sex != "all":
+            df = df[df["sex"] == sex]
     df = df.reset_index(drop=True)
     df.attrs = {
         "title": _SOURCE[name][0],
@@ -68,7 +71,8 @@ def _finish(df: pd.DataFrame, name: str, state, sex: str | None = "total") -> pd
     return df
 
 
-def jobs(level: str = "national", state=None, sex: str | None = "total") -> pd.DataFrame:
+@renamed_options(values=_OLD_SEX)
+def jobs(level: str = "national", state=None, sex: str = "total") -> pd.DataFrame:
     """Unemployment and other job figures from the Nigeria Labour Force Survey. Works offline.
 
     Parameters
@@ -78,8 +82,8 @@ def jobs(level: str = "national", state=None, sex: str | None = "total") -> pd.D
         ``"state"``: each state in 2023.
     state : str or list of str, optional
         Only these states (implies ``level="state"``).
-    sex : {"total", "male", "female"} or None
-        State figures only. ``None`` returns all three.
+    sex : {"total", "male", "female", "all"}
+        State figures only. ``"all"`` returns all three.
 
     Returns
     -------
@@ -116,7 +120,7 @@ def poverty(state=None) -> pd.DataFrame:
 
     This is NBS's multidimensional poverty index. It counts what people lack (health, education,
     living standards, work), not their income, so do not compare it with the national poverty line:
-    ``ns.indicator("SI.POV.NAHC")``.
+    ``ns.world_bank("SI.POV.NAHC")``.
 
     Parameters
     ----------
@@ -139,7 +143,8 @@ def poverty(state=None) -> pd.DataFrame:
     return _finish(_read("poverty_state"), "poverty_state", state)
 
 
-def population(state=None, sex: str | None = "total") -> pd.DataFrame:
+@renamed_options(values=_OLD_SEX)
+def population(state=None, sex: str = "total") -> pd.DataFrame:
     """Projected population of each state in 2023. Works offline.
 
     National Population Commission projections from the 2006 census, published by NBS. They are
@@ -149,8 +154,8 @@ def population(state=None, sex: str | None = "total") -> pd.DataFrame:
     ----------
     state : str or list of str, optional
         Only these states.
-    sex : {"total", "male", "female"} or None
-        ``None`` returns all three.
+    sex : {"total", "male", "female", "all"}
+        ``"all"`` returns all three.
 
     Returns
     -------

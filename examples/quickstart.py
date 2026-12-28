@@ -7,13 +7,15 @@ usd = ns.exchange_rates(currency="USD")
 print(usd.tail(5).to_string(index=False))
 
 print("\nNigeria inflation, consumer prices (annual %), World Bank:")
-cpi = ns.indicator("inflation", start=2015)
+cpi = ns.world_bank("inflation", start=2015)
 print(cpi[["year", "value"]].to_string(index=False))
 
 print("\nNigeria vs Ghana: GDP growth (annual %), last 5 years:")
-ng = ns.indicator("gdp_growth", start=2019).set_index("year")["value"].rename("Nigeria")
+ng = ns.world_bank("gdp_growth", start=2019).set_index("year")["value"].rename("Nigeria")
 gh = (
-    ns.indicator("gdp_growth", start=2019, country="GHA").set_index("year")["value"].rename("Ghana")
+    ns.world_bank("gdp_growth", start=2019, country="GHA")
+    .set_index("year")["value"]
+    .rename("Ghana")
 )
 print(ng.to_frame().join(gh).tail(5).round(2))
 

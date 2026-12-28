@@ -29,20 +29,20 @@ usd.tail()
 Several currencies side by side, one column each:
 
 ```python
-ns.exchange_rates(["USD", "GBP", "EUR"], wide=True, value="central")
+ns.exchange_rates(["USD", "GBP", "EUR"], wide=True, rate="central")
 ```
 
 Annual inflation for Nigeria from the World Bank:
 
 ```python
-cpi = ns.indicator("inflation", start=2010)
+cpi = ns.world_bank("inflation", start=2010)
 cpi[["year", "value"]]
 ```
 
 Compare with a peer country by passing its ISO3 code:
 
 ```python
-ghana = ns.indicator("inflation", start=2010, country="GHA")
+ghana = ns.world_bank("inflation", start=2010, country="GHA")
 ```
 
 ## Everything is a pandas DataFrame
@@ -66,6 +66,6 @@ publisher in your work; see [Cite naijastats](cite.md).
 
 ## When something goes wrong
 
-naijastats raises `NaijaDataError` (from `naijastats._http`) with a clear message when a source
+naijastats raises `ns.NaijaDataError` with a clear message when a source
 can't be reached or returns something unexpected. Publishers' websites sometimes go down; try again
 later, and if it persists please [open an issue](https://github.com/datarayx/naijastats/issues).
