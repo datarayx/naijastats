@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.14.0 (unreleased)
+## 0.14.0 (2026-12-28)
 Clearer names, ahead of 1.0. **Old function and option names keep working until 2.0**, with a warning
 that gives the new name. **Renamed columns change now**, so code that reads them by name needs an edit.
 
