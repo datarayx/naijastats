@@ -15,7 +15,7 @@ import json
 import os
 import sys
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -157,7 +157,7 @@ def main(out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     mf = out / "manifest.json"
     manifest = json.loads(mf.read_text()) if mf.exists() else {}
-    now = datetime.now(tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     failed = list(KEYS)
     for attempt in (1, 2):
         if attempt == 2:
