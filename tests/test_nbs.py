@@ -24,7 +24,7 @@ def offline(monkeypatch):
         JUN_TABLES: make_xlsx(),
     }
     calls = []
-    monkeypatch.setattr(nbs, "get_text", lambda url, timeout=30: RELEASES_HTML)
+    monkeypatch.setattr(nbs, "get_text", lambda url, **kwargs: RELEASES_HTML)
 
     def fake_bytes(url, timeout=120):
         calls.append(url)
@@ -69,7 +69,7 @@ def test_old_2009_base_releases_are_excluded(offline):
 
 
 def test_releases_layout_change_is_reported(monkeypatch):
-    monkeypatch.setattr(nbs, "get_text", lambda url, timeout=30: "<html>new site</html>")
+    monkeypatch.setattr(nbs, "get_text", lambda url, **kwargs: "<html>new site</html>")
     with pytest.raises(NaijaDataError, match="layout may have changed"):
         ns.cpi_releases()
 

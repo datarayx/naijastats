@@ -8,7 +8,7 @@ import pytest
 
 import naijastats as ns
 from naijastats import _mirror
-from naijastats._http import NaijaDataError
+from naijastats._http import NaijaDataError, SourceUnreachableError
 
 nbs = importlib.import_module("naijastats.nbs")
 food = importlib.import_module("naijastats.food")
@@ -205,3 +205,38 @@ def test_gdp_2019_falls_back(nbs_down):
     with pytest.warns(_mirror.MirrorDataWarning):
         df = ns.gdp(["gdp", "agriculture"], prices="real", frequency="quarterly")
     assert df.set_index("sector")["value"].to_dict() == {"gdp": 100000.0, "agriculture": 25000.0}
+
+
+def test_warning_says_whether_nbs_was_down_or_changed(nbs_down, monkeypatch):
+    def fail(error):
+        def cpi_releases():
+            raise error
+
+        monkeypatch.setattr(nbs, "cpi_releases", cpi_releases)
+
+    fail(SourceUnreachableError("timed out"))
+    with pytest.warns(_mirror.MirrorDataWarning, match="could not be reached") as seen:
+        ns.inflation()
+    assert "changed" not in str(seen[0].message)
+
+    fail(NaijaDataError("Sheet 'Table 1' not found"))
+    with pytest.warns(_mirror.MirrorDataWarning, match="Sheet 'Table 1' not found") as seen:
+        ns.inflation()
+    text = str(seen[0].message)
+    assert "could not be reached" not in text and "NBS may have changed" in text
+
+
+def test_end_year_covers_the_backup_too(nbs_down):
+    with pytest.warns(_mirror.MirrorDataWarning):
+        assert len(ns.inflation("headline", start=2026, end=2026)) == 2
+
+
+def test_faac_unknown_names_raise(nbs_down):
+    with pytest.warns(_mirror.MirrorDataWarning):
+        assert ns.faac("FCT").empty  # a real state that this month's table leaves out
+    for kwargs in ({"state": "Lagoss"}, {"item": "total_nett"}):
+        with (
+            pytest.warns(_mirror.MirrorDataWarning),
+            pytest.raises(ValueError, match="Unknown"),
+        ):
+            ns.faac(**kwargs)

@@ -22,8 +22,10 @@ import re
 import pandas as pd
 
 from naijastats import _mirror, nbs
+from naijastats._dates import bounds
 from naijastats._http import NaijaDataError, get_text
 from naijastats.states import states as _states
+from naijastats.tools import state_name
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/156/related-materials"
 LEVELS = ("state", "lgc")
@@ -301,7 +303,7 @@ def faac_releases() -> pd.DataFrame:
         ``title, extension, filename, url, resource_id``, newest first. A ZIP release can hold
         several months.
     """
-    html = get_text(CATALOG_URL)
+    html = get_text(CATALOG_URL, check=nbs._check_catalog)
     rows = []
     for m in nbs._BLOCK_RE.finditer(html):
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group("title"))).strip()
@@ -405,8 +407,10 @@ def faac(
     if level not in LEVELS:
         raise ValueError(f"level must be one of {LEVELS}")
     latest_only = start is None and end is None
-    lo = pd.Timestamp(start) if start else pd.Timestamp.min
-    hi = pd.Timestamp(end) if end else pd.Timestamp.max
+    known_states = {s.lower() for s in _states()["state"]} | {"soku"}
+    lo, hi = bounds(start, end)
+    lo = pd.Timestamp.min if lo is None else lo
+    hi = pd.Timestamp.max if hi is None else hi
     try:
         parts = []
         for _, rel in faac_releases().iterrows():
@@ -425,9 +429,19 @@ def faac(
         df = df[(df["month"] >= lo) & (df["month"] <= hi)]
     if state is not None:
         wanted = [state] if isinstance(state, str) else list(state)
+        wanted = [state_name(w) for w in wanted]
+        unknown = sorted(
+            {w for w in wanted if w.lower() not in known_states | set(df["state"].str.lower())}
+        )
+        if unknown:
+            raise ValueError(f"Unknown state {unknown}. ns.states() lists them all.")
         df = df[df["state"].str.lower().isin([w.lower() for w in wanted])]
     if item is not None:
         items = [item] if isinstance(item, str) else list(item)
+        known = {name for _, name in ITEM_PATTERNS} | set(df["item"])
+        unknown = sorted(set(items) - known)
+        if unknown:
+            raise ValueError(f"Unknown item {unknown}. Choose from: {', '.join(sorted(known))}")
         df = df[df["item"].isin(items)]
     df = df.sort_values(keys).reset_index(drop=True)
     if wide:

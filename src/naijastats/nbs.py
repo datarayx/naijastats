@@ -24,6 +24,7 @@ from functools import lru_cache
 import pandas as pd
 
 from naijastats import _mirror
+from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_bytes, get_text
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials"
@@ -51,6 +52,12 @@ _EXCEL_EXT = ("xlsx", "xls")
 
 
 # --------------------------------------------------------------------------- releases
+
+
+def _check_catalog(html: str) -> None:
+    """Refuse a page that is not an NBS catalogue listing, such as a maintenance notice."""
+    if not _BLOCK_RE.search(html):
+        raise NaijaDataError("The NBS catalogue page did not list any files")
 
 
 def _parse_releases(html: str) -> pd.DataFrame:
@@ -98,7 +105,7 @@ def cpi_releases(with_tables_only: bool = True) -> pd.DataFrame:
     pandas.DataFrame
         ``month, title, kind, extension, filename, url, resource_id``, newest first.
     """
-    df = _parse_releases(get_text(CATALOG_URL))
+    df = _parse_releases(get_text(CATALOG_URL, check=_check_catalog))
     if not with_tables_only:
         return df
     usable = df[df["extension"].isin(("zip", *_EXCEL_EXT)) & (df["month"] >= REBASE_START)].copy()
@@ -363,14 +370,14 @@ def _check_measure(measure, allowed):
 def _filter_months(df: pd.DataFrame, month, start, end, cause: Exception) -> pd.DataFrame:
     """Select months from a backed-up table the way the live function would."""
     if start is None and end is None:
-        target = pd.Timestamp(month) if month is not None else df["date"].max()
+        target = (
+            pd.Timestamp(month).to_period("M").to_timestamp()
+            if month is not None
+            else df["date"].max()
+        )
         out = df[df["date"] == target]
     else:
-        out = df
-        if start is not None:
-            out = out[out["date"] >= pd.Timestamp(start)]
-        if end is not None:
-            out = out[out["date"] <= pd.Timestamp(end)]
+        out = between(df, start, end)
     if out.empty:  # the backup doesn't have what was asked for
         raise cause
     return out
@@ -399,10 +406,7 @@ def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
     except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
         df = _mirror.load("inflation", exc)
     df = df[df["measure"].isin(wanted)]
-    if start is not None:
-        df = df[df["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        df = df[df["date"] <= pd.Timestamp(end)]
+    df = between(df, start, end)
     return df.reset_index(drop=True)
 
 
@@ -439,9 +443,7 @@ def state_inflation(month=None, start=None, end=None, measure=None) -> pd.DataFr
         if start is None and end is None:
             targets = [_release_for(month, releases)]
         else:
-            lo = pd.Timestamp(start) if start else releases["month"].min()
-            hi = pd.Timestamp(end) if end else releases["month"].max()
-            sel = releases[(releases["month"] >= lo) & (releases["month"] <= hi)]
+            sel = between(releases, start, end, column="month")
             if sel.empty:
                 raise ValueError("No NBS CPI releases with tables in that date range")
             targets = [r for _, r in sel.sort_values("month").iterrows()]

@@ -109,5 +109,6 @@ def load(name: str) -> pd.DataFrame:
         "title": spec["title"],
         "publisher": spec["source"],
         "source_url": spec["source_url"],
+        "frequency": spec.get("frequency"),
     }
     return df

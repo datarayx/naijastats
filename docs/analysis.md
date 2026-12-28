@@ -30,13 +30,15 @@ All of them look for the value in a column called `value` and the date in `date`
 
 ```python
 ns.deflate(data, value="value", date=None, base=None, measure="headline", cpi=None,
-           period="month", name=None)
+           period="auto", name=None)
 ```
 
 `real = value × CPI(base) / CPI(month of the row)`.
 
 - `base`: the prices to express everything in. A month (`"2025-06"`) or a year (`"2024"`,
   the year's average CPI). Default: the latest month of the CPI.
+- `period`: match each row to the CPI of its `"month"`, or to the average of its `"quarter"` or
+  `"year"`. See [annual and quarterly figures](#annual-and-quarterly-figures).
 - `measure`: which NBS CPI: `"headline"`, `"food"` or `"core"`. For food prices,
   `measure="food"` is usually the better choice.
 - NBS's CPI (base 2024 = 100) starts in **January 2023**. Rows before that are left missing,
@@ -55,11 +57,34 @@ ns.to_usd(data, value="value", date=None, currency="USD", rate="central", how="a
 
 - `how="daily"`: the CBN rate of that day; weekends and holidays use the last rate before.
 - `how="monthly"`: the average rate of the month (of the year, for a `year` column).
+- `how="quarterly"` and `how="yearly"`: the average rate of the quarter or year.
 - `"auto"` (default) uses monthly when the dates are months, such as FAAC or CPI data.
 - Days CBN published with an obvious keying error (`suspect` in `ns.exchange_rates()`) are
   left out.
 - `fx=`: your own rates (for example a parallel-market series), as a Series with a date index
   or a table with a `rate` column.
+
+## Annual and quarterly figures
+
+A year's GDP should be converted at the year's average rate. But annual tables are dated 1 January,
+which looks the same as a figure for January. So `to_usd()`, `to_naira()` and `deflate()` decide
+like this:
+
+- Annual and quarterly tables from `ns.gdp()`, and any table with a `year` column, use the average
+  of the whole year or quarter.
+- If the dates of **another** table look annual or quarterly, each row is treated as a single month
+  and you get a warning. Say what the figures are: `how="yearly"` for `to_usd()` and `to_naira()`,
+  `period="year"` for `deflate()`. A single row can't be recognised, so always say so there.
+- You are also warned if the rates or the CPI cover only part of a year or quarter.
+
+```python
+gdp = ns.gdp("gdp", prices="nominal")
+ns.to_usd(gdp)                      # each year at its own average rate
+ns.to_usd(my_table, how="yearly")   # your own annual table, dated 1 January
+```
+
+If you combine or reshape a table from `ns.gdp()`, pandas may drop the note that says it is annual,
+so pass `how=` or `period=` yourself.
 
 ## Rebasing: `ns.rebase()`
 

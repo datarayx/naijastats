@@ -11,7 +11,7 @@ from naijastats._http import NaijaDataError
 def offline(monkeypatch):
     files = release_files()
     calls = []
-    monkeypatch.setattr(food, "get_text", lambda url, timeout=30: RELEASES_HTML)
+    monkeypatch.setattr(food, "get_text", lambda url, **kwargs: RELEASES_HTML)
 
     def fake_bytes(url, timeout=120):
         calls.append(url)
@@ -170,7 +170,7 @@ def test_blank_month_in_zip_does_not_hide_other_month(offline, monkeypatch):
 
 
 def test_no_releases(monkeypatch):
-    monkeypatch.setattr(food, "get_text", lambda url, timeout=30: "<html></html>")
+    monkeypatch.setattr(food, "get_text", lambda url, **kwargs: "<html></html>")
     with pytest.raises(NaijaDataError, match="layout may have changed"):
         ns.food_releases()
 

@@ -1,6 +1,9 @@
+import io
 import os
+import zipfile
 
 import pytest
+import requests
 
 import naijastats as ns
 from naijastats import _http
@@ -112,3 +115,76 @@ def test_clear_and_switch_off(net):
 def test_bad_max_age(net):
     with pytest.raises(ValueError):
         ns.set_cache_dir(net[1], max_age_hours=-1)
+
+
+# --------------------------------------------------------------------------- maintenance pages
+
+PAGE = b"\n<!DOCTYPE html><html><body>Site under maintenance</body></html>"
+
+
+def _zip() -> bytes:
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("table.xlsx", "data")
+    return buf.getvalue()
+
+
+@pytest.mark.parametrize("bad", [PAGE, _zip()[:-10], b""])
+def test_maintenance_page_never_replaces_a_saved_file(net, bad):
+    state, folder = net
+    ns.set_cache_dir(folder, max_age_hours=0)
+    good = state["payload"] = _zip()
+    assert _http.get_bytes("https://x.test/f") == good
+    state["payload"] = bad
+    with pytest.warns(ns.StaleCacheWarning, match="did not return the expected data"):
+        assert _http.get_bytes("https://x.test/f") == good
+    state["payload"] = None
+    with pytest.warns(ns.StaleCacheWarning):
+        assert _http.get_bytes("https://x.test/f") == good
+
+
+def test_inflation_recovers_once_maintenance_ends(net):
+    state, folder = net
+    ns.set_cache_dir(folder)
+    state["payload"] = PAGE
+    for calls in (1, 2):  # nothing was saved, so NBS is asked again
+        with pytest.raises(NaijaDataError, match="did not list any files"):
+            ns.inflation()
+        assert state["calls"] == calls
+    assert not list(folder.glob("*.bin"))
+
+
+def test_web_page_instead_of_csv_is_refused(net):
+    state, _ = net
+    state["payload"] = PAGE
+    with pytest.raises(NaijaDataError, match="web page"):
+        _http.get_text("https://x.test/a.csv")
+
+
+def test_page_saved_by_an_older_version_is_replaced(net):
+    state, folder = net
+    ns.set_cache_dir(folder)
+    state["payload"] = good = _zip()
+    _http.get_bytes("https://x.test/f")
+    next(folder.glob("*.bin")).write_bytes(PAGE)
+    assert _http.get_bytes("https://x.test/f") == good
+    next(folder.glob("*.bin")).write_bytes(PAGE)
+    state["payload"] = None
+    with pytest.raises(NaijaDataError, match="offline"):
+        _http.get_bytes("https://x.test/f")
+
+
+@pytest.mark.parametrize(("status", "unreachable"), [(503, True), (404, False), (None, True)])
+def test_down_and_missing_are_different_errors(monkeypatch, status, unreachable):
+    class Session:
+        def get(self, url, **kwargs):
+            if status is None:
+                raise requests.ConnectionError("no route")
+            resp = requests.Response()
+            resp.status_code = status
+            return resp
+
+    monkeypatch.setattr(_http, "session", Session)
+    with pytest.raises(NaijaDataError) as err:
+        _http._get("https://x.test/a")
+    assert isinstance(err.value, _http.SourceUnreachableError) is unreachable

@@ -120,7 +120,7 @@ def nbs_feed(monkeypatch):
 
     data = files()
     calls = []
-    monkeypatch.setattr(gdp_mod, "get_text", lambda url, timeout=30: RELEASES_HTML)
+    monkeypatch.setattr(gdp_mod, "get_text", lambda url, **kwargs: RELEASES_HTML)
 
     def fake_bytes(url, timeout=120):
         calls.append(url)

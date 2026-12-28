@@ -6,7 +6,7 @@ behind ``ns.inflation()``, ``ns.state_inflation()``, ``ns.food_prices()``, ``ns.
 (2019 base) and ``ns.faac()`` every night and saves them on the ``data-mirror`` branch of the naijastats
 repository.
 
-When NBS cannot be reached, and there is no copy in the user's disk cache, these functions load
+When NBS cannot be reached or its files cannot be read, and there is no copy in the user's disk cache, these functions load
 the backup instead and warn with :class:`MirrorDataWarning`, naming the date the backup was
 taken. The numbers are exactly those NBS published; the backup only stores naijastats' own
 parsed output.
@@ -24,7 +24,13 @@ import warnings
 
 import pandas as pd
 
-from naijastats._http import NaijaDataError, StaleCacheWarning, get_bytes, get_text
+from naijastats._http import (
+    NaijaDataError,
+    SourceUnreachableError,
+    StaleCacheWarning,
+    get_bytes,
+    get_text,
+)
 
 MIRROR_BASE = "https://raw.githubusercontent.com/datarayx/naijastats/data-mirror/nbs"
 
@@ -44,7 +50,7 @@ GZIP = {"faac_state", "faac_lgc"}
 
 
 class MirrorDataWarning(StaleCacheWarning):
-    """NBS could not be reached, so naijastats' nightly backup of the NBS tables was used."""
+    """NBS was down or its files could not be read, so the nightly backup was used."""
 
 
 def enabled() -> bool:
@@ -84,12 +90,21 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
         raise cause
     taken = info.get("built", "an unknown date")
     latest = info.get("latest")
+    if isinstance(cause, SourceUnreachableError):
+        reason, advice = "NBS could not be reached", ""
+    else:
+        reason = f"NBS did not provide the data naijastats expected ({cause})"
+        advice = (
+            "The NBS site may be under maintenance, or NBS may have changed a page or file. If "
+            "this continues, update naijastats or report it at "
+            "https://github.com/datarayx/naijastats/issues. "
+        )
     warnings.warn(
-        f"NBS could not be reached ({type(cause).__name__}), so naijastats used its backup of "
-        f"the NBS figures, taken {taken}"
+        f"{reason}, so naijastats used its backup of the NBS figures, taken {taken}"
         + (f" (latest period: {latest})" if latest else "")
         + ". The numbers are as NBS published them; anything released since is missing. "
-        "Set NAIJASTATS_MIRROR=0 to turn this off.",
+        + advice
+        + "Set NAIJASTATS_MIRROR=0 to turn this off.",
         MirrorDataWarning,
         stacklevel=3,
     )
