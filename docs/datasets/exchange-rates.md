@@ -4,7 +4,7 @@ Official exchange rates published daily by the **Central Bank of Nigeria**, in n
 foreign currency.
 
 ```python
-ns.exchange_rates(currency=None, start=None, end=None, wide=False, value="central")
+ns.exchange_rates(currency=None, start=None, end=None, wide=False, rate="central")
 ```
 
 | Argument | Meaning |
@@ -12,7 +12,7 @@ ns.exchange_rates(currency=None, start=None, end=None, wide=False, value="centra
 | `currency` | CBN label (`"US DOLLAR"`) or ISO code (`"USD"`), or a list. Default: all currencies. |
 | `start`, `end` | Inclusive date bounds, e.g. `"2026-11-01"`. Without `start` you get the latest few weeks; an earlier `start` (as far back as `"2001-12-10"`) reads the full CBN archive. |
 | `wide` | `True` returns one column per currency, dates as the index. |
-| `value` | Which rate to use when `wide=True`: `"buying"`, `"central"` or `"selling"`. |
+| `rate` | Which rate to use when `wide=True`: `"buying"`, `"central"` or `"selling"`. |
 
 ## Output
 

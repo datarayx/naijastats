@@ -1,6 +1,6 @@
 """Ready-made tables from the NaijaStats website, https://naijastats.com.
 
-The website checks each publisher several times a day and keeps the results as CSV files. ``ns.load()``
+The website checks each publisher several times a day and keeps the results as CSV files. ``ns.load_table()``
 reads one of them. It is quick, and it includes data that has no function of its own in naijastats:
 treasury bill rates, phone lines and internet use (NCC), petrol and cooking gas prices (NMDPRA).
 Functions such as ``ns.inflation()`` still read the publisher directly.
@@ -14,9 +14,10 @@ import json
 
 import pandas as pd
 
+from naijastats._deprecated import warn_renamed
 from naijastats._http import NaijaDataError, get_text
 
-__all__ = ["catalog", "load"]
+__all__ = ["catalog", "load", "load_table"]
 
 BASE = "https://naijastats.com/data"
 _COLS = ["name", "title", "publisher", "frequency", "first", "latest", "rows", "source_url"]
@@ -53,7 +54,7 @@ def _specs() -> dict[str, dict]:
 
 
 def catalog() -> pd.DataFrame:
-    """The tables :func:`load` can open, with the publisher and dates of each.
+    """The tables :func:`load_table` can open, with the publisher and dates of each.
 
     Returns
     -------
@@ -69,7 +70,7 @@ def catalog() -> pd.DataFrame:
     return df
 
 
-def load(name: str) -> pd.DataFrame:
+def load_table(name: str) -> pd.DataFrame:
     """One table from the NaijaStats website.
 
     Parameters
@@ -87,8 +88,8 @@ def load(name: str) -> pd.DataFrame:
     Examples
     --------
     >>> import naijastats as ns
-    >>> bills = ns.load("treasury_bills")   # doctest: +SKIP
-    >>> petrol = ns.load("fuel_prices")     # doctest: +SKIP
+    >>> bills = ns.load_table("treasury_bills")   # doctest: +SKIP
+    >>> petrol = ns.load_table("fuel_prices")     # doctest: +SKIP
     """
     key = str(name).strip().lower().replace("-", "_").removesuffix(".csv")
     specs = _specs()
@@ -112,3 +113,9 @@ def load(name: str) -> pd.DataFrame:
         "frequency": spec.get("frequency"),
     }
     return df
+
+
+def load(name: str) -> pd.DataFrame:
+    """Old name of :func:`load_table`. Works until naijastats 2.0."""
+    warn_renamed("ns.load()", "ns.load_table()")
+    return load_table(name)

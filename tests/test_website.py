@@ -34,7 +34,7 @@ def site(monkeypatch):
 
 
 def test_load_parses_dates_and_names_the_publisher():
-    df = ns.load("treasury_bills")
+    df = ns.load_table("treasury_bills")
     assert list(df.columns) == ["date", "tenor", "value"]
     assert df["date"].iloc[-1] == pd.Timestamp("2026-12-16")
     assert df["value"].iloc[-1] == 17.85
@@ -43,17 +43,17 @@ def test_load_parses_dates_and_names_the_publisher():
 
 @pytest.mark.parametrize("name", ["Treasury-Bills", " treasury_bills.csv "])
 def test_load_is_forgiving_about_spelling(name):
-    assert len(ns.load(name)) == 2
+    assert len(ns.load_table(name)) == 2
 
 
 def test_unknown_name_suggests_a_close_one():
     with pytest.raises(ValueError, match="Did you mean 'treasury_bills'"):
-        ns.load("treasury_bill")
+        ns.load_table("treasury_bill")
 
 
 def test_a_web_page_is_not_mistaken_for_a_table():
     with pytest.raises(NaijaDataError, match="fuel_prices"):
-        ns.load("fuel_prices")
+        ns.load_table("fuel_prices")
 
 
 def test_catalog_lists_extra_files_too():

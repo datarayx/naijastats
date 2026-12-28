@@ -6,7 +6,7 @@ STATES = set(ns.states()["state"])
 
 
 def test_population_adds_up_to_the_national_figure():
-    df = ns.population(sex=None)
+    df = ns.population(sex="all")
     assert len(df) == 111 and set(df["state"]) == STATES
     by = df.pivot(index="state", columns="sex", values="population")
     assert (by["male"] + by["female"] == by["total"]).all()
@@ -23,7 +23,7 @@ def test_poverty_adds_up_and_stays_inside_its_interval():
 
 
 def test_state_jobs_agree_with_their_counts():
-    df = ns.jobs("state", sex=None)
+    df = ns.jobs("state", sex="all")
     assert len(df) == 111 and set(df["state"]) == STATES and df.notna().all().all()
     assert (df["employed"] + df["unemployed"] - df["labour_force"]).abs().max() <= 2
     rate = 100 * df["unemployed"] / df["labour_force"]

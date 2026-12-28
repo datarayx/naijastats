@@ -18,12 +18,12 @@ import naijastats as ns
 SURVEY = "NG2024DHS"
 states = ns.dhs("stunting", level="state", survey=SURVEY)
 survey = SURVEY
-df = states.merge(ns.states()[["state", "zone"]], left_on="area", right_on="state")
+df = states.merge(ns.states()[["state", "zone"]], on="state")
 year = int(df["year"].iloc[0])
 national = ns.dhs("stunting", survey=survey)["value"].item()
 df["region"] = df["zone"].str.startswith("North").map({True: "North", False: "South"})
 df = df.sort_values("value")
-df["label"] = df["area"].replace({"Federal Capital Territory": "FCT"})
+df["label"] = df["state"].replace({"Federal Capital Territory": "FCT"})
 
 # 2. Chart
 NORTH, SOUTH, INK, INK2 = "#c2410c", "#257de0", "#191919", "#666666"
@@ -79,4 +79,4 @@ if logo_file.exists():
 
 fig.savefig("stunting-states.png", facecolor="white")
 print(f"{survey}: national {national}%, median North {north_avg}%, South {south_avg}%")
-print(df[["area", "zone", "value", "ci_low", "ci_high"]].to_string(index=False))
+print(df[["state", "zone", "value", "ci_low", "ci_high"]].to_string(index=False))

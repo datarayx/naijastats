@@ -25,11 +25,12 @@ ns.dhs(indicator, level="national", survey=None, start=None, end=None)
 | Argument | Meaning |
 |---|---|
 | `indicator` | A headline name (below) or any DHS indicator ID, or a list. |
-| `level` | `"national"`, `"zone"` (six zones; plus the four old regions of 1990 as `level="region"`) or `"state"`. |
+| `level` | `"national"`, `"zone"` (six zones; plus the four old regions of 1990 marked `region` in the `level` column) or `"state"`. |
 | `survey` | Survey IDs such as `"NG2024DHS"`, `"NG2021MIS"`. Default: all. |
 | `start`, `end` | Survey years, inclusive. |
 
-**Output:** `survey, year, level, area, indicator, label, value, ci_low, ci_high, denominator`.
+**Output:** `survey, year, level, indicator, label, value, ci_low, ci_high, denominator`, with a
+`state` or `zone` column after `level` when you ask for states or zones.
 State names match [`ns.states()`](states.md) ("FCT Abuja" becomes "Federal Capital Territory").
 Where DHS publishes several versions of an estimate, for example under-5 mortality over 5 or 10
 years before the survey, its **preferred** estimate is returned.

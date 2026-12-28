@@ -92,7 +92,7 @@ def test_deflate_outside_cpi_warns_and_leaves_missing():
 def test_deflate_annual_with_world_bank_style_table():
     wb = pd.DataFrame({"year": [2020, 2021, 2022], "value": [100.0, 120.0, 150.0]})
     budget = pd.DataFrame({"year": [2020, 2022], "value": [10.0, 15.0]})
-    out = ns.deflate(budget, cpi=wb, period="year", base="2020")
+    out = ns.deflate(budget, cpi=wb, frequency="annual", base="2020")
     assert out["value_real"].tolist() == pytest.approx([10.0, 10.0])
 
 
@@ -102,7 +102,7 @@ def test_deflate_uses_nbs_cpi_by_default(monkeypatch):
 
     def fake_inflation(measure=None, start=None, end=None):
         seen["measure"] = measure
-        return pd.DataFrame({"date": CPI.index, "measure": measure, "index": CPI.to_numpy()})
+        return pd.DataFrame({"date": CPI.index, "measure": measure, "cpi": CPI.to_numpy()})
 
     monkeypatch.setattr(nbs, "inflation", fake_inflation)
     s = pd.Series([100.0], index=pd.to_datetime(["2025-02-01"]))
@@ -143,7 +143,7 @@ def test_to_usd_fetches_cbn_rates_and_drops_suspect_days(monkeypatch):
     cbn = importlib.import_module("naijastats.cbn")
     calls = {}
 
-    def fake_rates(currency=None, start=None, end=None, wide=False, value="central"):
+    def fake_rates(currency=None, start=None, end=None, wide=False, rate="central"):
         calls.update(currency=currency, start=start, end=end)
         return pd.DataFrame(
             {
@@ -156,7 +156,7 @@ def test_to_usd_fetches_cbn_rates_and_drops_suspect_days(monkeypatch):
 
     monkeypatch.setattr(cbn, "exchange_rates", fake_rates)
     df = pd.DataFrame({"date": pd.to_datetime(["2025-03-04"]), "value": [3000.0]})
-    out = ns.to_usd(df, how="daily")
+    out = ns.to_usd(df, frequency="daily")
     assert out["value_usd"].item() == pytest.approx(2.0)  # Monday's rate, not the 10x typo
     assert calls["currency"] == "USD" and calls["start"] == "2025-02-17"
 
@@ -276,11 +276,11 @@ def test_deflate_gdp_and_year_columns(gdp_table):
 
 def test_other_tables_that_look_annual_or_quarterly_warn():
     annual = _gdp(["2023-01-01", "2024-01-01"])
-    with pytest.warns(UserWarning, match="look annual.*yearly"):
+    with pytest.warns(UserWarning, match='look annual.*frequency="annual"'):
         out = ns.to_usd(annual, fx=RATE)
     assert out["value_usd"].iloc[0] == pytest.approx(1e6 / 500)  # unchanged unless asked
-    assert ns.to_usd(annual, fx=RATE, how="yearly")["value_usd"].iloc[0] < 1e6 / 600
-    with pytest.warns(UserWarning, match="look quarterly.*period"):
+    assert ns.to_usd(annual, fx=RATE, frequency="annual")["value_usd"].iloc[0] < 1e6 / 600
+    with pytest.warns(UserWarning, match='look quarterly.*frequency="quarterly"'):
         ns.deflate(_gdp(["2023-01-01", "2023-04-01", "2023-07-01"]), cpi=CPI2)
 
 

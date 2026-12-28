@@ -92,7 +92,6 @@ COLUMNS = [
     "year",
     "period",
     "level",
-    "area",
     "indicator",
     "label",
     "sex",
@@ -103,6 +102,11 @@ COLUMNS = [
     "unit",
     "source",
 ]
+
+
+def _columns(level: str) -> list[str]:
+    """Output columns: state figures also name the state."""
+    return COLUMNS if level == "national" else [*COLUMNS[:3], level, *COLUMNS[3:]]
 
 
 def _csv(flow: str, key: str, **params) -> pd.DataFrame:
@@ -146,7 +150,6 @@ def _tidy(raw: pd.DataFrame, level: str, names: dict, source) -> pd.DataFrame:
             "year": pd.to_numeric(period.str[:4], errors="coerce").astype("Int64"),
             "period": period,
             "level": level,
-            "area": "Nigeria" if level == "national" else _col(raw, "Geographic area"),
             "indicator": raw["INDICATOR"].map(lambda c: names.get(c, c)),
             "label": _col(raw, "Indicator"),
             "sex": _col(raw, "SEX", "_T").map(lambda s: SEXES.get(s, s)),
@@ -158,6 +161,8 @@ def _tidy(raw: pd.DataFrame, level: str, names: dict, source) -> pd.DataFrame:
             "source": source,
         }
     )
+    if level != "national":
+        df[level] = _col(raw, "Geographic area")
     return df.dropna(subset=["value"])
 
 
@@ -185,7 +190,7 @@ def _states(name: str) -> pd.DataFrame:
     if flow == "CME_SUBNATIONAL":
         raw = _csv(flow, f"{'+'.join(STATE_CODES)}.{code}.._T.UN_IGME...")
         if raw.empty:
-            return pd.DataFrame(columns=COLUMNS)
+            return pd.DataFrame(columns=_columns("state"))
         # keep the latest round of UN IGME estimates if more than one is published
         years = pd.to_numeric(_col(raw, "SERIES_YEAR"), errors="coerce")
         raw = raw[years == years.max()] if years.notna().any() else raw
@@ -193,7 +198,7 @@ def _states(name: str) -> pd.DataFrame:
     else:
         raw = _csv(flow, f".NGA.{code}.....")
         if raw.empty:
-            return pd.DataFrame(columns=COLUMNS)
+            return pd.DataFrame(columns=_columns("state"))
         raw = raw[
             (_col(raw, "GEOGRAPHY_TYPE") == "STATE")
             & (_col(raw, "WEALTH_QUINTILE", "_T") == "_T")
@@ -203,7 +208,7 @@ def _states(name: str) -> pd.DataFrame:
             r"^NGA_(\d{4})_MICS\d*$", r"MICS \1", regex=True
         )
         df = _tidy(raw, "state", names, survey)
-    df["area"] = df["area"].replace(
+    df["state"] = df["state"].replace(
         {"FCT Abuja": "Federal Capital Territory", "FCT": "Federal Capital Territory"}
     )
     return df
@@ -236,9 +241,10 @@ def unicef(
     Returns
     -------
     pandas.DataFrame
-        ``year, period, level, area, indicator, label, sex, age, value, ci_low, ci_high, unit,
-        source``. ``period`` is the reference period as UNICEF gives it (e.g. ``"2018-10"`` for a
-        survey's midpoint). ``source`` names the survey or estimate behind each figure: the same
+        ``year, period, level, indicator, label, sex, age, value, ci_low, ci_high, unit, source``,
+        with a ``state`` column after ``level`` for state figures. ``period`` is the
+        reference period as UNICEF gives it (e.g. ``"2018-10"`` for a survey's midpoint).
+        ``source`` names the survey or estimate behind each figure: the same
         indicator and year can come from more than one source (e.g. a survey and a model
         estimate), and both are kept. ``ci_low``/``ci_high`` are the published confidence or
         uncertainty bounds, where given.
@@ -262,12 +268,15 @@ def unicef(
                 f"got {unknown}. For other state indicators, see ns.dhs(..., level='state')."
             )
         frames = [_states(str(i).lower()) for i in items]
-        df = pd.concat([f for f in frames if not f.empty] or [pd.DataFrame(columns=COLUMNS)])
+        df = pd.concat(
+            [f for f in frames if not f.empty] or [pd.DataFrame(columns=_columns(level))]
+        )
     df = _filter(df, sex, start, end)
+    place = [] if level == "national" else [level]
     return (
-        df[COLUMNS]
+        df[_columns(level)]
         .drop_duplicates()
-        .sort_values(["indicator", "area", "year", "period", "sex", "source"])
+        .sort_values(["indicator", *place, "year", "period", "sex", "source"])
         .reset_index(drop=True)
     )
 

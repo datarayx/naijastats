@@ -180,11 +180,11 @@ def _measure_for(label: str) -> str | None:
 def _field_for(label: str) -> str | None:
     s = label.lower()
     if s.startswith("monthly"):
-        return "index"
+        return "cpi"
     if s.startswith(("12-month average change", "12 month average change")):
         return "avg12m_pct"
     if s.startswith(("12-month average", "12 month average")):
-        return "index_12m_avg"
+        return "cpi_12m_avg"
     if s.startswith("month-on"):
         return "mom_pct"
     if s.startswith("year-on"):
@@ -242,12 +242,12 @@ def _parse_table1(raw: pd.DataFrame) -> pd.DataFrame:
         date = pd.Timestamp(year=year, month=month, day=1)
         for measure in MEASURES:
             rec = {"date": date, "measure": measure}
-            for field in ("index", "index_12m_avg", "mom_pct", "yoy_pct", "avg12m_pct"):
+            for field in ("cpi", "cpi_12m_avg", "mom_pct", "yoy_pct", "avg12m_pct"):
                 c = columns.get((measure, field))
                 rec[field] = (
                     pd.to_numeric(row.iloc[c], errors="coerce") if c is not None else float("nan")
                 )
-            if not pd.isna(rec["index"]):
+            if not pd.isna(rec["cpi"]):
                 records.append(rec)
     df = pd.DataFrame(records)
     if df.empty:
@@ -326,7 +326,7 @@ def _parse_table5(raw: pd.DataFrame) -> pd.DataFrame:
                     "date": cur_month,
                     "state": state,
                     "measure": measure,
-                    "index": pd.to_numeric(raw.iloc[i, idx_cols[measure]], errors="coerce"),
+                    "cpi": pd.to_numeric(raw.iloc[i, idx_cols[measure]], errors="coerce"),
                     "yoy_pct": pd.to_numeric(raw.iloc[i, yoy_cols[measure]], errors="coerce"),
                     "mom_pct": pd.to_numeric(raw.iloc[i, mom_cols[measure]], errors="coerce"),
                 }
@@ -397,7 +397,7 @@ def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
     Returns
     -------
     pandas.DataFrame
-        ``date, measure, index, index_12m_avg, mom_pct, yoy_pct, avg12m_pct``; one row per
+        ``date, measure, cpi, cpi_12m_avg, mom_pct, yoy_pct, avg12m_pct``; one row per
         month per measure, from January 2023 (NBS back-cast on the 2024 base).
     """
     wanted = _check_measure(measure, MEASURES)
@@ -426,7 +426,7 @@ def state_inflation(month=None, start=None, end=None, measure=None) -> pd.DataFr
     Returns
     -------
     pandas.DataFrame
-        ``date, state, measure, index, yoy_pct, mom_pct``. FCT is named
+        ``date, state, measure, cpi, yoy_pct, mom_pct``. FCT is named
         "Federal Capital Territory" so it joins cleanly with ``ns.states()``.
 
     Note

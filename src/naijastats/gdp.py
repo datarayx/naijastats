@@ -306,7 +306,7 @@ def _nbs_gdp_sheet(excel: bytes, name: str) -> pd.DataFrame:
     raise NaijaDataError(f"No GDP table found in {name}")
 
 
-def nbs_gdp_releases() -> pd.DataFrame:
+def gdp_releases() -> pd.DataFrame:
     """NBS GDP releases on the 2019 base that include Excel tables, newest first."""
     html = get_text(NBS_GDP_URL, check=nbs._check_catalog)
     rows = []
@@ -351,7 +351,7 @@ def _nbs_release_frame(release: pd.Series) -> pd.DataFrame:
 
 def _nbs_frame() -> pd.DataFrame:
     """All rebased GDP figures NBS publishes in Excel, newest release winning on overlaps."""
-    releases = nbs_gdp_releases()
+    releases = gdp_releases()
     parts = []
     for _, rel in releases[releases["kind"] == "rebasing"].head(1).iterrows():
         parts.append(_nbs_release_frame(rel))

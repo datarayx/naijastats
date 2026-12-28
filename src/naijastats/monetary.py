@@ -70,6 +70,19 @@ INTERBANK_SUSPECT_ABOVE = 300.0
 _NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
+# --------------------------------------------------------------------------- series lists
+
+
+def money_supply_series() -> pd.DataFrame:
+    """The series available in :func:`money_supply`: one column, ``series``."""
+    return pd.DataFrame({"series": list(MONEY_SERIES.values())})
+
+
+def interest_rate_series() -> pd.DataFrame:
+    """The series available in :func:`interest_rates`: one column, ``series``."""
+    return pd.DataFrame({"series": list(RATE_SERIES.values())})
+
+
 # --------------------------------------------------------------------------- helpers
 
 
@@ -138,7 +151,7 @@ def money_supply(series=None, start=None, end=None, frequency: str = "monthly", 
     ----------
     series : str or list of str, optional
         e.g. ``"m2"``, ``["m1", "m2", "m3"]``, ``"credit_to_private_sector"``. Default: all.
-        See ``naijastats.monetary.MONEY_SERIES`` for the full list.
+        See :func:`money_supply_series` for the full list.
     start, end : str, optional
         Inclusive date bounds, e.g. ``"2015-01"``.
     frequency : {"monthly", "annual"}

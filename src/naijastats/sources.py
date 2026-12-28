@@ -165,7 +165,7 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call",
         "status": "ready",
     },
-    "load": {
+    "load_table": {
         "dataset": "Ready-made tables from the NaijaStats website, including treasury bills, phone lines and fuel prices",
         "publisher": "CBN, NBS, NCC, NMDPRA, OAGF and others; ns.catalog() names the publisher of each table",
         "url": "https://naijastats.com",
@@ -176,7 +176,7 @@ SOURCES: dict[str, dict[str, str]] = {
         "retrieval": "Live on each call, from tables the website keeps",
         "status": "ready",
     },
-    "indicator": {
+    "world_bank": {
         "dataset": "World Development Indicators and other World Bank series",
         "publisher": "World Bank",
         "url": "https://data.worldbank.org/country/nigeria",

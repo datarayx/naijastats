@@ -23,7 +23,7 @@ import pandas as pd
 os.environ["NAIJASTATS_MIRROR"] = "0"  # build from NBS itself, never from the backup
 
 import naijastats as ns
-from naijastats import _http
+from naijastats import _http, _mirror
 
 gdp_mod = importlib.import_module("naijastats.gdp")
 
@@ -81,11 +81,17 @@ def since(old: pd.DataFrame | None) -> str:
     return old["date"].max().strftime("%Y-%m")
 
 
+def backup_names(name: str, new: pd.DataFrame) -> pd.DataFrame:
+    """The column names the backup uses, which older versions of naijastats also read."""
+    return new.rename(columns={v: k for k, v in _mirror.RENAMED.get(name, {}).items()})
+
+
 def build(name: str, old: pd.DataFrame | None) -> pd.DataFrame:
     if name == "inflation":
-        return ns.inflation()
+        return backup_names(name, ns.inflation())
     if name == "state_inflation":
-        return merge(old, ns.state_inflation(start=since(old)), KEYS[name])
+        new = backup_names(name, ns.state_inflation(start=since(old)))
+        return merge(old, new, KEYS[name])
     if name == "food_national":
         return merge(old, ns.food_prices(start=since(old)), KEYS[name])
     if name == "food_zone":
@@ -94,7 +100,7 @@ def build(name: str, old: pd.DataFrame | None) -> pd.DataFrame:
         return gdp_mod._nbs_frame()
     if name in ("faac_state", "faac_lgc"):
         level = name.split("_")[1]
-        new = ns.faac(level=level, start=since(old)).rename(columns={"month": "date"})
+        new = ns.faac(level=level, start=since(old))
         return merge(old, new, KEYS[name])
     raise ValueError(name)
 

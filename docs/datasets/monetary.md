@@ -23,6 +23,7 @@ ns.money_supply(series=None, start=None, end=None, frequency="monthly", wide=Fal
 
 Values are in **millions of naira**, monthly from **January 1993**. Use `frequency="annual"` for
 CBN's annual figures for **1960–1992**; for those, `date` is 1 January of the year.
+`ns.money_supply_series()` lists every series name.
 
 | series | meaning |
 |---|---|
@@ -46,7 +47,8 @@ publishes for these aggregates are kept.
 ns.interest_rates(series=None, start=None, end=None, wide=False)
 ```
 
-Monthly, in **percent per year**, from **January 2006**.
+Monthly, in **percent per year**, from **January 2006**. `ns.interest_rate_series()` lists every
+series name.
 
 | series | meaning |
 |---|---|

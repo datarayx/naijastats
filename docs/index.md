@@ -14,7 +14,7 @@ import naijastats as ns
 ns.inflation(measure="headline")  # NBS monthly inflation
 ns.state_inflation()  # inflation in all 36 states + FCT
 ns.exchange_rates("USD")  # CBN official rates
-ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
+ns.world_bank("inflation", start=2000)  # World Bank series for Nigeria
 ns.states(zone="South South")  # states, capitals, zones (offline)
 ns.sources()  # where every dataset comes from
 ```
@@ -55,7 +55,7 @@ the publishers and returns them ready for analysis.
 | Crude oil price, production, exports | `crude_oil()` | Central Bank of Nigeria | ✅ ready |
 | Health and household surveys (DHS) | `dhs()` | The DHS Program | ✅ ready |
 | Child indicators: MICS and UN estimates, state child mortality and learning | `unicef()` | UNICEF | ✅ ready |
-| World Bank indicators | `indicator()` | World Bank | ✅ ready |
+| World Bank indicators | `world_bank()` | World Bank | ✅ ready |
 | States, capitals, zones | `states()`, `zones()` | Constitution; ISO 3166-2:NG | ✅ ready |
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | ✅ ready |
 | Inflation by state | `state_inflation()` | National Bureau of Statistics | ✅ ready |

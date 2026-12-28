@@ -21,11 +21,11 @@ ns.faac_releases()  # the NBS files behind the data
 ns.faac(state=None, level="state", item=None, start=None, end=None, wide=False)
 ```
 
-Returns `month, shared, state, [lgc,] item, label, value`.
+Returns `date, shared, state, [lgc,] item, label, value`.
 
 | column | meaning |
 |---|---|
-| `month` | the month the revenue was earned |
+| `date` | the month the revenue was earned (its first day) |
 | `shared` | the month FAAC shared it (usually the next month) |
 | `state` | state name as in `ns.states()` |
 | `lgc` | council name (`level="lgc"` only) |

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from naijastats._deprecated import renamed_options, warn_renamed
 from naijastats._http import NaijaDataError, get_json
 
 WB_URL = "https://api.worldbank.org/v2/country/{country}/indicator/{code}"
@@ -51,11 +52,17 @@ INDICATORS: dict[str, tuple[str, str]] = {
 }
 
 
-def list_indicators() -> pd.DataFrame:
-    """Table of built-in aliases and their World Bank codes."""
+def world_bank_indicators() -> pd.DataFrame:
+    """List the World Bank series that have short names in naijastats.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``indicator, code, label``: the short name, the World Bank code and what it measures.
+    """
     return pd.DataFrame(
-        [(alias, code, desc) for alias, (code, desc) in INDICATORS.items()],
-        columns=["alias", "code", "description"],
+        [(name, code, label) for name, (code, label) in INDICATORS.items()],
+        columns=["indicator", "code", "label"],
     )
 
 
@@ -63,8 +70,9 @@ def _resolve(name: str) -> str:
     return INDICATORS[name][0] if name in INDICATORS else name
 
 
-def indicator(
-    name: str,
+@renamed_options({"name": "indicator"})
+def world_bank(
+    indicator: str,
     start: int | None = None,
     end: int | None = None,
     country: str = "NGA",
@@ -73,8 +81,9 @@ def indicator(
 
     Parameters
     ----------
-    name : str
-        An alias from :data:`INDICATORS` (e.g. ``"inflation"``) or any World Bank code.
+    indicator : str
+        A short name such as ``"inflation"`` (see :func:`world_bank_indicators`) or any World
+        Bank code such as ``"FP.CPI.TOTL.ZG"``.
     start, end : int, optional
         Year bounds (inclusive).
     country : str, default "NGA"
@@ -85,7 +94,7 @@ def indicator(
     pandas.DataFrame
         Columns ``year, value, indicator, code, country``, sorted by year, missing years dropped.
     """
-    code = _resolve(name)
+    code = _resolve(indicator)
     params: dict[str, object] = {"format": "json", "per_page": 20000}
     if start is not None or end is not None:
         params["date"] = f"{start or 1960}:{end or 2100}"
@@ -108,3 +117,20 @@ def indicator(
     )
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     return df.dropna(subset=["value"]).sort_values("year").reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------- old names
+
+
+def indicator(
+    name: str, start: int | None = None, end: int | None = None, country: str = "NGA"
+) -> pd.DataFrame:
+    """Old name of :func:`world_bank`. Works until naijastats 2.0."""
+    warn_renamed("ns.indicator()", "ns.world_bank()")
+    return world_bank(name, start=start, end=end, country=country)
+
+
+def list_indicators() -> pd.DataFrame:
+    """Old name of :func:`world_bank_indicators`, with its old column names. Works until 2.0."""
+    warn_renamed("ns.list_indicators()", "ns.world_bank_indicators()")
+    return world_bank_indicators().rename(columns={"indicator": "alias", "label": "description"})

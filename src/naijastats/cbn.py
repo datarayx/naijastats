@@ -22,6 +22,7 @@ from functools import lru_cache
 import pandas as pd
 
 from naijastats._dates import between, bounds
+from naijastats._deprecated import renamed_options
 from naijastats._http import NaijaDataError, get_json
 
 CBN_RATES_URL = "https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH"
@@ -117,12 +118,13 @@ def _archive() -> pd.DataFrame:
     return _to_frame(get_json(CBN_ARCHIVE_URL, params={"format": "json"}, timeout=120))
 
 
+@renamed_options({"value": "rate"})
 def exchange_rates(
     currency: str | Iterable[str] | None = None,
     start: str | None = None,
     end: str | None = None,
     wide: bool = False,
-    value: str = "central",
+    rate: str = "central",
 ) -> pd.DataFrame:
     """Official CBN exchange rates (naira per unit of foreign currency).
 
@@ -136,8 +138,8 @@ def exchange_rates(
         weeks. A ``start`` before that window (as early as ``"2001-12-10"``) reads the full CBN
         archive (about 8 MB, downloaded once per session).
     wide : bool, default False
-        If True, return one column per currency (dates as index) holding ``value``.
-    value : {"buying", "central", "selling"}
+        If True, return one column per currency (dates as index) holding ``rate``.
+    rate : {"buying", "central", "selling"}
         Which rate to use when ``wide=True``.
 
     Returns
@@ -147,8 +149,8 @@ def exchange_rates(
         where CBN's published figures look like a keying error (buying/central/selling out of
         order, or a one-day spike); the values themselves are left as published.
     """
-    if value not in {"buying", "central", "selling"}:
-        raise ValueError("value must be 'buying', 'central' or 'selling'")
+    if rate not in {"buying", "central", "selling"}:
+        raise ValueError("rate must be 'buying', 'central' or 'selling'")
 
     df = _to_frame(get_json(CBN_RATES_URL))
     window_start = df["date"].min() if not df.empty else pd.Timestamp.max
@@ -171,7 +173,7 @@ def exchange_rates(
     df = df.reset_index(drop=True)
 
     if wide:
-        return df.pivot(index="date", columns="currency", values=value).sort_index()
+        return df.pivot(index="date", columns="currency", values=rate).sort_index()
     return df
 
 

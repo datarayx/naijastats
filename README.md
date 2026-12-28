@@ -43,8 +43,8 @@ ns.jobs("state")  # unemployment in every state (also ns.poverty, ns.population)
 ns.reserves(frequency="monthly")  # CBN external reserves, US$ billions
 ns.to_usd(ns.deflate(ns.faac(item="total_net")))  # real terms and dollars, in one line
 ns.datasets.load("states")  # bundled teaching datasets: offline, fixed
-ns.indicator("inflation", start=2000)  # World Bank series for Nigeria
-ns.indicator("gdp_growth", country="GHA")  # ...or any peer country
+ns.world_bank("inflation", start=2000)  # World Bank series for Nigeria
+ns.world_bank("gdp_growth", country="GHA")  # ...or any peer country
 ns.states(zone="South South")  # states, capitals, zones, ISO codes (offline)
 ns.sources()  # where every dataset comes from
 ns.set_cache_dir()  # optional: keep downloads on disk for offline and classroom use
@@ -75,8 +75,8 @@ download a CSV. Refreshed every night.
 | Dataset | Function | Source | Frequency / span | Status |
 |---|---|---|---|---|
 | Official exchange rates (buying / central / selling) | `exchange_rates()` | Central Bank of Nigeria | Daily, from Dec 2001 | ✅ ready |
-| Any table on the NaijaStats website, including treasury bills, phone lines and petrol prices | `load()`, `catalog()` | CBN, NCC, NMDPRA, OAGF and others | Daily or monthly | ✅ ready |
-| World Bank indicators for Nigeria (and peers) | `indicator()` | World Bank | Annual, 1960 onward | ✅ ready |
+| Any table on the NaijaStats website, including treasury bills, phone lines and petrol prices | `load_table()`, `catalog()` | CBN, NCC, NMDPRA, OAGF and others | Daily or monthly | ✅ ready |
+| World Bank indicators for Nigeria (and peers) | `world_bank()` | World Bank | Annual, 1960 onward | ✅ ready |
 | States + FCT, capitals, zones, ISO codes | `states()`, `zones()` | Constitution; ISO 3166-2:NG | Static, 37 units | ✅ ready |
 | CPI and inflation (headline, food, core) | `inflation()` | National Bureau of Statistics | Monthly, Jan 2023 onward | ✅ ready |
 | Inflation by state (36 states + FCT) | `state_inflation()` | National Bureau of Statistics | Monthly, from 2025 | ✅ ready |
