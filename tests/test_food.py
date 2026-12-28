@@ -1,9 +1,9 @@
 import pandas as pd
 import pytest
-from food_fixtures import BASE, RELEASES_HTML, release_files
+from food_fixtures import BASE, RELEASES_HTML, make_food_xlsx, make_zip, release_files
 
 import naijastats as ns
-from naijastats import food, nbs
+from naijastats import _mirror, food, nbs
 from naijastats._http import NaijaDataError
 
 
@@ -106,6 +106,67 @@ def test_bad_level_and_empty_range(offline):
         ns.food_prices(level="state")
     with pytest.raises(NaijaDataError):
         ns.food_prices(start="2030-01")
+
+
+def test_no_usable_current_prices_raise_data_error(offline, monkeypatch):
+    workbook = make_food_xlsx("Mar-25", "Feb-25", "Mar-24", scale=float("nan"))
+    monkeypatch.setattr(nbs, "get_bytes", lambda url, **kwargs: workbook)
+    with pytest.raises(NaijaDataError):
+        ns.food_prices(start="2025-03", end="2025-03")
+
+
+def test_partial_prices_keep_valid_items():
+    raw = pd.DataFrame([["Item Label", "Average of Mar-25"], ["Rice", "-"], ["Beans", 1200]])
+    result = food._parse_national(raw)
+    assert result["item"].tolist() == ["Beans"]
+    assert result["price"].tolist() == [1200]
+
+
+@pytest.fixture
+def missing_march(offline, monkeypatch):
+    files = release_files()
+    files[BASE + "1240"] = make_food_xlsx("Mar-25", "Feb-25", "Mar-24", scale=float("nan"))
+    monkeypatch.setattr(nbs, "get_bytes", lambda url, **kwargs: files[url])
+    monkeypatch.setenv("NAIJASTATS_MIRROR", "1")
+    monkeypatch.setattr(_mirror, "_manifest", dict)
+    monkeypatch.setattr(_mirror, "get_text", lambda url: "date,item,price\n2025-02-01,Beans,10\n")
+
+
+def test_stale_backup_raises_original_food_error(missing_march):
+    with (
+        pytest.warns(_mirror.MirrorDataWarning),
+        pytest.raises(NaijaDataError, match="usable prices"),
+    ):
+        ns.food_prices(start="2025-03", end="2025-03")
+
+
+def test_matching_backup_filters_by_item_and_month(missing_march, monkeypatch):
+    csv = "date,item,price\n2025-02-01,Beans,10\n2025-03-01,Beans,20\n2025-03-01,Rice,30\n"
+    monkeypatch.setattr(_mirror, "get_text", lambda url: csv)
+    with pytest.warns(_mirror.MirrorDataWarning):
+        result = ns.food_prices("beans", start="2025-03", end="2025-03")
+    assert result["price"].tolist() == [20]
+
+
+def test_missing_month_keeps_other_live_releases(missing_march):
+    with pytest.warns(UserWarning, match="2025-03"):
+        result = ns.food_prices("beans", start="2025-03", end="2025-09")
+    assert result["date"].dt.strftime("%Y-%m").tolist() == ["2025-08", "2025-09"]
+
+
+def test_blank_month_in_zip_does_not_hide_other_month(offline, monkeypatch):
+    archive = make_zip(
+        {
+            "aug.xlsx": make_food_xlsx("Aug-25", "Jul-25", "Aug-24", scale=float("nan")),
+            "sep.xlsx": make_food_xlsx("Sep-25", "Aug-25", "Sep-24"),
+        }
+    )
+    monkeypatch.setattr(nbs, "get_bytes", lambda url, **kwargs: archive)
+    with pytest.warns(UserWarning, match="2025-08"):
+        result = ns.food_prices("beans", start="2025-08", end="2025-09")
+    assert result["date"].tolist() == [pd.Timestamp("2025-09-01")]
+    with pytest.raises(NaijaDataError):
+        ns.food_prices(start="2025-08", end="2025-08")
 
 
 def test_no_releases(monkeypatch):
