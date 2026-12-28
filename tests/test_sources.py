@@ -5,7 +5,7 @@ REQUIRED = {"function", "dataset", "publisher", "url", "terms", "status"}
 
 def test_every_public_data_function_has_a_source():
     listed = set(ns.sources()["function"])
-    for fn in ("exchange_rates", "indicator", "states", "inflation", "state_inflation"):
+    for fn in ("exchange_rates", "indicator", "states", "inflation", "state_inflation", "load"):
         assert fn in listed and hasattr(ns, fn)
 
 

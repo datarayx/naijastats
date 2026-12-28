@@ -19,6 +19,7 @@ Where every dataset in naijastats comes from. This page is generated from the co
 | `dhs()` | [Demographic and Health Survey indicators: mortality, nutrition, fertility, vaccination, maternal care, water, electricity](https://api.dhsprogram.com) | The DHS Program (ICF), with the National Population Commission (NPC) and NMEP | Survey rounds (DHS 1990-2025, MIS 2010-2021) | Cite: The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by USAID. Available from api.dhsprogram.com | ✅ ready |
 | `unicef()` | [UNICEF Data Warehouse: MICS results and UN estimates of child mortality, vaccination, nutrition, WASH; state child mortality and learning](https://data.unicef.org/country/nga/) | UNICEF (with NBS for MICS; UN IGME, WHO/UNICEF, JMP, UN DESA estimates) | Yearly estimates; survey rounds (MICS 2007-2021, DHS) | CC BY 3.0 IGO; cite UNICEF Data Warehouse (data.unicef.org) and the original source | ✅ ready |
 | `reserves()` | [External reserves: gross, liquid and blocked, daily](https://www.cbn.gov.ng/intops/reserve.html) | Central Bank of Nigeria (CBN) | Daily (business days) | Public CBN statistics; cite Central Bank of Nigeria | ✅ ready |
+| `load()` | [Ready-made tables from the NaijaStats website, including treasury bills, phone lines and fuel prices](https://naijastats.com) | CBN, NBS, NCC, NMDPRA, OAGF and others; ns.catalog() names the publisher of each table | Daily or monthly, by table | Cite the publisher of the table, given in df.attrs and ns.catalog() | ✅ ready |
 | `indicator()` | [World Development Indicators and other World Bank series](https://data.worldbank.org/country/nigeria) | World Bank | Annual (most series) | CC BY 4.0 (World Bank open data terms) | ✅ ready |
 | `states()` | [36 states + FCT: capitals, geopolitical zones, ISO 3166-2 codes](https://www.iso.org/obp/ui/#iso:code:3166:NG) | Constitution of the Federal Republic of Nigeria (1999); ISO 3166-2:NG | Static | Facts; MIT with the package | ✅ ready |
 | `inflation()` | [National CPI and inflation: headline, food, core, all items less farm produce](https://microdata.nigerianstat.gov.ng/index.php/catalog/154) | National Bureau of Statistics (NBS) | Monthly | Public NBS publications; cite NBS | ✅ ready |
@@ -152,6 +153,15 @@ Where every dataset in naijastats comes from. This page is generated from the co
 - **Retrieved from:** https://www.cbn.gov.ng/api/GetAllReserves
 - **Coverage:** April 2006 to date
 - **How it's fetched:** Live on each call
+
+### `load()`
+
+- **Dataset:** Ready-made tables from the NaijaStats website, including treasury bills, phone lines and fuel prices
+- **Publisher:** CBN, NBS, NCC, NMDPRA, OAGF and others; ns.catalog() names the publisher of each table
+- **Web page:** <https://naijastats.com>
+- **Retrieved from:** https://naijastats.com/data
+- **Coverage:** Varies by table; see ns.catalog()
+- **How it's fetched:** Live on each call, from tables the website keeps
 
 ### `indicator()`
 

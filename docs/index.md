@@ -62,7 +62,7 @@ the publishers and returns them ready for analysis.
 | Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | ✅ ready |
 
 !!! note "Status: alpha"
-    naijastats is young (v0.2). Function names may change before v1.0; every change is listed in the
+    naijastats is young. Function names may change before v1.0; every change is listed in the
     [changelog](https://github.com/datarayx/naijastats/blob/main/CHANGELOG.md).
     [Request a dataset](https://github.com/datarayx/naijastats/issues/new?template=data_request.md)
     or [help build it](contributing.md).

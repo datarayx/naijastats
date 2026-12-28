@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.1 (2026-12-28)
 - **Corrected: annual and quarterly amounts in dollars and real terms.** `ns.to_usd()`,
   `ns.to_naira()` and `ns.deflate()` used the rate or CPI of the first month for tables from
   `ns.gdp()`. They now use the average of the whole year or quarter. GDP in dollars was 42% too high
@@ -18,6 +18,7 @@
 - The NBS backup warning says whether NBS was down or its page or file could not be read.
 - `ns.food_prices()` keeps the months that have prices when another month's table is empty. Thanks to
   @AndreLBGit.
+- `ns.sources()` now lists `ns.load()`.
 
 ## 0.13.0 (2026-12-24)
 - **Jobs, poverty and population for every state.** `ns.jobs()` (unemployment, underemployment,
