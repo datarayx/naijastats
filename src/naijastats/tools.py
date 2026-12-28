@@ -132,9 +132,10 @@ def merge_states(
         notes.append(f"no match on the right: {', '.join(unmatched)}")
     if notes:
         warnings.warn("merge_states: " + "; ".join(notes), UserWarning, stacklevel=2)
-    if lcol == rcol:
-        return left.merge(right, on=lcol, how=how, **kwargs)
-    return left.merge(right, left_on=lcol, right_on=rcol, how=how, **kwargs)
+    keys = {"on": lcol} if lcol == rcol else {"left_on": lcol, "right_on": rcol}
+    out = left.merge(right, how=how, **keys, **kwargs)
+    out.attrs = dict(left.attrs)  # to_usd() and deflate() read the frequency from here
+    return out
 
 
 # --------------------------------------------------------------------------- dates and inputs
@@ -172,6 +173,74 @@ def _frame(data, value: str):
     return data.copy(), False
 
 
+def _span(how: str, dcol: str, when: pd.Series, attrs: dict, option: str) -> str:
+    """How long each row lasts: "day", "month", "quarter" or "year".
+
+    Annual and quarterly figures are dated on the first day of their period, so the dates alone
+    cannot tell 2024 from January 2024. naijastats' own tables say which in ``attrs``; a table
+    from elsewhere that looks annual or quarterly gets a warning.
+    """
+    if how != "auto":
+        return how
+    if dcol == "year":
+        return "year"
+    days = when.dropna().drop_duplicates().sort_values()
+    if not len(days):
+        return "day"
+    first = (days.dt.day == 1).all() and (days == days.dt.normalize()).all()
+    annual = first and (days.dt.month == 1).all()
+    quarterly = first and days.dt.month.isin([1, 4, 7, 10]).all()
+    told = str(attrs.get("frequency") or "").lower()
+    if told in ("annual", "yearly") and annual:
+        return "year"
+    if told == "quarterly" and quarterly:
+        return "quarter"
+    months = days.dt.year * 12 + days.dt.month
+    looks = (
+        "annual"
+        if annual and len(days) > 1
+        else "quarterly"
+        if quarterly and len(days) > 2 and (months.diff().dropna() == 3).all()
+        else None
+    )
+    if looks:
+        warnings.warn(
+            f"the dates look {looks}, but each row was treated as a single month. "
+            f"If the figures are {looks}, pass {option}",
+            UserWarning,
+            stacklevel=4,
+        )
+    if dcol == "month" or (first and days.diff().dropna().ge(pd.Timedelta(days=28)).all()):
+        return "month"
+    return "day"
+
+
+_FREQ = {"month": "M", "quarter": "Q", "year": "Y"}
+
+
+def _period_means(series: pd.Series, when: pd.Series, span: str, what: str) -> pd.Series:
+    """Average of a date-indexed series over the month, quarter or year of each row."""
+    freq = _FREQ[span]
+    periods = when.dt.to_period(freq)
+    groups = series.groupby(series.index.to_period(freq))
+    means = groups.mean()
+    if span != "month" and groups.size().max() > 1:  # one value per period is already an average
+        dates = pd.Series(series.index, index=series.index).groupby(series.index.to_period(freq))
+        slack = pd.Timedelta(days=31)
+        partial = (dates.min() - means.index.start_time > slack) | (
+            means.index.end_time - dates.max() > slack
+        )
+        used = sorted(set(partial.index[partial]) & set(periods.dropna()))
+        if used:
+            warnings.warn(
+                f"the {what} covers only part of {', '.join(map(str, used))}, so the average for "
+                "that period is incomplete",
+                UserWarning,
+                stacklevel=4,
+            )
+    return periods.map(means).astype(float)
+
+
 def _out(df: pd.DataFrame, name: str, was_series: bool):
     if was_series:
         return df.set_index("date")[name]
@@ -200,7 +269,7 @@ def _base_value(series: pd.Series, base, what: str) -> float:
 # --------------------------------------------------------------------------- deflate
 
 
-def _cpi_series(cpi, measure: str, period: str) -> pd.Series:
+def _cpi_series(cpi, measure: str) -> pd.Series:
     if cpi is None:
         from naijastats.nbs import inflation
 
@@ -214,12 +283,6 @@ def _cpi_series(cpi, measure: str, period: str) -> pd.Series:
         raise TypeError("cpi must be a DataFrame, a Series with a date index, or None")
     cpi = cpi.dropna().astype(float)
     cpi.index = _as_dates(pd.Series(cpi.index))
-    if period == "year":
-        return (
-            cpi.groupby(cpi.index.year)
-            .mean()
-            .rename(lambda y: pd.Timestamp(year=y, month=1, day=1))
-        )
     cpi.index = _month(pd.Series(cpi.index))
     return cpi.groupby(level=0).last()
 
@@ -231,7 +294,7 @@ def deflate(
     base=None,
     measure: str = "headline",
     cpi=None,
-    period: str = "month",
+    period: str = "auto",
     name: str | None = None,
 ):
     """Turn naira amounts into real terms (constant prices) with the CPI.
@@ -247,15 +310,19 @@ def deflate(
         Date column; default ``"date"``, else ``"month"``, else ``"year"``.
     base : str, optional
         The prices to express everything in: a month (``"2025-06"``) or a year
-        (``"2024"``, the year's average CPI). Default: the latest month (or year) in the CPI.
+        (``"2024"``, the year's average CPI). Default: the latest month in the CPI, or its latest
+        quarter or year when rows are matched by quarter or year.
     measure : str
         NBS CPI measure when ``cpi`` is not given: ``"headline"``, ``"food"``, ``"core"``.
     cpi : DataFrame or Series, optional
         Your own price index instead of NBS's: a Series with a date index, or a table with a
         date/month/year column and an ``index`` or ``value`` column (for example the World
         Bank annual CPI, ``ns.indicator("cpi")``, for years before 2023).
-    period : {"month", "year"}
-        Match each row to its month's CPI, or to its year's average CPI.
+    period : {"auto", "month", "quarter", "year"}
+        Match each row to the CPI of its month, or to the average CPI of its quarter or year.
+        ``"auto"`` uses the year for a ``year`` column and for annual tables from naijastats, the
+        quarter for its quarterly tables (such as ``ns.gdp(frequency="quarterly")``), and
+        otherwise the month. It warns if the dates of another table look annual or quarterly.
     name : str, optional
         Name of the new column. Default ``"<value>_real"``.
 
@@ -264,23 +331,20 @@ def deflate(
     DataFrame (or Series) with the new column. Rows outside the CPI's coverage get a missing
     value and a warning. NBS's CPI (base 2024 = 100) starts in January 2023.
     """
-    if period not in ("month", "year"):
-        raise ValueError('period must be "month" or "year"')
+    if period not in ("auto", "month", "quarter", "year"):
+        raise ValueError('period must be "auto", "month", "quarter" or "year"')
     df, was_series = _frame(data, value)
     dcol = _date_column(df, date)
     name = name or f"{value}_real"
-    index = _cpi_series(cpi, measure, period)
+    index = _cpi_series(cpi, measure)
     when = _as_dates(df[dcol])
-    keys = (
-        when.dt.year.map(lambda y: pd.Timestamp(year=y, month=1, day=1))
-        if period == "year"
-        else _month(when)
-    )
+    span = _span(period, dcol, when, data.attrs, 'period="year" or period="quarter"')
+    span = "month" if span == "day" else span
+    row_cpi = _period_means(index, when, span, "CPI")
     if base is None:
-        base_cpi = float(index.sort_index().iloc[-1])
+        base_cpi = float(index.groupby(index.index.to_period(_FREQ[span])).mean().iloc[-1])
     else:
         base_cpi = _base_value(index, base, "CPI")
-    row_cpi = keys.map(index)
     missing = int(row_cpi.isna().sum() - when.isna().sum())
     if missing:
         warnings.warn(
@@ -320,41 +384,34 @@ def _fx_series(fx, currency: str, rate: str, lo: pd.Timestamp, hi: pd.Timestamp)
     return fx.groupby(level=0).last().sort_index()
 
 
-def _is_monthly(dcol: str, when: pd.Series) -> bool:
-    if dcol in ("month", "year"):
-        return True
-    w = when.dropna()
-    return (
-        bool(len(w))
-        and (w.dt.day == 1).all()
-        and w.drop_duplicates().sort_values().diff().dropna().ge(pd.Timedelta(days=28)).all()
-    )
+_HOW = {
+    "auto": "auto",
+    "daily": "day",
+    "monthly": "month",
+    "quarterly": "quarter",
+    "yearly": "year",
+}
 
 
 def _convert(data, value, date, currency, rate, how, fx, name, multiply: bool, suffix: str):
-    if how not in ("auto", "daily", "monthly"):
-        raise ValueError('how must be "auto", "daily" or "monthly"')
+    if how not in _HOW:
+        raise ValueError(f"how must be one of {', '.join(map(repr, _HOW))}")
     if rate not in ("buying", "central", "selling"):
         raise ValueError('rate must be "buying", "central" or "selling"')
     df, was_series = _frame(data, value)
     dcol = _date_column(df, date)
     name = name or f"{value}_{suffix}"
     when = _as_dates(df[dcol])
-    monthly = _is_monthly(dcol, when) if how == "auto" else how == "monthly"
+    span = _span(_HOW[how], dcol, when, data.attrs, 'how="yearly" or how="quarterly"')
+    if span == "month" and dcol == "year":
+        span = "year"  # a year has no month to average over
     lo, hi = when.min(), when.max()
-    if monthly:
-        hi = (
-            (hi + pd.offsets.MonthEnd(0))
-            if dcol != "year"
-            else pd.Timestamp(year=hi.year, month=12, day=31)
-        )
+    if span != "day" and not pd.isna(hi):
+        lo = lo.to_period(_FREQ[span]).start_time
+        hi = hi.to_period(_FREQ[span]).end_time.normalize()
     rates = _fx_series(fx, currency, rate, lo, hi)
-    if monthly and dcol == "year":
-        by_year = rates.groupby(rates.index.year).mean()
-        row_rate = when.dt.year.map(by_year)
-    elif monthly:
-        by_month = rates.groupby(_month(pd.Series(rates.index, index=rates.index))).mean()
-        row_rate = _month(when).map(by_month)
+    if span != "day":
+        row_rate = _period_means(rates, when, span, "exchange rate series")
     else:  # daily: the latest rate on or before each date (weekends use Friday's rate)
         order = when.sort_values()
         lookup = pd.DataFrame({"_d": order.to_numpy()}, index=order.index).dropna()
@@ -399,10 +456,13 @@ def to_usd(
     currency : str
         Any currency ``ns.exchange_rates()`` knows, e.g. ``"USD"``, ``"GBP"``, ``"EUR"``.
     rate : {"central", "buying", "selling"}
-    how : {"auto", "daily", "monthly"}
+    how : {"auto", "daily", "monthly", "quarterly", "yearly"}
         ``"daily"``: the CBN rate of that day (or the last rate before it, for weekends and
-        holidays). ``"monthly"``: the average rate of that month (of that year, for a year
-        column). ``"auto"`` picks monthly when the dates are months.
+        holidays). ``"monthly"``, ``"quarterly"``, ``"yearly"``: the average rate of that month,
+        quarter or year. ``"auto"`` uses the year for a ``year`` column and for annual tables from
+        naijastats, the quarter for its quarterly tables (such as
+        ``ns.gdp(frequency="quarterly")``), the month when the dates are months, and otherwise
+        the day. It warns if the dates of another table look annual or quarterly.
     fx : DataFrame or Series, optional
         Your own naira-per-currency rates instead of CBN's: a Series with a date index, or a
         table with a date column and a ``rate`` (or ``central``) column.

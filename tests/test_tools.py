@@ -214,3 +214,86 @@ def test_growth_annual_int_years_and_series():
     assert ns.growth(s, kind="mom").iloc[1] == pytest.approx(100.0)
     with pytest.raises(ValueError):
         ns.growth(wb, kind="weekly")
+
+
+# --------------------------------------------------------------------------- annual and quarterly
+
+DAILY = pd.date_range("2023-01-01", "2024-12-31")
+# 500 naira in January 2023, 100 more each quarter
+RATE = pd.Series([500.0 + 100 * ((d.year - 2023) * 4 + d.quarter - 1) for d in DAILY], index=DAILY)
+CPI2 = RATE.resample("MS").mean()
+
+
+def _gdp(dates, frequency=None):
+    df = pd.DataFrame({"date": pd.to_datetime(dates), "value": 1e6})
+    if frequency:
+        df.attrs["frequency"] = frequency
+    return df
+
+
+@pytest.fixture
+def gdp_table(monkeypatch):
+    gdp = importlib.import_module("naijastats.gdp")
+    rows = [("annual", f"{y}-01-01") for y in (2023, 2024)]
+    rows += [("quarterly", d) for d in pd.date_range("2023-01-01", periods=8, freq="QS")]
+    frame = pd.DataFrame(rows, columns=["frequency", "date"]).assign(
+        date=lambda d: pd.to_datetime(d["date"]), prices="nominal", sector="gdp", value=1e6
+    )
+    monkeypatch.setattr(gdp, "_nbs_frame", lambda: frame)
+
+
+def test_gdp_uses_the_average_of_its_year_or_quarter(gdp_table, recwarn):
+    year = RATE.groupby(RATE.index.year).mean()
+    annual = ns.gdp("gdp", prices="nominal")
+    assert ns.to_usd(annual, fx=RATE)["value_usd"].tolist() == pytest.approx(list(1e6 / year))
+    # still known after filtering to one year, and for one column of a wide table
+    one = annual[annual["date"] == "2023-01-01"]
+    assert ns.to_usd(one, fx=RATE)["value_usd"].item() == pytest.approx(1e6 / year[2023])
+    wide = ns.gdp("gdp", prices="nominal", wide=True)["gdp"]
+    assert ns.to_usd(wide, fx=RATE).tolist() == pytest.approx(list(1e6 / year))
+    back = ns.to_naira(ns.to_usd(annual, fx=RATE), value="value_usd", fx=RATE)
+    assert back["value_usd_ngn"].tolist() == pytest.approx([1e6, 1e6])
+
+    quarterly = ns.gdp("gdp", prices="nominal", frequency="quarterly")
+    expected = [1e6 / (500 + 100 * i) for i in range(8)]
+    assert ns.to_usd(quarterly, fx=RATE)["value_usd"].tolist() == pytest.approx(expected)
+    assert not recwarn.list
+
+
+def test_deflate_gdp_and_year_columns(gdp_table):
+    cpi = CPI2.groupby(CPI2.index.year).mean()
+    out = ns.deflate(ns.gdp("gdp", prices="nominal"), cpi=CPI2)
+    assert out["value_real"].tolist() == pytest.approx([1e6 * cpi[2024] / cpi[2023], 1e6])
+    table = pd.DataFrame({"year": [2023, 2024], "value": 1e6})
+    assert ns.deflate(table, cpi=CPI2)["value_real"].tolist() == pytest.approx(
+        out["value_real"].tolist()
+    )
+    q = ns.deflate(ns.gdp("gdp", prices="nominal", frequency="quarterly"), cpi=CPI2, base="2023-01")
+    assert q["value_real"].tolist() == pytest.approx(
+        [1e6 * 500 / (500 + 100 * i) for i in range(8)]
+    )
+
+
+def test_other_tables_that_look_annual_or_quarterly_warn():
+    annual = _gdp(["2023-01-01", "2024-01-01"])
+    with pytest.warns(UserWarning, match="look annual.*yearly"):
+        out = ns.to_usd(annual, fx=RATE)
+    assert out["value_usd"].iloc[0] == pytest.approx(1e6 / 500)  # unchanged unless asked
+    assert ns.to_usd(annual, fx=RATE, how="yearly")["value_usd"].iloc[0] < 1e6 / 600
+    with pytest.warns(UserWarning, match="look quarterly.*period"):
+        ns.deflate(_gdp(["2023-01-01", "2023-04-01", "2023-07-01"]), cpi=CPI2)
+
+
+def test_a_label_that_does_not_fit_the_dates_is_ignored():
+    df = _gdp(["2023-02-01", "2023-03-01"], "annual")
+    assert ns.to_usd(df, fx=RATE)["value_usd"].tolist() == pytest.approx([2000.0, 2000.0])
+
+
+def test_half_covered_year_warns():
+    with pytest.warns(UserWarning, match="covers only part of 2023"):
+        ns.to_usd(_gdp(["2023-01-01"], "annual"), fx=RATE["2023-10":])
+    # one rate a year is already an average
+    yearly = pd.DataFrame({"year": [2023], "rate": [645.0]})
+    assert ns.to_usd(_gdp(["2023-01-01"], "annual"), fx=yearly)["value_usd"].item() == (
+        pytest.approx(1e6 / 645)
+    )

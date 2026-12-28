@@ -21,6 +21,7 @@ from collections.abc import Iterable
 
 import pandas as pd
 
+from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json
 
 MONEY_URL = "https://www.cbn.gov.ng/api/GetAllMoneyAndCreditStats"
@@ -99,10 +100,7 @@ def _pick(series, names: dict[str, str], what: str) -> list[str] | None:
 
 
 def _finish(df: pd.DataFrame, keys: list[str], start, end, wide: bool, column: str) -> pd.DataFrame:
-    if start is not None:
-        df = df[df["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        df = df[df["date"] <= pd.Timestamp(end)]
+    df = between(df, start, end)
     df = df.sort_values(keys).reset_index(drop=True)
     if wide:
         return df.pivot(index="date", columns=column, values="value").sort_index()
@@ -165,7 +163,10 @@ def money_supply(series=None, start=None, end=None, frequency: str = "monthly", 
     df = df[df["frequency"] == frequency].drop(columns="frequency")
     if wanted is not None:
         df = df[df["series"].isin(wanted)]
-    return _finish(df, ["series", "date"], start, end, wide, "series")
+    df = _finish(df, ["series", "date"], start, end, wide, "series")
+    if frequency == "annual":
+        df.attrs["frequency"] = "annual"  # read by to_usd() and deflate()
+    return df
 
 
 # --------------------------------------------------------------------------- interest rates
@@ -286,5 +287,9 @@ def interbank_rates(rate=None, start=None, end=None, wide: bool = False):
     if rate is not None:
         wanted = [rate] if isinstance(rate, str) else list(rate)
         wanted = [_rate_name(r) for r in wanted]
+        known = sorted({_rate_name(r) for r in raw["ratetype"].dropna()})
+        unknown = sorted(set(wanted) - set(known))
+        if unknown:
+            raise ValueError(f"Unknown rate {unknown}. Choose from: {', '.join(known)}")
         df = df[df["rate"].isin(wanted)]
     return _finish(df[cols], ["rate", "date"], start, end, wide, "rate")

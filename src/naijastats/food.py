@@ -25,6 +25,7 @@ import zipfile
 import pandas as pd
 
 from naijastats import _mirror, nbs
+from naijastats._dates import bounds
 from naijastats._http import NaijaDataError, get_text
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/162/related-materials"
@@ -116,7 +117,7 @@ def food_releases() -> pd.DataFrame:
         ``months, title, extension, filename, url, resource_id``, newest first. ``months``
         is the list of months a release covers (one release covers August and September 2025).
     """
-    html = get_text(CATALOG_URL)
+    html = get_text(CATALOG_URL, check=nbs._check_catalog)
     rows = []
     for m in nbs._BLOCK_RE.finditer(html):
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group("title"))).strip()
@@ -289,8 +290,9 @@ def _live_food(level: str, start, end, keys: list[str]) -> pd.DataFrame:
     """Download and parse the Food Price Watch releases covering the requested months."""
     releases = food_releases()
 
-    lo = pd.Timestamp(start) if start else pd.Timestamp.min
-    hi = pd.Timestamp(end) if end else pd.Timestamp.max
+    lo, hi = bounds(start, end)
+    lo = pd.Timestamp.min if lo is None else lo
+    hi = pd.Timestamp.max if hi is None else hi
 
     def wanted(months):
         # releases whose month can't be read from the title are opened to check

@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+- **Corrected: annual and quarterly amounts in dollars and real terms.** `ns.to_usd()`,
+  `ns.to_naira()` and `ns.deflate()` used the rate or CPI of the first month for tables from
+  `ns.gdp()`. They now use the average of the whole year or quarter. GDP in dollars was 42% too high
+  for 2023 and 57% too high for 2024, so **please redo any such figures made with 0.11 to 0.13**.
+  For your own tables, use `how="yearly"` or `"quarterly"`, or `period="year"` or `"quarter"`; you
+  get a warning if the dates look annual or quarterly. `deflate()` now also uses the year's average
+  for a `year` column.
+- **Corrected: `end="2024-12"` now includes all of December**, and `2024` or `"2024"` means the whole
+  year, in every function that takes dates. Daily data used to stop on the first day.
+- **The disk cache no longer saves a maintenance page or a damaged file.** If a source sends one,
+  your saved copy is used, with a warning.
+- **Unknown names raise an error** instead of returning an empty table: currencies in
+  `ns.exchange_rates()`, rates in `ns.interbank_rates()`, states and items in `ns.faac()`.
+  `ns.faac("FCT")` and other common spellings now work.
+- The NBS backup warning says whether NBS was down or its page or file could not be read.
+- `ns.food_prices()` keeps the months that have prices when another month's table is empty. Thanks to
+  @AndreLBGit.
+
 ## 0.13.0 (2026-12-24)
 - **Jobs, poverty and population for every state.** `ns.jobs()` (unemployment, underemployment,
   informal work: quarterly for Nigeria, and every state in 2023 by sex), `ns.poverty()` (NBS's

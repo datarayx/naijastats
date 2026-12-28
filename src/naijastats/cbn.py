@@ -21,6 +21,7 @@ from functools import lru_cache
 
 import pandas as pd
 
+from naijastats._dates import between, bounds
 from naijastats._http import NaijaDataError, get_json
 
 CBN_RATES_URL = "https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH"
@@ -151,19 +152,22 @@ def exchange_rates(
 
     df = _to_frame(get_json(CBN_RATES_URL))
     window_start = df["date"].min() if not df.empty else pd.Timestamp.max
-    if (start is not None and pd.Timestamp(start) < window_start) or (
-        end is not None and pd.Timestamp(end) < window_start
-    ):
+    lo, hi = bounds(start, end)
+    if (lo is not None and lo < window_start) or (hi is not None and hi < window_start):
         df = _archive()
 
     if currency is not None:
         wanted = [currency] if isinstance(currency, str) else list(currency)
         wanted = [_normalise_currency(c) for c in wanted]
+        known = set(df["currency"])
+        unknown = sorted(set(wanted) - known - set(CURRENCY_ALIASES.values()))
+        if unknown and known:
+            raise ValueError(
+                f"Unknown currency {unknown}. Choose from: {', '.join(sorted(known))}. "
+                "For a currency CBN no longer publishes, give a start date."
+            )
         df = df[df["currency"].isin(wanted)]
-    if start is not None:
-        df = df[df["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        df = df[df["date"] <= pd.Timestamp(end)]
+    df = between(df, start, end)
     df = df.reset_index(drop=True)
 
     if wide:
@@ -231,10 +235,7 @@ def nfem_rates(start: str | None = None, end: str | None = None) -> pd.DataFrame
     unreported = out["total_turnover_usd"].isna()
     out.loc[unreported, "total_deals"] = float("nan")
     out = out.dropna(subset=["date"]).drop_duplicates("date", keep="last")
-    if start is not None:
-        out = out[out["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        out = out[out["date"] <= pd.Timestamp(end)]
+    out = between(out, start, end)
     return out.sort_values("date").reset_index(drop=True)
 
 
@@ -296,10 +297,7 @@ def reserves(
     med = out["gross"].rolling(_SPIKE_WINDOW, center=True, min_periods=3).median()
     ratio = out["gross"] / med
     out["suspect"] = ((ratio > SPIKE_FACTOR) | (ratio < 1 / SPIKE_FACTOR)).fillna(False)
-    if start is not None:
-        out = out[out["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        out = out[out["date"] <= pd.Timestamp(end)]
+    out = between(out, start, end)
     if frequency == "monthly":
         ok = out[~out["suspect"]]
         out = (

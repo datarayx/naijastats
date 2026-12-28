@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import os
 import time
 import warnings
+import zipfile
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +25,10 @@ DEFAULT_TIMEOUT = 30
 
 class NaijaDataError(RuntimeError):
     """Raised when a data source cannot be reached or returns something unexpected."""
+
+
+class SourceUnreachableError(NaijaDataError):
+    """The source did not answer: no connection, a timeout or a server error."""
 
 
 _session: requests.Session | None = None
@@ -49,7 +55,10 @@ def _get(url: str, params: dict[str, Any] | None = None, timeout: int = DEFAULT_
         resp = session().get(url, params=params, timeout=timeout)
         resp.raise_for_status()
     except requests.RequestException as exc:
-        raise NaijaDataError(f"Could not fetch {url}: {exc}") from exc
+        # 404 or 410: the site is up, but this address has gone
+        gone = getattr(exc.response, "status_code", None) in (404, 410)
+        error = NaijaDataError if gone else SourceUnreachableError
+        raise error(f"Could not fetch {url}: {exc}") from exc
     return resp
 
 
@@ -92,19 +101,28 @@ def _fetch(
                 pass  # a damaged cache file: fetch again
     try:
         content = _get(url, params=params, timeout=timeout).content
+        result = parse(content)  # only cache what parses
     except NaijaDataError as exc:
         if body.exists():
+            try:
+                saved = parse(body.read_bytes())
+            except NaijaDataError:
+                raise exc from None  # the saved copy is damaged too
             fetched = datetime.fromtimestamp(body.stat().st_mtime, tz=timezone.utc).strftime(
                 "%Y-%m-%d %H:%M UTC"
             )
             warnings.warn(
-                f"Could not reach {url} ({exc.__cause__ or exc}); using the cached copy from {fetched}.",
+                (
+                    f"Could not reach {url} ({exc.__cause__ or exc})"
+                    if isinstance(exc, SourceUnreachableError)
+                    else f"{url} did not return the expected data ({exc})"
+                )
+                + f"; using the cached copy from {fetched}.",
                 StaleCacheWarning,
                 stacklevel=4,
             )
-            return parse(body.read_bytes())
+            return saved
         raise
-    result = parse(content)  # only cache what parses
     folder.mkdir(parents=True, exist_ok=True)
     tmp = body.with_suffix(".tmp")
     tmp.write_bytes(content)
@@ -142,9 +160,39 @@ def get_json(url: str, params: dict[str, Any] | None = None, timeout: int = DEFA
     return _fetch(url, params, timeout, _parse_json(url))
 
 
-def get_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
-    return _fetch(url, None, timeout, _parse_text)
+def _reject_web_page(text: str) -> None:
+    if text.lstrip("\ufeff \t\r\n").startswith("<"):
+        raise NaijaDataError("a web page came back instead of data")
+
+
+def get_text(
+    url: str,
+    timeout: int = DEFAULT_TIMEOUT,
+    check: Callable[[str], None] = _reject_web_page,
+) -> str:
+    """Download text. ``check`` raises NaijaDataError for content that must not be cached; the
+    default refuses web pages, so a caller that wants a page passes its own."""
+
+    def parse(content: bytes) -> str:
+        text = _parse_text(content)
+        try:
+            check(text)
+        except NaijaDataError as exc:
+            raise NaijaDataError(f"Unexpected response from {url}: {exc}") from exc
+        return text
+
+    return _fetch(url, None, timeout, parse)
 
 
 def get_bytes(url: str, timeout: int = 120) -> bytes:
-    return _fetch(url, None, timeout, bytes)
+    """Download a ZIP, Excel or gzip file. Anything else, such as a maintenance page or a
+    half-finished ZIP, raises NaijaDataError and is not cached."""
+
+    def parse(content: bytes) -> bytes:
+        if content.startswith((b"\xd0\xcf\x11\xe0", b"\x1f\x8b")) or zipfile.is_zipfile(
+            io.BytesIO(content)
+        ):
+            return content
+        raise NaijaDataError(f"{url} did not return a complete ZIP, Excel or gzip file")
+
+    return _fetch(url, None, timeout, parse)

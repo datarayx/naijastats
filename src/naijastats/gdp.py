@@ -19,6 +19,7 @@ import re
 import pandas as pd
 
 from naijastats import _mirror, nbs
+from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json, get_text
 
 URLS = {
@@ -307,7 +308,7 @@ def _nbs_gdp_sheet(excel: bytes, name: str) -> pd.DataFrame:
 
 def nbs_gdp_releases() -> pd.DataFrame:
     """NBS GDP releases on the 2019 base that include Excel tables, newest first."""
-    html = get_text(NBS_GDP_URL)
+    html = get_text(NBS_GDP_URL, check=nbs._check_catalog)
     rows = []
     for m in nbs._BLOCK_RE.finditer(html):
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group("title"))).strip()
@@ -506,18 +507,13 @@ def gdp(
     df = df.assign(parent=df["sector"].map(HIERARCHY))
     if wanted is not None:
         df = df[df["sector"].isin(wanted)]
-    if start is not None:
-        df = df[df["date"] >= pd.Timestamp(str(start))]
-    if end is not None:
-        e = pd.Timestamp(str(end))
-        if re.fullmatch(r"\d{4}", str(end)):
-            e = pd.Timestamp(year=int(end), month=12, day=31)
-        df = df[df["date"] <= e]
+    df = between(df, start, end)
     order = {s: i for i, s in enumerate(HIERARCHY)}
     df = df.assign(_o=df["sector"].map(order)).sort_values(["_o", "date"]).drop(columns="_o")
     df = df[cols].reset_index(drop=True)
     if wide:
-        return df.pivot(index="date", columns="sector", values="value")[
+        df = df.pivot(index="date", columns="sector", values="value")[
             [s for s in HIERARCHY if s in set(df["sector"])]
         ].sort_index()
+    df.attrs["frequency"] = frequency  # read by to_usd() and deflate()
     return df

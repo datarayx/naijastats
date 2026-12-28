@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json
 
 MONTHLY_URL = "https://www.cbn.gov.ng/api/GetAllCrudeOilPrices"
@@ -112,8 +113,5 @@ def crude_oil(start=None, end=None, frequency: str = "monthly") -> pd.DataFrame:
             ((ratio > SPIKE_FACTOR) | (ratio < 1 / SPIKE_FACTOR)).fillna(False).astype(bool)
         )
 
-    if start is not None:
-        df = df[df["date"] >= pd.Timestamp(start)]
-    if end is not None:
-        df = df[df["date"] <= pd.Timestamp(end)]
+    df = between(df, start, end)
     return df[cols].sort_values("date").reset_index(drop=True)

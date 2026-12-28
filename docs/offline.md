@@ -18,7 +18,8 @@ ns.inflation()  # instant: read from your disk
   **24 hours** old; after that, naijastats fetches a fresh copy.
 - If a source **cannot be reached**, naijastats uses the last copy it saved and tells you with a
   `StaleCacheWarning`, including when that copy was downloaded. Your notebook keeps working.
-- Only responses that read correctly are saved, so a maintenance page never replaces good data.
+- Only responses that read correctly are saved, so a maintenance page never replaces good data. If
+  a source sends one, naijastats uses your saved copy and warns you.
 
 ## Options
 
@@ -57,14 +58,17 @@ The NBS website is sometimes slow or offline for a day or two. To keep your code
 naijastats keeps a **backup of the NBS tables** it reads (national and state inflation, food
 prices, and GDP on the 2019 base), refreshed every night from NBS by an automated job on GitHub.
 
-If NBS cannot be reached and you have no cached copy, `ns.inflation()`, `ns.state_inflation()`,
+If NBS cannot be reached, or its files cannot be read, and you have no cached copy, `ns.inflation()`, `ns.state_inflation()`,
 `ns.food_prices()` and `ns.gdp()` load the backup instead and warn you:
 
 ```text
-MirrorDataWarning: NBS could not be reached (NaijaDataError), so naijastats used its backup of
+MirrorDataWarning: NBS could not be reached, so naijastats used its backup of
 the NBS figures, taken 2026-12-21 20:01 UTC (latest period: 2026-11). The numbers are as NBS
 published them; anything released since is missing.
 ```
+
+If NBS answers but its page or file is not what naijastats expected, the warning says that instead.
+Either the site is under maintenance or NBS has changed its layout. If it continues, update naijastats.
 
 - The figures are exactly those NBS published: the backup stores naijastats' own parsed tables,
   nothing is estimated or filled in.
