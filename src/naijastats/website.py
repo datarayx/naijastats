@@ -16,6 +16,7 @@ import pandas as pd
 
 from naijastats._deprecated import warn_renamed
 from naijastats._http import NaijaDataError, get_text
+from naijastats._provenance import describe, with_source
 
 __all__ = ["catalog", "load", "load_table"]
 
@@ -70,6 +71,7 @@ def catalog() -> pd.DataFrame:
     return df
 
 
+@with_source("load_table", terms="Cite the publisher of the table as the source")
 def load_table(name: str) -> pd.DataFrame:
     """One table from the NaijaStats website.
 
@@ -105,13 +107,13 @@ def load_table(name: str) -> pd.DataFrame:
         if c in df:
             df[c] = pd.to_datetime(df[c])
     spec = specs[key]
-    df.attrs = {
-        "name": key,
-        "title": spec["title"],
-        "publisher": spec["source"],
-        "source_url": spec["source_url"],
-        "frequency": spec.get("frequency"),
-    }
+    describe(
+        name=key,
+        title=spec["title"],
+        publisher=spec["source"],
+        source_url=spec["source_url"],
+        frequency=spec.get("frequency"),
+    )
     return df
 
 

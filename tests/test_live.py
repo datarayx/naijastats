@@ -276,3 +276,10 @@ def test_website_tables_live():
         assert df.attrs["publisher"] and df.attrs["source_url"].startswith("http"), name
     assert ns.load_table("faac_lgc_2019")["date"].min() == pd.Timestamp("2019-07-01")
     assert ns.load_table("fuel_prices")["product"].isin(["Petrol", "Cooking gas"]).all()
+
+
+def test_source_details_live():
+    today = pd.Timestamp.now("UTC").strftime("%Y-%m-%d")
+    for df in (ns.inflation(), ns.gdp(), ns.faac(), ns.food_prices(), ns.reserves()):
+        assert df.attrs["publisher"] and df.attrs["retrieved"] <= today
+    assert "CPI" in ns.inflation().attrs["release"]

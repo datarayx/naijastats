@@ -29,6 +29,8 @@ ruff check src tests
    (or add a similar helper for CSV/Excel) so timeouts, retries and errors stay consistent.
 2. Return a **tidy** DataFrame: one row per observation, lowercase snake_case column names,
    real `datetime`/numeric dtypes, and a clear unit in the column name or docstring.
+   Add the source to `SOURCES` in `sources.py` and put `@with_source("your_function")` on the function,
+   which fills in `df.attrs`. Then add the function to `TABLES` in `tests/test_provenance.py`.
 3. Write offline tests with a small saved sample of the real response (see `tests/conftest.py`),
    plus one `@pytest.mark.live` smoke test.
 4. Export the public function in `__init__.py`, document it in the README table, and add a

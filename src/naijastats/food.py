@@ -27,6 +27,7 @@ import pandas as pd
 from naijastats import _mirror, nbs
 from naijastats._dates import bounds
 from naijastats._http import NaijaDataError, get_text
+from naijastats._provenance import used_release, with_source
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/162/related-materials"
 
@@ -108,6 +109,7 @@ def _months_from_title(title: str, filename: str) -> list[pd.Timestamp]:
     return []
 
 
+@with_source("food_prices", title="NBS Selected Food Price Watch releases")
 def food_releases() -> pd.DataFrame:
     """List NBS Selected Food Price Watch releases that include Excel tables.
 
@@ -329,13 +331,15 @@ def _live_food(level: str, start, end, keys: list[str]) -> pd.DataFrame:
     if not df.empty or missing:
         df = nbs._filter_months(df, None, start, end, cause)
     for month in sorted(missing.keys() - set(df["date"])):
-        warnings.warn(str(missing[month]), stacklevel=3)
+        warnings.warn(str(missing[month]), stacklevel=4)
     # if a month appears in more than one release, keep the newest release's figures
-    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
+    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys)
+    titles = releases.set_index("resource_id")["title"]
+    used_release(*titles[df["_rid"].unique()])
+    return df.drop(columns="_rid")
 
-    return df
 
-
+@with_source("food_prices")
 def food_prices(item=None, start=None, end=None, level: str = "national") -> pd.DataFrame:
     """Average food prices from the NBS Selected Food Price Watch.
 
@@ -377,6 +381,7 @@ def food_prices(item=None, start=None, end=None, level: str = "national") -> pd.
     return df.sort_values(keys).reset_index(drop=True)
 
 
+@with_source("food_prices")
 def food_items() -> pd.DataFrame:
     """Food items in the latest NBS Food Price Watch, with their latest national price."""
     df = food_prices()

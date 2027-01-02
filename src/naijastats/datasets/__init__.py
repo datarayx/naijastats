@@ -21,9 +21,21 @@ from importlib import resources
 
 import pandas as pd
 
+from naijastats.sources import SOURCES
+
 __all__ = ["describe", "info", "list_datasets", "load"]
 
 _DATA = resources.files("naijastats.datasets") / "data"
+
+# The functions each dataset was built with (scripts/build_datasets.py)
+_BUILT_FROM = {
+    "child_mortality_panel": ["unicef"],
+    "food_prices": ["food_prices"],
+    "inflation_monthly": ["inflation"],
+    "macro_monthly": ["exchange_rates", "interest_rates", "money_supply", "crude_oil"],
+    "peers_annual": ["world_bank"],
+    "states": ["dhs", "unicef", "state_inflation"],
+}
 
 
 def _names() -> list[str]:
@@ -79,12 +91,25 @@ def load(name: str) -> pd.DataFrame:
     -------
     pandas.DataFrame
         ``date`` columns are parsed as datetimes. See :func:`describe` for the definitions.
+        ``df.attrs`` holds the publishers, their addresses and the day the snapshot was taken.
     """
     _check(name)
     with (_DATA / f"{name}.csv").open("r", encoding="utf-8") as f:
         df = pd.read_csv(f)
     if "date" in df.columns:
         df["date"] = pd.to_datetime(df["date"])
+    used = [SOURCES[f] for f in _BUILT_FROM[name]]
+
+    def joined(key: str) -> str:
+        return "; ".join(dict.fromkeys(s[key] for s in used))
+
+    df.attrs = {
+        "title": info(name)["title"],
+        "publisher": joined("publisher"),
+        "source_url": joined("url"),
+        "terms": joined("terms"),
+        "retrieved": info(name)["snapshot"],
+    }
     return df
 
 

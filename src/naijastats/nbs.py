@@ -19,13 +19,13 @@ import calendar
 import io
 import re
 import zipfile
-from functools import lru_cache
 
 import pandas as pd
 
 from naijastats import _mirror
 from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_bytes, get_text
+from naijastats._provenance import remembered, used_release, with_source
 
 CATALOG_URL = "https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials"
 
@@ -90,6 +90,7 @@ def _parse_releases(html: str) -> pd.DataFrame:
     return df.sort_values(["month", "resource_id"], ascending=[False, False]).reset_index(drop=True)
 
 
+@with_source("inflation", title="NBS consumer price index releases")
 def cpi_releases(with_tables_only: bool = True) -> pd.DataFrame:
     """List NBS monthly CPI releases available on the NBS Microdata Catalog.
 
@@ -118,7 +119,7 @@ def cpi_releases(with_tables_only: bool = True) -> pd.DataFrame:
 # --------------------------------------------------------------------------- download + read
 
 
-@lru_cache(maxsize=32)
+@remembered(maxsize=32)
 def _download(url: str) -> bytes:
     return get_bytes(url)
 
@@ -353,6 +354,7 @@ def _release_for(month, releases: pd.DataFrame) -> pd.Series:
 
 
 def _load(release: pd.Series, sheet_pattern: str) -> pd.DataFrame:
+    used_release(release["title"])
     excel, name = _excel_from_release(_download(release["url"]), release["filename"])
     return _read_sheet(excel, name, sheet_pattern)
 
@@ -383,6 +385,7 @@ def _filter_months(df: pd.DataFrame, month, start, end, cause: Exception) -> pd.
     return out
 
 
+@with_source("inflation")
 def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
     """National CPI and inflation from the latest NBS release (base 2024 = 100).
 
@@ -410,6 +413,7 @@ def inflation(measure=None, start=None, end=None) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+@with_source("state_inflation")
 def state_inflation(month=None, start=None, end=None, measure=None) -> pd.DataFrame:
     """CPI and inflation by state (36 states + FCT) from NBS Table 5.
 

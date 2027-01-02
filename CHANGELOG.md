@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- **Every table now names its source.** `df.attrs` holds the title, publisher, web address, terms and the
+  day of download (`retrieved`), with the NBS release the figures come from (`release`) and, if the nightly
+  NBS backup was used, when it was taken (`backup`). Before, only `ns.load_table()`, `ns.jobs()`,
+  `ns.poverty()` and `ns.population()` gave any of this. Columns and figures have not changed.
+- Tested on Python 3.14, Windows and Mac, and with the oldest supported libraries. The same tests now
+  run before each release is published to PyPI.
+
 ## 0.14.0 (2026-12-28)
 Clearer names, ahead of 1.0. **Old function and option names keep working until 2.0**, with a warning
 that gives the new name. **Renamed columns change now**, so code that reads them by name needs an edit.

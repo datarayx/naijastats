@@ -57,12 +57,13 @@ spreadsheets: slow, error-prone, and impossible to trace back to the publisher. 
 the reproducible alternative:
 
 - **Every dataset has a source.** Publisher, URL, licence and retrieval method are recorded in code
-  (`ns.sources()`) and on the [Sources page](https://datarayx.github.io/naijastats/sources/).
+  (`ns.sources()`) and on the [Sources page](https://datarayx.github.io/naijastats/sources/). Each table
+  carries its own: `df.attrs` names the publisher, web address, release and day of download.
 - **Nothing is guessed.** Values come straight from the publisher. Anything not yet supported is marked
   *planned* rather than approximated.
 - **Analysis-ready.** Long, tidy tables with real dates and numbers, ready for pandas or
   export to Excel, Stata and R.
-- **Tested in CI** on Python 3.10–3.13, plus daily live checks against the real CBN, NBS and World Bank sources.
+- **Tested in CI** on Python 3.10–3.14, Linux, Windows and Mac, plus daily live checks against the real CBN, NBS and World Bank sources.
 
 ## Don't code? Use the explorer
 

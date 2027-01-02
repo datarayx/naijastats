@@ -24,6 +24,7 @@ import pandas as pd
 from naijastats import _mirror, nbs
 from naijastats._dates import bounds
 from naijastats._http import NaijaDataError, get_text
+from naijastats._provenance import used_release, with_source
 from naijastats.states import states as _states
 from naijastats.tools import state_name
 
@@ -294,6 +295,7 @@ def _parse_lgcs(raw: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- releases
 
 
+@with_source("faac", title="FAAC disbursement files published by NBS")
 def faac_releases() -> pd.DataFrame:
     """List the FAAC disbursement files NBS publishes with Excel tables.
 
@@ -355,6 +357,7 @@ def _load_release(release: pd.Series, level: str) -> pd.DataFrame:
 # --------------------------------------------------------------------------- public
 
 
+@with_source("faac")
 def faac(
     state=None,
     level: str = "state",
@@ -411,9 +414,11 @@ def faac(
     lo, hi = bounds(start, end)
     lo = pd.Timestamp.min if lo is None else lo
     hi = pd.Timestamp.max if hi is None else hi
+    titles = {}  # release number -> title
     try:
         parts = []
         for _, rel in faac_releases().iterrows():
+            titles[rel["resource_id"]] = rel["title"]
             part = _load_release(rel, level)
             parts.append(part)
             if latest_only or part["date"].max() < lo:
@@ -421,12 +426,15 @@ def faac(
         df = pd.concat(parts, ignore_index=True)
     except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
         df = _mirror.load(f"faac_{level}", exc).assign(_rid=0)
+        titles = {}
     keys = [c for c in COLUMNS[level] if c not in ("label", "value")]
-    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys).drop(columns="_rid")
+    df = df.sort_values("_rid", ascending=False).drop_duplicates(keys)
     if latest_only:
         df = df[df["date"] == df["date"].max()]
     else:
         df = df[(df["date"] >= lo) & (df["date"] <= hi)]
+    used_release(*(titles[r] for r in df["_rid"].unique() if r in titles))
+    df = df.drop(columns="_rid")
     if state is not None:
         wanted = [state] if isinstance(state, str) else list(state)
         wanted = [state_name(w) for w in wanted]

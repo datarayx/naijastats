@@ -19,6 +19,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from naijastats import _provenance
+
 USER_AGENT = "naijastats (+https://pypi.org/project/naijastats/)"
 DEFAULT_TIMEOUT = 30
 
@@ -88,7 +90,9 @@ def _fetch(
     """Download and parse, using the disk cache when it is switched on."""
     folder: Path | None = _cache["dir"]
     if folder is None:
-        return parse(_get(url, params=params, timeout=timeout).content)
+        result = parse(_get(url, params=params, timeout=timeout).content)
+        _provenance.downloaded()
+        return result
 
     key = _cache_key(url, params)
     body, meta = folder / f"{key}.bin", folder / f"{key}.json"
@@ -96,7 +100,9 @@ def _fetch(
         age_hours = (time.time() - body.stat().st_mtime) / 3600
         if age_hours < _cache["max_age_hours"]:
             try:
-                return parse(body.read_bytes())
+                result = parse(body.read_bytes())
+                _provenance.downloaded(body.stat().st_mtime)
+                return result
             except NaijaDataError:
                 pass  # a damaged cache file: fetch again
     try:
@@ -119,8 +125,9 @@ def _fetch(
                 )
                 + f"; using the cached copy from {fetched}.",
                 StaleCacheWarning,
-                stacklevel=4,
+                stacklevel=5,
             )
+            _provenance.downloaded(body.stat().st_mtime)
             return saved
         raise
     folder.mkdir(parents=True, exist_ok=True)
@@ -136,6 +143,7 @@ def _fetch(
             }
         )
     )
+    _provenance.downloaded()
     return result
 
 

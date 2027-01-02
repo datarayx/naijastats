@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from naijastats._provenance import with_source
+
 # (state, capital, zone, iso_code)
 _STATES = [
     ("Abia", "Umuahia", "South East", "NG-AB"),
@@ -49,6 +51,7 @@ _STATES = [
 ZONES = ["North Central", "North East", "North West", "South East", "South South", "South West"]
 
 
+@with_source("states")
 def states(zone: str | None = None) -> pd.DataFrame:
     """The 36 states and FCT. Optionally filter to one geopolitical zone."""
     df = pd.DataFrame(_STATES, columns=["state", "capital", "zone", "iso_code"])
@@ -61,6 +64,7 @@ def states(zone: str | None = None) -> pd.DataFrame:
     return df
 
 
+@with_source("states")
 def zones() -> pd.DataFrame:
     """The six geopolitical zones with the number of states in each (FCT counted in North Central)."""
     return (

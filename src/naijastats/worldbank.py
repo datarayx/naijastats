@@ -10,6 +10,7 @@ import pandas as pd
 
 from naijastats._deprecated import renamed_options, warn_renamed
 from naijastats._http import NaijaDataError, get_json
+from naijastats._provenance import with_source
 
 WB_URL = "https://api.worldbank.org/v2/country/{country}/indicator/{code}"
 
@@ -71,6 +72,7 @@ def _resolve(name: str) -> str:
 
 
 @renamed_options({"name": "indicator"})
+@with_source("world_bank")
 def world_bank(
     indicator: str,
     start: int | None = None,
