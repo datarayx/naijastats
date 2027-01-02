@@ -10,7 +10,9 @@ The numbers belong to their publishers. In your references, cite the **original 
 - The DHS Program (2026). *The DHS Program Indicator Data API*. ICF. Originally funded by USAID. Available from api.dhsprogram.com. **Required** if you use `ns.dhs()`.
 - UNICEF (2026). *UNICEF Data Warehouse*. United Nations Children's Fund, data.unicef.org. CC BY 3.0 IGO. If you use `ns.unicef()`, also cite the original source in its `source` column.
 
-Run `ns.sources()` to get the publisher and URL of every dataset you used.
+Each table has these details in `df.attrs`: the publisher, web address, release and the day it was
+downloaded (see [Getting started](getting-started.md#check-where-the-data-come-from)).
+`ns.sources()` lists every dataset.
 
 ## Then cite the tool
 

@@ -15,6 +15,7 @@ from importlib import resources
 import pandas as pd
 
 from naijastats._deprecated import renamed_options
+from naijastats._provenance import describe, used_release, with_source
 from naijastats.states import states as _states
 from naijastats.tools import state_name
 
@@ -62,16 +63,14 @@ def _finish(df: pd.DataFrame, name: str, state, sex: str = "total") -> pd.DataFr
             raise ValueError(f"sex must be one of {', '.join(_SEX)}")
         if sex != "all":
             df = df[df["sex"] == sex]
-    df = df.reset_index(drop=True)
-    df.attrs = {
-        "title": _SOURCE[name][0],
-        "publisher": "National Bureau of Statistics (NBS)",
-        "source_url": _SOURCE[name][1],
-    }
-    return df
+    report, url = _SOURCE[name]
+    describe(title=report, source_url=url)
+    used_release(report)
+    return df.reset_index(drop=True)
 
 
 @renamed_options(values=_OLD_SEX)
+@with_source("jobs")
 def jobs(level: str = "national", state=None, sex: str = "total") -> pd.DataFrame:
     """Unemployment and other job figures from the Nigeria Labour Force Survey. Works offline.
 
@@ -115,6 +114,7 @@ def jobs(level: str = "national", state=None, sex: str = "total") -> pd.DataFram
     return _finish(df, "jobs_quarterly", None)
 
 
+@with_source("poverty")
 def poverty(state=None) -> pd.DataFrame:
     """People in each state who lack several basics at once, 2022. Works offline.
 
@@ -144,6 +144,7 @@ def poverty(state=None) -> pd.DataFrame:
 
 
 @renamed_options(values=_OLD_SEX)
+@with_source("population")
 def population(state=None, sex: str = "total") -> pd.DataFrame:
     """Projected population of each state in 2023. Works offline.
 

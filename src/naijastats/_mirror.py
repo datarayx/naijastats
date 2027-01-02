@@ -24,6 +24,7 @@ import warnings
 
 import pandas as pd
 
+from naijastats import _provenance
 from naijastats._http import (
     NaijaDataError,
     SourceUnreachableError,
@@ -79,6 +80,7 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
         raise ValueError(f"No backup table {name!r}")
     if not enabled():
         raise cause
+    _provenance.start_again()
     try:
         info = _manifest().get(name, {})
         if name in GZIP:
@@ -96,6 +98,7 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
     if df.empty:
         raise cause
     taken = info.get("built", "an unknown date")
+    _provenance.describe(backup=taken)
     latest = info.get("latest")
     if isinstance(cause, SourceUnreachableError):
         reason, advice = "NBS could not be reached", ""
@@ -113,6 +116,6 @@ def load(name: str, cause: Exception) -> pd.DataFrame:
         + advice
         + "Set NAIJASTATS_MIRROR=0 to turn this off.",
         MirrorDataWarning,
-        stacklevel=3,
+        stacklevel=4,
     )
     return df.rename(columns=RENAMED.get(name, {}))

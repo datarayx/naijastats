@@ -18,6 +18,7 @@ from __future__ import annotations
 import pandas as pd
 
 from naijastats._http import NaijaDataError, get_json
+from naijastats._provenance import with_source
 
 API = "https://api.dhsprogram.com/rest/dhs"
 CITATION = (
@@ -116,6 +117,7 @@ def _area(label: str) -> tuple[str, str]:
     return "region", s  # e.g. the 1990 survey's four old regions ("Northeast - 1990")
 
 
+@with_source("dhs")
 def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -> pd.DataFrame:
     """Headline indicators from Nigeria's Demographic and Health Surveys.
 
@@ -207,6 +209,7 @@ def dhs(indicator, level: str = "national", survey=None, start=None, end=None) -
     )
 
 
+@with_source("dhs", title="DHS indicators available for Nigeria")
 def dhs_indicators(search: str | None = None, all_indicators: bool = False) -> pd.DataFrame:
     """List DHS indicators available for Nigeria.
 

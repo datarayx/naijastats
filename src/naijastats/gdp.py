@@ -21,10 +21,24 @@ import pandas as pd
 from naijastats import _mirror, nbs
 from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json, get_text
+from naijastats._provenance import describe, used_release, with_source
 
 URLS = {
     "real": "https://www.cbn.gov.ng/api/GetAllRealGDP",
     "nominal": "https://www.cbn.gov.ng/api/GetAllNominalGDP",
+}
+
+# The two series have different publishers
+_NBS_SOURCE = {
+    "publisher": "National Bureau of Statistics (NBS)",
+    "terms": "Public NBS publications; cite NBS",
+}
+_CBN_SOURCE = {
+    "publisher": "Central Bank of Nigeria (CBN)",
+    # both pages, so that real and nominal tables have equal details and can be joined
+    "source_url": "https://www.cbn.gov.ng/rates/RealGDP.html; "
+    "https://www.cbn.gov.ng/rates/NominalGDP.html",
+    "terms": "Public information published by CBN; cite CBN as the source",
 }
 
 # Totals: CBN's field names say "current" for both feeds; for real GDP they are constant prices.
@@ -306,6 +320,7 @@ def _nbs_gdp_sheet(excel: bytes, name: str) -> pd.DataFrame:
     raise NaijaDataError(f"No GDP table found in {name}")
 
 
+@with_source("gdp", title="NBS GDP releases on the 2019 base", **_NBS_SOURCE)
 def gdp_releases() -> pd.DataFrame:
     """NBS GDP releases on the 2019 base that include Excel tables, newest first."""
     html = get_text(NBS_GDP_URL, check=nbs._check_catalog)
@@ -369,6 +384,8 @@ def _nbs_frame() -> pd.DataFrame:
     df = df.sort_values("_rid", ascending=False).drop_duplicates(
         ["date", "frequency", "prices", "sector"], keep="first"
     )
+    titles = releases.set_index("resource_id")["title"]
+    used_release(*titles[df["_rid"].unique()])
     return _add_groups(df.drop(columns="_rid"))
 
 
@@ -440,6 +457,7 @@ def _cbn_frame(prices: str, frequency: str) -> pd.DataFrame:
 # --------------------------------------------------------------------------- public API
 
 
+@with_source("gdp")
 def gdp(
     sector=None,
     prices: str = "real",
@@ -493,12 +511,14 @@ def gdp(
 
     cols = ["date", "sector", "parent", "value"]
     if base == "2010":
+        describe(**_CBN_SOURCE)
         df = _cbn_frame(prices, frequency)
     else:
         try:
             df = _nbs_frame()
         except NaijaDataError as exc:  # NBS down or unreadable: use the nightly backup
             df = _mirror.load("gdp_2019", exc)
+        describe(**_NBS_SOURCE)
         df = df[(df["prices"] == prices) & (df["frequency"] == frequency)][
             ["date", "sector", "value"]
         ]

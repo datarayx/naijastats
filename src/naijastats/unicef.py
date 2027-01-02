@@ -29,6 +29,7 @@ from urllib.parse import urlencode
 import pandas as pd
 
 from naijastats._http import NaijaDataError, get_text
+from naijastats._provenance import with_source
 
 API = "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data"
 CITATION = "UNICEF Data Warehouse, United Nations Children's Fund, data.unicef.org (CC BY 3.0 IGO)."
@@ -214,6 +215,7 @@ def _states(name: str) -> pd.DataFrame:
     return df
 
 
+@with_source("unicef")
 def unicef(
     indicator, level: str = "national", sex: str = "total", start=None, end=None
 ) -> pd.DataFrame:
@@ -281,6 +283,7 @@ def unicef(
     )
 
 
+@with_source("unicef", title="UNICEF indicators available for Nigeria")
 def unicef_indicators(search: str | None = None, all_indicators: bool = False) -> pd.DataFrame:
     """List UNICEF indicators available for Nigeria.
 

@@ -23,6 +23,7 @@ import pandas as pd
 
 from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json
+from naijastats._provenance import with_source
 
 MONEY_URL = "https://www.cbn.gov.ng/api/GetAllMoneyAndCreditStats"
 RATES_URL = "https://www.cbn.gov.ng/api/GetAllMoneyMarketIndicators"
@@ -144,6 +145,7 @@ def _monthly_long(raw: pd.DataFrame, names: dict[str, str], column: str) -> pd.D
 # --------------------------------------------------------------------------- money supply
 
 
+@with_source("money_supply")
 def money_supply(series=None, start=None, end=None, frequency: str = "monthly", wide: bool = False):
     """Money supply and credit aggregates from the CBN Money and Credit Statistics.
 
@@ -185,6 +187,7 @@ def money_supply(series=None, start=None, end=None, frequency: str = "monthly", 
 # --------------------------------------------------------------------------- interest rates
 
 
+@with_source("interest_rates")
 def interest_rates(series=None, start=None, end=None, wide: bool = False):
     """Monthly interest rates from the CBN Money Market Indicators, from January 2006.
 
@@ -252,6 +255,7 @@ def _rate_name(label) -> str:
     return s
 
 
+@with_source("interbank_rates")
 def interbank_rates(rate=None, start=None, end=None, wide: bool = False):
     """Daily interbank rates from CBN, from August 2001.
 

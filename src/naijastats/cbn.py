@@ -17,13 +17,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from functools import lru_cache
 
 import pandas as pd
 
 from naijastats._dates import between, bounds
 from naijastats._deprecated import renamed_options
 from naijastats._http import NaijaDataError, get_json
+from naijastats._provenance import remembered, with_source
 
 CBN_RATES_URL = "https://www.cbn.gov.ng/api/GetAllExchangeRatesGRAPH"
 CBN_ARCHIVE_URL = "https://www.cbn.gov.ng/api/GetAllExchangeRates"
@@ -113,12 +113,13 @@ def _to_frame(records: list[dict]) -> pd.DataFrame:
     return out
 
 
-@lru_cache(maxsize=1)
+@remembered(maxsize=1)
 def _archive() -> pd.DataFrame:
     return _to_frame(get_json(CBN_ARCHIVE_URL, params={"format": "json"}, timeout=120))
 
 
 @renamed_options({"value": "rate"})
+@with_source("exchange_rates")
 def exchange_rates(
     currency: str | Iterable[str] | None = None,
     start: str | None = None,
@@ -196,6 +197,7 @@ _NFEM_FIELDS = {
 NFEM_COLUMNS = ["date", *_NFEM_FIELDS.values()]
 
 
+@with_source("nfem_rates")
 def nfem_rates(start: str | None = None, end: str | None = None) -> pd.DataFrame:
     """Daily Nigerian Foreign Exchange Market (NFEM) rates for the US dollar, from CBN.
 
@@ -248,6 +250,7 @@ RESERVES_COLUMNS = ["date", "gross", "liquid", "blocked", "suspect"]
 _RESERVE_FIELDS = {"gross": "gross", "liquid": "liquid", "blocked": "blocked"}
 
 
+@with_source("reserves")
 def reserves(
     start: str | None = None, end: str | None = None, frequency: str = "daily"
 ) -> pd.DataFrame:

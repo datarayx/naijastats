@@ -15,9 +15,11 @@ import pandas as pd
 
 from naijastats._dates import between
 from naijastats._http import NaijaDataError, get_json
+from naijastats._provenance import describe, with_source
 
 MONTHLY_URL = "https://www.cbn.gov.ng/api/GetAllCrudeOilPrices"
 DAILY_URL = "https://www.cbn.gov.ng/api/GetAllDailyCrude"
+DAILY_PAGE = "https://www.cbn.gov.ng/rates/DailyCrude.html"
 
 # A daily price is flagged when it is more than this factor away from the median of the
 # surrounding week (3 published days either side). Catches entries such as 28.11 among days at
@@ -41,6 +43,7 @@ def _require(df: pd.DataFrame, fields, url: str) -> None:
         )
 
 
+@with_source("crude_oil")
 def crude_oil(start=None, end=None, frequency: str = "monthly") -> pd.DataFrame:
     """Nigeria's crude oil price, production and exports, from CBN.
 
@@ -90,6 +93,7 @@ def crude_oil(start=None, end=None, frequency: str = "monthly") -> pd.DataFrame:
         df = df.dropna(subset=["date"]).drop_duplicates("date", keep="last")
     else:
         cols = ["date", "price", "suspect"]
+        describe(source_url=DAILY_PAGE)
         raw = _records(DAILY_URL)
         if raw.empty:
             return pd.DataFrame(columns=cols)

@@ -165,7 +165,12 @@ def test_items_never_collide():
 def two_months(monkeypatch):
     def releases():
         return pd.DataFrame(
-            {"resource_id": [20, 10], "filename": ["b.zip", "a.zip"], "url": ["u2", "u1"]}
+            {
+                "title": ["FAAC June 2026", "FAAC May 2026"],
+                "resource_id": [20, 10],
+                "filename": ["b.zip", "a.zip"],
+                "url": ["u2", "u1"],
+            }
         )
 
     def load(rel, level):
@@ -186,6 +191,9 @@ def test_faac_latest_filters_and_wide(two_months):
     assert set(df["date"]) == {pd.Timestamp("2026-06-01")}
     both = ns.faac(start="2026-05", state=["abia", "Nasarawa"], item="total_net")
     assert len(both) == 4 and set(both["item"]) == {"total_net"}
+    assert both.attrs["release"] == "FAAC June 2026; FAAC May 2026"
+    # June's file is opened to get to May's, but no figure comes from it
+    assert ns.faac(end="2026-05", start="2026-05").attrs["release"] == "FAAC May 2026"
     wide = ns.faac(start="2026-05", wide=True)
     assert {"date", "shared", "state", "total_net", "vat_gross"} <= set(wide.columns)
     assert len(wide) == 6

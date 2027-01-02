@@ -188,3 +188,15 @@ def test_down_and_missing_are_different_errors(monkeypatch, status, unreachable)
     with pytest.raises(NaijaDataError) as err:
         _http._get("https://x.test/a")
     assert isinstance(err.value, _http.SourceUnreachableError) is unreachable
+
+
+def test_zero_hours_always_tries_the_source(net):
+    """Even if the file looks newer than now: clocks differ, and Windows rounds the time."""
+    state, folder = net
+    ns.set_cache_dir(folder, max_age_hours=0)
+    get_json("https://x.test/a")
+    body = next(folder.glob("*.bin"))
+    later = body.stat().st_mtime + 60
+    os.utime(body, (later, later))
+    get_json("https://x.test/a")
+    assert state["calls"] == 2
