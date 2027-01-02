@@ -97,7 +97,7 @@ def _fetch(
     key = _cache_key(url, params)
     body, meta = folder / f"{key}.bin", folder / f"{key}.json"
     if body.exists():
-        age_hours = (time.time() - body.stat().st_mtime) / 3600
+        age_hours = max(time.time() - body.stat().st_mtime, 0) / 3600
         if age_hours < _cache["max_age_hours"]:
             try:
                 result = parse(body.read_bytes())

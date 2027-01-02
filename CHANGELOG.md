@@ -5,6 +5,8 @@
   day of download (`retrieved`), with the NBS release the figures come from (`release`) and, if the nightly
   NBS backup was used, when it was taken (`backup`). Before, only `ns.load_table()`, `ns.jobs()`,
   `ns.poverty()` and `ns.population()` gave any of this. Columns and figures have not changed.
+- `ns.set_cache_dir(max_age_hours=0)` now always tries the source. On Windows it could reuse a copy saved
+  a moment earlier.
 - Tested on Python 3.14, Windows and Mac, and with the oldest supported libraries. The same tests now
   run before each release is published to PyPI.
 
