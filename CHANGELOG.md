@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2027-01-02)
+**The names are now stable.** Functions, options and columns will keep working in every version before 2.0.
+If a name changes, the old one still works until 2.0, with a warning. The promise covers everything in the new [function reference](https://datarayx.github.io/naijastats/reference/). Nothing
+was renamed or removed since 0.14.0, so code that runs on 0.14 without warnings needs no edits.
+
+- **New:** a function reference that lists every function with its options and columns.
 - **Every table now names its source.** `df.attrs` holds the title, publisher, web address, terms and the
   day of download (`retrieved`), with the NBS release the figures come from (`release`) and, if the nightly
   NBS backup was used, when it was taken (`backup`). Before, only `ns.load_table()`, `ns.jobs()`,

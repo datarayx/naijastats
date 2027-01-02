@@ -61,8 +61,9 @@ the publishers and returns them ready for analysis.
 | Inflation by state | `state_inflation()` | National Bureau of Statistics | ✅ ready |
 | Food prices: ~42 items, national and by zone | `food_prices()` | National Bureau of Statistics | ✅ ready |
 
-!!! note "Status: alpha"
-    naijastats is young. Function names may change before v1.0; every change is listed in the
+!!! note "Status: stable"
+    Since 1.0, the functions, options and columns in the [function reference](reference.md) will keep
+    working until 2.0. Every change is listed in the
     [changelog](https://github.com/datarayx/naijastats/blob/main/CHANGELOG.md).
     [Request a dataset](https://github.com/datarayx/naijastats/issues/new?template=data_request.md)
     or [help build it](contributing.md).
