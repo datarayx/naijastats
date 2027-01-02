@@ -1,45 +1,45 @@
 {
   "_about": "Nightly backup of naijastats' parsed NBS tables, used only when NBS is unreachable. Source: National Bureau of Statistics, Nigeria. See src/naijastats/_mirror.py.",
   "faac_lgc": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-06",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 149232
   },
   "faac_state": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-06",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 14793
   },
   "food_national": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-05",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 800
   },
   "food_zone": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-05",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 4800
   },
   "gdp_2019": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-07",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 2508
   },
   "inflation": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-11",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 188
   },
   "state_inflation": {
-    "built": "2027-01-01 12:45 UTC",
+    "built": "2027-01-02 11:25 UTC",
     "latest": "2026-11",
-    "naijastats_version": "0.14.0",
+    "naijastats_version": "1.0.0",
     "rows": 1628
   }
 }
