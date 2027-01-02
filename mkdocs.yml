@@ -58,6 +58,7 @@ nav:
   - Tables from the website: website.md
   - Analysis helpers: analysis.md
   - Teaching datasets: teaching.md
+  - Function reference: reference.md
   - Sources: sources.md
   - Gallery:
       - gallery/index.md

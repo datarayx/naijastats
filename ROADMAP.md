@@ -45,6 +45,12 @@
 - [x] State-name cleaning and joins by state (`state_name`, `merge_states`)
 - [x] FAAC added to the nightly NBS backup
 
+## v1.0: Stable names
+- [x] Clearer, consistent names; old ones work until 2.0
+- [x] A function reference with every option and column
+- [x] Source details on every table
+- [x] Tests on Windows, Mac and Python 3.10 to 3.14, and before each release
+
 ## Next
 - [x] A web page for people who don't code: [NaijaStats website](https://naijastats.com)
 - [x] Its own address: naijastats.com

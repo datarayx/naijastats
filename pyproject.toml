@@ -14,7 +14,7 @@ authors = [{ name = "Kenneth Apeh", email = "datarayx.insight@gmail.com" }]
 maintainers = [{ name = "Datarayx Insight", email = "datarayx.insight@gmail.com" }]
 keywords = ["nigeria", "statistics", "econometrics", "cbn", "exchange-rates", "world-bank", "open-data", "pandas"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Education",
   "Operating System :: OS Independent",
