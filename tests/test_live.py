@@ -40,7 +40,9 @@ def test_nfem_live():
 def test_money_supply_live():
     m2 = ns.money_supply("m2").set_index("date")["value"]
     assert m2.index.min() == pd.Timestamp("1993-01-01")
-    assert m2.loc["2026-10-01"] == pytest.approx(141145348.31)  # checked against the CBN page
+    # An older month, because CBN revises recent ones (October 2026 changed by 1 January 2027).
+    # N78,831.1bn is CBN's figure as saved in ns.datasets.load("macro_monthly") on 13 December 2026.
+    assert m2.loc["2023-12-01"] == pytest.approx(78_831_100, abs=60)
     assert ns.money_supply("m2", frequency="annual")["date"].min() == pd.Timestamp("1960-01-01")
 
 
